@@ -2,8 +2,8 @@
   "v": 1,
   "kind": "fcx-grant",
   "status": "active",
-  "plan": "solo",
+  "plan": "network",
   "platform": "cli",
   "activatedAt": "2026-12-03T01:39:49.706Z",
-  "updatedAt": "2026-12-08T08:31:45.159Z"
+  "updatedAt": "2026-12-08T08:32:03.802Z"
 }
