@@ -4529,7 +4529,7 @@
     }
   ],
   "cli": {
-    "repo": "https://github.com/stromplayz/FCX-NPM",
+    "repo": "https://github.com/stromplayz/FocusCaseX-CLI",
     "install": "curl -fsSL https://stromplayz.github.io/FocusCaseX-Main-Web/install.sh | bash",
     "registry": "https://stromplayz.github.io/FocusCaseX-Main-Web/install.sh",
     "requires": "Node 18+",

@@ -18,7 +18,7 @@ set -euo pipefail
 # --- configuration -----------------------------------------------------------
 
 REGISTRY_BASE="https://stromplayz.github.io/FocusCaseX-Main-Web"
-DIST_URL="https://raw.githubusercontent.com/stromplayz/FCX-NPM/main/dist/fcx.mjs"
+DIST_URL="https://raw.githubusercontent.com/stromplayz/FocusCaseX-CLI/main/dist/fcx.mjs"
 FCX_HOME="$HOME/.focuscasex"
 BIN_DIR="$FCX_HOME/bin"
 

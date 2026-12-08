@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * FocusCaseX-Marketplace — registry builder.
+ * FocusCaseX-Main-Web — registry builder.
  *
  * Reads catalog.json, verifies every referenced asset exists on disk and
  * emits api/registry.json — the catalog the app's MarketplaceHub merges

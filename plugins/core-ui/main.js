@@ -1,7 +1,7 @@
 /**
  * FocusCaseX — Core UI (the Update v2 payload).
  *
- * Published ONLY through the FocusCaseX-Marketplace (public repo, GitHub
+ * Published through the FocusCaseX-Main-Web site (public repo, GitHub
  * Pages). The core-updater pulls this plugin when the user confirms the
  * Update v2 banner — it is never bundled with the app, which is what
  * makes the marketplace the delivery channel for UI evolution.

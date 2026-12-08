@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * FocusCaseX-Marketplace — site build & data validation.
+ * FocusCaseX-Main-Web — site build & data validation.
  *
  * The public site is a plain multi-page static site hosted on GitHub Pages:
  * index.html, extensions.html, capsules.html, themes.html, templates.html,

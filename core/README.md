@@ -4,7 +4,7 @@ This folder is the **canonical home of the core layer** — the mandatory
 files every FocusCaseX client loads. The app ships a copy under
 `public/core/` (same-origin fallback, so the core works even when the
 marketplace is unreachable), and the publish flow mirrors this folder into
-the public **FocusCaseX-Marketplace** repo, where GitHub Pages serves it as
+this repo (FocusCaseX-Main-Web), served by GitHub Pages as
 the API mediator.
 
 ## Layout
