@@ -78,6 +78,11 @@
 
   /* animated terminal demos — styled by assets/term-demo.js; layout only here */
   .cli-band .term, section .term { max-width: 860px; }
+
+  /* long install URLs inside code tokens must be allowed to break on phones */
+  @media (max-width: 600px) {
+    .code-row .code-token { overflow-wrap: anywhere; }
+  }
 </style>
 </head>
 <body>
@@ -112,7 +117,7 @@
         <p class="cli-alt">The registry installer checks Node 18+, installs the <code>fcx</code> command and wires your PATH — open a fresh terminal afterwards so the PATH change takes effect. Source and releases: <a href="https://github.com/stromplayz/FocusCaseX-CLI" target="_blank" rel="noopener">github.com/stromplayz/FocusCaseX-CLI</a>.</p>
         <div class="term" data-title="fcx --version">
 <div class="term-cmd">fcx --version</div>
-<div class="term-out">focuscasex 3.1.0</div>
+<div class="term-out">focuscasex 3.7.0</div>
 <div class="term-note"># the CLI tracks the platform release — same pipeline as the app</div>
         </div>
         <p class="cli-alt">The short version, next to the Android install: <a href="install/">/install/</a> · the full guide's walkthrough: <a href="docs/#cli-install">install the FCX CLI</a>.</p>
@@ -347,11 +352,11 @@ Enable it in the app: Settings → Marketplace → install by code FCX-XKPJSD</d
 ╚██████╗██║  ██║███████║███████║██╔╝ ██╗
  ╚═════╝╚═╝  ╚═╝╚══════╝╚══════╝╚═╝  ╚═╝
 
-FocusCaseX Console · v3.1.0
+FocusCaseX Console · v3.7.0
 The clinic workspace, from your terminal.
 
 FocusCaseX local workspace
-  focuscasex 3.1.0 — served from this machine, no internet needed
+  focuscasex 3.7.0 — served from this machine, no internet needed
   Local     http://localhost:4397
   LAN       http://&lt;clinic-lan-address&gt;
 
@@ -393,10 +398,10 @@ Local workspace stopped.</div>
 <div class="term-cmd">fcx update</div>
 <div class="term-out">FocusCaseX CLI update
 
-  installed  focuscasex 3.1.0
-  registry   focuscasex 3.1.0
+  installed  focuscasex 3.7.0
+  registry   focuscasex 3.7.0
 
-OK    You're up to date — focuscasex 3.1.0 is the registry's current release.</div>
+OK    You're up to date — focuscasex 3.7.0 is the registry's current release.</div>
       </div>
       <p class="explain" style="max-width: 680px;">Or simply re-run the install command from the <a href="#install">top of this page</a>; <code>fcx --version</code> confirms the build afterwards. Network trouble here is a warning, not a failure — the command exits cleanly and you can retry later. The app and the CLI ship from the same pipeline, so a release lands on both ends together. The care routine around updates: <a href="docs/#cli-care">keeping the clinic current</a>.</p>
     </section>
@@ -448,8 +453,8 @@ OK    You're up to date — focuscasex 3.1.0 is the registry's current release.<
         <p><strong>fcx vitals</strong> runs eight checks and prints one OK/WARN/FAIL line for each: Node 18 or newer, the CLI's data home accepting writes, the settings reading back cleanly, the device licence — verified with the registry when online — the catalog cache, marketplace reachability, the keepalive daemon, and the items installed here. It exits with code 0 unless a check fails outright; network problems come back as warnings, not crashes, and the CLI keeps working from the cached catalog. <strong>--offline</strong> skips the network checks — handy on a machine that is never online. <strong>fcx doctor</strong> is the same command under a friendlier name.</p>
         <div class="term" data-title="fcx vitals --offline">
 <div class="term-cmd">fcx vitals --offline</div>
-<div class="term-out">▐ FocusCaseX Console · v3.1.0
-focuscasex v3.1.0
+<div class="term-out">▐ FocusCaseX Console · v3.7.0
+focuscasex v3.7.0
 
 OK    Node 24.22.3 (&gt;= 18 required)
 OK    FCX home writable — …
@@ -470,7 +475,7 @@ WARN  Nothing installed yet  (fcx marketplace)
         <p><strong>fcx stats</strong> is the local usage dashboard: an overview of counts (commands run, installs, sign-ins, syncs, keepalive actions, update checks, licence and keepalive state), the commands run most often, and the most recent activity, each in its own box. Everything it shows is built on the machine and stays on the machine — nothing is sent anywhere. <strong>--json</strong> dumps the summary and recent events for scripts.</p>
         <div class="term" data-title="fcx stats">
 <div class="term-cmd">fcx stats</div>
-<div class="term-out">▐ FocusCaseX Console · v3.1.0
+<div class="term-out">▐ FocusCaseX Console · v3.7.0
 
 ╭─ Overview ───────────────────────╮
 │ commands run       3             │
@@ -524,12 +529,16 @@ WARN  Nothing installed yet  (fcx marketplace)
             <tr><td>fcx setup [--dir D] [--yes] [--skip-login] [--skip-workbench]</td><td>Guided setup: pick the workspace folder, sync the catalog, sign in, install a first WorkBench — ends with a summary checklist. Piped input prints the manual equivalent steps instead of driving a wizard — it never hangs.</td></tr>
             <tr><td>fcx help [command]</td><td>Print the grouped help list, or one command in detail — <b>fcx help setup</b>, <b>fcx help serve</b>. Per-command <b>--help</b> works too.</td></tr>
             <tr><td colspan="2" style="font-family:var(--font-display);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);background:var(--bg-soft);">Account and licence</td></tr>
-            <tr><td>fcx login</td><td>Sign in with your licence email, password and the owner-issued FCX-XXXXXX code (alias: <b>fcx activate</b>). A trusted device re-verifies instead of asking again.</td></tr>
+            <tr><td>fcx login</td><td>Device sign-in — your licence email, password and the owner-issued FCX-XXXXXX code; no code at hand? Ask the owner and the request waits for their decision (alias: <b>fcx activate</b>). A trusted device re-verifies instead of asking again.</td></tr>
+            <tr><td>fcx login --resume</td><td>Keep waiting on a saved activation request — follow a request <b>fcx login</b> already sent instead of sending a new one.</td></tr>
             <tr><td>fcx logout</td><td>Remove the device licence from this machine; stops the keepalive daemon first. The device entry on the admin Devices page is removed by the owner.</td></tr>
             <tr><td>fcx status [--json]</td><td>Print the device licence card and re-check it with the registry. Exit code 1 when the device was revoked; network trouble is a warning, not a crash.</td></tr>
             <tr><td>fcx device [--json]</td><td>The full device identity card — the same view of this machine your clinic owner has: identity, system, CPU and memory, storage, network interfaces, runtime. <b>--json</b> dumps the payload.</td></tr>
             <tr><td>fcx whoami</td><td>One line of identity — signed-in email and device id, or a pointer to <b>fcx login</b>.</td></tr>
-            <tr><td>fcx vitals [--offline]</td><td>Environment health check — eight OK/WARN/FAIL lines, from Node to installed items (alias: <b>fcx doctor</b>). <b>--offline</b> skips the network checks. See <a href="#diagnostics">the demo above</a>.</td></tr>
+            <tr><td colspan="2" style="font-family:var(--font-display);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);background:var(--bg-soft);">Owner approvals — new in 3.7.0</td></tr>
+            <tr><td>fcx requests</td><td>The activation inbox — every activation request waiting for a decision, on the owner's side of the licence.</td></tr>
+            <tr><td>fcx approve &lt;requestId&gt;</td><td>Approve a waiting request — the device activates on its next poll.</td></tr>
+            <tr><td>fcx deny &lt;requestId&gt;</td><td>Deny a waiting request — <b>--reason</b> sends the note to the clinic.</td></tr>
             <tr><td colspan="2" style="font-family:var(--font-display);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);background:var(--bg-soft);">Marketplace, packs and catalog</td></tr>
             <tr><td>fcx marketplace</td><td>The Extensions storefront in the terminal — categories, <b>/</b> to search, item detail with rating and install code, install in place (alias: <b>fcx market</b>).</td></tr>
             <tr><td>fcx install [id-or-code | pack-file]</td><td>Install any catalog item — Extensions, capsules, themes, templates, snippets, WorkBenches — by exact id, FCX-XXXXXX code or name substring. Or hand it a one-file pack — <b>.fcxext</b>, <b>.fcxtheme</b>, <b>.fcxcapsule</b>, <b>.fcxwb</b>, <b>.fcxtemplate</b>, <b>.fcxsnippet</b> — and it installs straight from the file itself, no marketplace round trip (<a href="#packs">packs</a>). Bare <b>fcx install</b> opens the storefront; <b>fcx install list</b> shows what is installed. <b>--dir D</b> overrides the destination.</td></tr>
@@ -538,16 +547,19 @@ WARN  Nothing installed yet  (fcx marketplace)
             <tr><td>fcx workbench list | show | install</td><td>WorkBench bundles: list with codes, inspect the full contents (<b>show</b>), install into the workspace (<b>install</b>, <b>--dir D</b> to pick where). Accepts an item id, an FCX-XXXXXX code, or a name substring.</td></tr>
             <tr><td>fcx sync</td><td>Refresh the local catalog cache from the marketplace and print the item, workbench and snippet counts it received.</td></tr>
             <tr><td colspan="2" style="font-family:var(--font-display);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);background:var(--bg-soft);">The workspace on the network</td></tr>
-            <tr><td>fcx open [--port N] [--no-open]</td><td>Run the local workspace web app and open it in the browser — licence status, installed items, the synced catalog, WorkBench bundles — served from this machine, no internet needed. Answers on the LAN address too when a clinic network exists. Default port 4320; <b>--no-open</b> starts the server without a browser. See <a href="#open">the local workspace story above</a>.</td></tr>
+            <tr><td>fcx open (alias: fcx qlp)</td><td>Quick launch — opens the clinic website in the browser; <b>fcx web serve</b> hosts it behind the command, so the page is served by this machine and needs no internet. Answers on the LAN address too when a clinic network exists. See <a href="#open">the local workspace story above</a>.</td></tr>
             <tr><td>fcx serve [--port N]</td><td>Host a LAN registry mirror from the local cache — health, catalog and WorkBench bundle endpoints plus a small HTML index — and print the local and LAN URLs. Default port 4319.</td></tr>
+            <tr><td colspan="2" style="font-family:var(--font-display);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);background:var(--bg-soft);">Offline web host — new in 3.7.0</td></tr>
+            <tr><td>fcx web status | build | pull | serve | open</td><td>Host the real FocusCaseX website offline — <b>status</b>, <b>build</b>, <b>pull</b>, <b>serve</b> and <b>open</b>, as a foreground or background host (aliases: <b>fcx host</b>, <b>fcx site</b>). Quick launch: <b>fcx open</b>.</td></tr>
             <tr><td colspan="2" style="font-family:var(--font-display);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);background:var(--bg-soft);">System, diagnostics and care</td></tr>
+            <tr><td>fcx vitals [--offline]</td><td>Environment health check — eight OK/WARN/FAIL lines, from Node to installed items (alias: <b>fcx doctor</b>). <b>--offline</b> skips the network checks. See <a href="#diagnostics">the demo above</a>.</td></tr>
             <tr><td>fcx stats [--json]</td><td>Local usage dashboard — overview counts, top commands, recent activity. Everything stays on the machine.</td></tr>
             <tr><td>fcx alive start|stop|status|run</td><td>Keepalive daemon — re-checks the licence with the registry on a schedule so the Devices page stays current (<a href="#keepalive">above</a>). Interval 5–1440 minutes, 10 by default.</td></tr>
             <tr><td>fcx config list|get|set|reset [--json]</td><td>The CLI's settings as dotted keys — <code>workspaceDir</code>, <code>setupDone</code>, <code>keepalive.intervalMinutes</code>, <code>appearance.accent</code>. Unknown keys are rejected with the key list as a hint.</td></tr>
             <tr><td>fcx update</td><td>Compare your build with the registry's catalog and print the one-line install command when a newer CLI ships. Network trouble is a warning, not a failure.</td></tr>
             <tr><td>fcx mcp</td><td>Print the MCP server URL, the pairing flow and ready-to-paste setup snippets for eight agents. The full walkthrough: <a href="docs/mcp/">MCP &amp; AI agents</a>.</td></tr>
-            <tr><td>fcx version / --version</td><td>Print the CLI version — it tracks the platform release.</td></tr>
-            <tr><td>--help, -h</td><td>Show help — the grouped list on bare <b>fcx</b>, per command with <b>fcx &lt;command&gt; --help</b>.</td></tr>
+            <tr><td>fcx --version / -v / version</td><td>Print the CLI version — it tracks the platform release.</td></tr>
+            <tr><td>fcx --help / -h</td><td>Show help — the grouped list on bare <b>fcx</b>, per command with <b>fcx &lt;command&gt; --help</b>.</td></tr>
           </tbody>
         </table>
       </div>

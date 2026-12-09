@@ -40,12 +40,26 @@
   .way .steps { margin-top: 4px; }
   #browser { scroll-margin-top: 76px; }
 
-  /* Choose your platform — four cards, the terminal one featured */
+  /* Choose your platform — three cards, full width, the terminal one featured */
   .platforms {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px; align-items: stretch;
     margin-top: 30px; padding-top: 14px;
   }
+  /* Motion banner — bleeds to the card edges above the content */
+  .plat-media {
+    margin: -22px -22px 2px;
+    background: #060609;
+    border-bottom: 1px solid var(--line);
+    border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+    overflow: hidden;
+  }
+  .plat.is-hero .plat-media { border-bottom-color: var(--blue-line); }
+  .plat-media video {
+    display: block; width: 100%; height: auto;
+    aspect-ratio: 1280 / 800; object-fit: cover;
+  }
+  .plat:first-child .plat-badge { z-index: 2; }
   @media (max-width: 1080px) { .platforms { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 640px) { .platforms { grid-template-columns: 1fr; } }
   .plat {
@@ -181,6 +195,11 @@
         <!-- TERMINAL (featured) -->
         <article class="plat is-hero">
           <div class="plat-badge">Recommended</div>
+          <div class="plat-media">
+            <video autoplay muted loop playsinline preload="metadata" poster="assets/motion/card-terminal.jpg" aria-label="The fcx terminal installing with one command, working on Windows, macOS and Linux">
+              <source src="assets/motion/card-terminal.mp4" type="video/mp4">
+            </video>
+          </div>
           <div class="plat-head">
             <span class="tile" aria-hidden="true"><span data-icon="Terminal" data-icon-size="19"></span></span>
             <h3>Terminal</h3>
@@ -201,6 +220,11 @@
 
         <!-- ANDROID -->
         <article class="plat">
+          <div class="plat-media">
+            <video autoplay muted loop playsinline preload="metadata" poster="assets/motion/card-android.jpg" aria-label="The FocusCaseX Android app downloading and opening on a phone">
+              <source src="assets/motion/card-android.mp4" type="video/mp4">
+            </video>
+          </div>
           <div class="plat-head">
             <span class="tile" aria-hidden="true"><span data-icon="Download" data-icon-size="19"></span></span>
             <h3>Android</h3>
@@ -222,6 +246,11 @@
 
         <!-- DESKTOP (Windows) -->
         <article class="plat">
+          <div class="plat-media">
+            <video autoplay muted loop playsinline preload="metadata" poster="assets/motion/card-desktop.jpg" aria-label="The FocusCaseX desktop app running on Windows and hosting the Clinic Dashboard">
+              <source src="assets/motion/card-desktop.mp4" type="video/mp4">
+            </video>
+          </div>
           <div class="plat-head">
             <span class="tile" aria-hidden="true"><span data-icon="MonitorSmartphone" data-icon-size="19"></span></span>
             <h3>Desktop</h3>
@@ -302,11 +331,16 @@
               <tr><td>fcx setup</td><td>Guided setup: pick the workspace folder, sync the catalog, sign in, install a first WorkBench.</td></tr>
               <tr><td colspan="2" style="font-family:var(--font-display);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);background:var(--bg-soft);">Account and licence</td></tr>
               <tr><td>fcx login</td><td>Sign in with your licence email, password and the owner-issued FCX-XXXXXX code (alias: <b>fcx activate</b>).</td></tr>
+              <tr><td>fcx login --resume</td><td>Keep waiting on a saved activation request — picks the request back up without re-entering your details.</td></tr>
               <tr><td>fcx logout</td><td>Remove the device licence from this machine.</td></tr>
               <tr><td>fcx status</td><td>Print the device licence card and re-check it with the registry.</td></tr>
               <tr><td>fcx device</td><td>The full device identity card — the same view of this machine your clinic owner has.</td></tr>
               <tr><td>fcx whoami</td><td>One-line identity — signed-in email and device id.</td></tr>
               <tr><td>fcx vitals</td><td>Environment health check, eight checks (alias: <b>fcx doctor</b>).</td></tr>
+              <tr><td colspan="2" style="font-family:var(--font-display);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);background:var(--bg-soft);">Owner approvals</td></tr>
+              <tr><td>fcx requests</td><td>The activation inbox — every device request waiting for a decision.</td></tr>
+              <tr><td>fcx approve &lt;requestId&gt;</td><td>Approve a waiting request — the device activates on its next poll.</td></tr>
+              <tr><td>fcx deny &lt;requestId&gt;</td><td>Deny a waiting request — <b>--reason</b> sends the note to the clinic.</td></tr>
               <tr><td colspan="2" style="font-family:var(--font-display);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);background:var(--bg-soft);">Marketplace and catalog</td></tr>
               <tr><td>fcx marketplace</td><td>The Extensions storefront in the terminal — categories, search, item detail, install in place (alias: <b>fcx market</b>).</td></tr>
               <tr><td>fcx install [id-or-code]</td><td>Install any catalog item — Extensions, capsules, themes, templates, snippets, WorkBenches. Bare <b>fcx install</b> opens the marketplace; <b>fcx install list</b> shows installed items.</td></tr>
@@ -320,7 +354,9 @@
               <tr><td>fcx config list|get|set|reset</td><td>CLI settings — workspace folder, keepalive interval, appearance.</td></tr>
               <tr><td>fcx update</td><td>Check versions — prints the one-line install command when a newer CLI ships.</td></tr>
               <tr><td>fcx serve [--port 4319]</td><td>Host the registry locally — catalog and bundles over HTTP.</td></tr>
-              <tr><td>fcx open</td><td>Open the full FocusCaseX workspace — same features as the Android app.</td></tr>
+              <tr><td colspan="2" style="font-family:var(--font-display);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);background:var(--bg-soft);">Offline web host</td></tr>
+              <tr><td>fcx web status|build|pull|serve|open</td><td>Host the real FocusCaseX website offline — build or pull the bundle, serve it on this machine in the foreground or background (aliases: <b>host</b>, <b>site</b>).</td></tr>
+              <tr><td>fcx open (alias: qlp)</td><td>Quick launch — opens the clinic website, with the offline host behind it.</td></tr>
               <tr><td>fcx mcp</td><td>MCP pairing info plus ready-to-paste setup snippets for AI agents.</td></tr>
               <tr><td>fcx version / --version / --help</td><td>Version and help.</td></tr>
             </tbody>
@@ -532,6 +568,14 @@
   </div>
 </div></div>`;
     }
+  }
+
+  // Decorative motion banners: honour reduced-motion by pausing the loops.
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll(".plat-media video").forEach((v) => {
+      v.removeAttribute("autoplay");
+      v.pause();
+    });
   }
 
   FCX.ready({ active: "install" }).then(() => {
