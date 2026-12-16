@@ -1,3 +1,5 @@
 note: Clinic/Inventory.md
-rules:
-  - Reorder|stock-below, low stock, out of stock
+table: reorder
+open-purchase: Clinic/PurchaseOrders.md
+open-suppliers: Clinic/Suppliers.md
+stale-days: 30

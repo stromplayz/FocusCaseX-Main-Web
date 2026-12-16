@@ -2174,7 +2174,8 @@
       },
       "files": {
         "spec": "capsules/ui-claims/spec.mdui",
-        "style": "capsules/ui-claims/style.css"
+        "style": "capsules/ui-claims/style.css",
+        "logic": "capsules/ui-claims/logic.mdui"
       }
     },
     {
@@ -2234,7 +2235,8 @@
       },
       "files": {
         "spec": "capsules/ui-labjobs/spec.mdui",
-        "style": "capsules/ui-labjobs/style.css"
+        "style": "capsules/ui-labjobs/style.css",
+        "logic": "capsules/ui-labjobs/logic.mdui"
       }
     },
     {
@@ -2264,7 +2266,8 @@
       },
       "files": {
         "spec": "capsules/ui-orders/spec.mdui",
-        "style": "capsules/ui-orders/style.css"
+        "style": "capsules/ui-orders/style.css",
+        "logic": "capsules/ui-orders/logic.mdui"
       }
     },
     {
@@ -2294,7 +2297,8 @@
       },
       "files": {
         "spec": "capsules/ui-comms/spec.mdui",
-        "style": "capsules/ui-comms/style.css"
+        "style": "capsules/ui-comms/style.css",
+        "logic": "capsules/ui-comms/logic.mdui"
       }
     },
     {

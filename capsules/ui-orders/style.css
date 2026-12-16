@@ -1648,3 +1648,136 @@
   border-radius: 0;
   background: var(--card);
 }
+
+
+/* ui-orders — Dispensing counter (CxS default, counter layer)
+   The real OrdersBoard arm (mdui/boards/OrdersBoard.tsx) renders this
+   sheet: money strip, pickup callout, four stage lanes, order cards with
+   paid chips, quick actions. Style Contract v1: tokens only — surfaces and
+   ink from the app theme, status hues via the base layer's
+   --cx-ok/--cx-warn/--cx-err, accent via --accent-live. The legacy
+   purchase sheet in capsule-defaults-mdui.ts targets .fcx-ui-orders and
+   does not match the cx-ord-* family, so it stays inert here; the
+   ClinicTableBoard bridge rules at the bottom keep the placeholder arm
+   presentable until the ARMS map swap lands. */
+
+/* — root tokens — */
+:root {
+  --ord-accent: var(--accent-live);
+  --ord-ink: var(--fcx-accent-foreground, #ffffff);
+}
+
+/* — money strip: billed / collected / outstanding — */
+.cx-ord-money { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 0; }
+.cx-ord-tile { min-width: 0; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card); padding: 8px 10px; }
+.cx-ord-tile-label { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+.cx-ord-tile-value { display: block; margin-top: 2px; font-family: var(--fcx-font-mono, ui-monospace), monospace; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cx-ord-tile--due { border-color: color-mix(in oklab, var(--cx-warn) 45%, var(--border)); background: var(--cx-warn-bg); }
+
+/* — pickup callout: the Ready lane as this hour's calls — */
+.cx-ord-callout { margin-top: 10px; border: 1px solid color-mix(in oklab, var(--ord-accent) 45%, transparent); border-radius: var(--radius-lg); background: color-mix(in oklab, var(--ord-accent) 10%, var(--card)); padding: 10px 12px; }
+.cx-ord-callout-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.cx-ord-callout-title { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ord-accent); }
+.cx-ord-callout-count { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; padding: 1px 8px; border-radius: 999px; background: var(--ord-accent); color: var(--ord-ink); font-size: 11px; font-weight: 700; }
+.cx-ord-callout-due { margin-left: auto; font-family: var(--fcx-font-mono, ui-monospace), monospace; font-size: 12px; font-weight: 700; }
+.cx-ord-callout-list { margin-top: 8px; display: flex; flex-direction: column; }
+.cx-ord-callrow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; padding: 8px 0; }
+.cx-ord-callrow + .cx-ord-callrow { border-top: 1px solid color-mix(in oklab, var(--border) 70%, transparent); }
+.cx-ord-callrow-main { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cx-ord-callrow-name { font-size: 13px; font-weight: 600; }
+.cx-ord-callrow-sub { font-size: 11px; color: var(--muted-foreground); }
+.cx-ord-call { margin-left: auto; flex-shrink: 0; text-decoration: none; }
+.cx-ord-call-none { margin-left: auto; font-size: 11px; color: var(--muted-foreground); }
+
+/* — stage lanes: order placed → cutting → ready → delivered — */
+.cx-ord-lanes { margin-top: 10px; display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.cx-ord-lane { min-width: 0; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--background); padding: 8px; }
+.cx-ord-lane-head { display: flex; align-items: center; gap: 6px; padding: 2px 4px; }
+.cx-ord-lane-title { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+.cx-ord-lane-count { padding: 1px 8px; border-radius: 999px; background: var(--muted); color: var(--muted-foreground); font-size: 11px; font-weight: 700; }
+.cx-ord-lane-count--pickup { background: var(--ord-accent); color: var(--ord-ink); }
+.cx-ord-lane-money { margin-left: auto; font-family: var(--fcx-font-mono, ui-monospace), monospace; font-size: 11px; color: var(--muted-foreground); }
+.cx-ord-cards { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+
+/* — order cards — */
+.cx-ord-card { display: block; width: 100%; min-width: 0; text-align: left; cursor: pointer; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card); padding: 10px 12px; color: var(--foreground); }
+.cx-ord-card:hover { border-color: color-mix(in oklab, var(--foreground) 28%, var(--border)); }
+.cx-ord-card--pickup { border-color: color-mix(in oklab, var(--ord-accent) 55%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ord-accent) 45%, transparent); }
+.cx-ord-card--closed { opacity: 0.72; }
+.cx-ord-name { display: block; font-size: 13.5px; font-weight: 600; }
+.cx-ord-sub { display: block; margin-top: 2px; font-size: 11.5px; color: var(--muted-foreground); }
+.cx-ord-chips { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
+.cx-ord-chips .cx-chip { max-width: 100%; overflow-wrap: anywhere; }
+.cx-ord-amount { margin-top: 6px; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.cx-ord-amount-value { font-family: var(--fcx-font-mono, ui-monospace), monospace; font-size: 12.5px; font-weight: 700; }
+
+/* — quick actions + footer note — */
+.cx-ord-actions { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+.cx-ord-note { margin-top: 10px; font-size: 11px; color: var(--muted-foreground); }
+
+/* — desktop rhythm: the lanes read as one counter row — */
+@media (min-width: 640px) {
+  .cx-ord-lanes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cx-ord-callrow { flex-wrap: nowrap; }
+}
+
+/* — compact counter (mobile-first base compaction) — */
+@media (max-width: 640px) {
+  .cx-ord-money { gap: 6px; }
+  .cx-ord-tile { padding: 7px 8px; }
+  .cx-ord-tile-value { font-size: 13px; }
+  .cx-ord-callout { padding: 8px 10px; }
+  .cx-ord-callrow { align-items: flex-start; }
+  .cx-ord-call, .cx-ord-call-none { margin-left: 0; }
+  .cx-ord-lane { padding: 6px; }
+}
+
+/* — bridge: shared ClinicTableBoard classes while the id still rides the
+     ARMS placeholder pathway (drop once the OrdersBoard swap lands) — */
+.cx-ctb { min-width: 0; }
+.cx-ctb-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0; }
+.cx-ctb-stat { border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card); padding: 8px 12px; }
+.cx-ctb-stat-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+.cx-ctb-stat-value { font-size: 15px; font-weight: 700; font-family: var(--fcx-font-mono, ui-monospace), monospace; }
+.cx-ctb-toolbar { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.cx-ctb-tab {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px;
+  border-radius: 999px; border: 1px solid var(--border); background: var(--card);
+  color: var(--foreground); font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.cx-ctb-tab--on { background: var(--ord-accent); border-color: var(--ord-accent); color: var(--ord-ink); }
+.cx-ctb-tab-count { padding: 0 6px; border-radius: 999px; font-size: 11px; background: var(--muted); color: var(--muted-foreground); }
+.cx-ctb-pipeline { margin-top: 10px; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); align-items: start; }
+.cx-ctb-col { min-width: 0; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--background); padding: 8px; }
+.cx-ctb-col-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 2px 4px; }
+.cx-ctb-col-title { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+.cx-ctb-col-count { font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--muted); color: var(--muted-foreground); }
+.cx-ctb-card {
+  display: block; width: 100%; text-align: left; cursor: pointer;
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--card); padding: 10px 12px; color: var(--foreground);
+}
+.cx-ctb-card-name { font-size: 13.5px; font-weight: 600; }
+.cx-ctb-card-sub { margin-top: 2px; font-size: 11.5px; color: var(--muted-foreground); }
+.cx-ctb-chips { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px; }
+.cx-ctb-rows { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.cx-ctb-row {
+  display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--card); padding: 10px 12px; color: var(--foreground);
+  cursor: pointer; min-width: 0;
+}
+.cx-ctb-main { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cx-ctb-name { font-size: 13.5px; font-weight: 600; }
+.cx-ctb-sub { font-size: 11.5px; color: var(--muted-foreground); }
+.cx-ctb-due { margin-left: auto; flex-shrink: 0; }
+.cx-ctb-note { margin-top: 10px; font-size: 11px; color: var(--muted-foreground); }
+
+@media (max-width: 640px) {
+  .cx-ctb-pipeline { grid-template-columns: 1fr; }
+  .cx-ctb-row { flex-wrap: wrap; }
+  .cx-ctb-due { margin-left: 0; }
+  .cx-ctb-tab { min-height: 36px; }
+  /* the phone-call link's tap area rides the text — give it the 36px floor */
+  .cx-ord-call { display: inline-flex; align-items: center; min-height: 36px; }
+}

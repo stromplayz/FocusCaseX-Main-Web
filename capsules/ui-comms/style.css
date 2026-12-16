@@ -1455,3 +1455,246 @@
   border-radius: 0;
   background: var(--card);
 }
+
+
+/* ui-comms — Comms log phone-trail feed (CxS default, CommsBoard arm layer)
+
+   Dedicated arm: src/components/focuscase-x/mdui/boards/CommsBoard.tsx,
+   wired through the ARMS map in MdUiBlocks.tsx. This layer CONCATENATES
+   after the legacy ui-comms sheet in capsule-defaults-mdui.ts (same-id
+   entries join, never replace); the arm renders only the cx-comms-* family
+   defined here, so the legacy cx-com-* rules stay inert for this board.
+
+   Feed identity: one left-rail timeline line running behind the cards, node
+   dots colored by direction (in = accent, out = muted), channel chips mapped
+   to status tokens (call = accent-live, SMS = ok, WhatsApp = warn, email =
+   muted) — tokens only, no new hues. Compact rows, mobile-first. */
+
+:root {
+  --cx-comms-call: var(--accent-live);
+  --cx-comms-call-bg: color-mix(in oklab, var(--accent-live) 12%, var(--card));
+  --cx-comms-sms: var(--cx-ok);
+  --cx-comms-sms-bg: var(--cx-ok-bg);
+  --cx-comms-whatsapp: var(--cx-warn);
+  --cx-comms-whatsapp-bg: var(--cx-warn-bg);
+  --cx-comms-email: var(--muted-foreground);
+  --cx-comms-email-bg: color-mix(in oklab, var(--muted-foreground) 12%, var(--card));
+  --cx-comms-rail: color-mix(in oklab, var(--border) 85%, transparent);
+  --cx-comms-mono: var(--fcx-font-mono, var(--font-geist-mono, ui-monospace)), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.cx-comms { min-width: 0; }
+
+/* — stat strip — */
+.cx-comms-stats { display: flex; flex-wrap: wrap; gap: 8px; }
+.cx-comms-stat {
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--card); padding: 7px 12px; min-width: 0;
+}
+.cx-comms-stat-label {
+  display: block; font-size: 10px; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground);
+}
+.cx-comms-stat-value {
+  display: block; margin-top: 1px; font-size: 15px; font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.cx-comms-stat-value--warn { color: var(--cx-warn); }
+
+/* — filter toolbar — */
+.cx-comms-toolbar { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.cx-comms-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.cx-comms-tab {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 30px;
+  padding: 4px 11px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--card); color: var(--muted-foreground);
+  font-size: 12px; font-weight: 600; line-height: 1.3; cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.cx-comms-tab:hover {
+  border-color: color-mix(in oklab, var(--accent-live) 50%, transparent);
+  color: var(--foreground);
+}
+.cx-comms-tab--on {
+  background: var(--accent-live); border-color: var(--accent-live);
+  color: var(--fcx-accent-foreground, #ffffff);
+}
+.cx-comms-tab-count {
+  padding: 0 6px; border-radius: 999px; font-size: 10px; font-weight: 700;
+  font-family: var(--cx-comms-mono); background: var(--muted); color: var(--muted-foreground);
+}
+.cx-comms-tab-count--on {
+  background: color-mix(in oklab, var(--fcx-accent-foreground, #ffffff) 22%, transparent);
+  color: inherit;
+}
+.cx-comms-search { flex: 1 1 150px; max-width: 240px; min-height: 30px; padding: 4px 12px; font-size: 12px; border-radius: 999px; }
+
+/* — timeline feed: the left rail — */
+.cx-comms-feed {
+  position: relative; margin-top: 12px; min-width: 0;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.cx-comms-feed::before {
+  content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px;
+  width: 2px; border-radius: 1px; background: var(--cx-comms-rail);
+}
+
+/* — day dividers with per-day in/out counts — */
+.cx-comms-day {
+  position: relative; z-index: 1; display: flex; flex-wrap: wrap;
+  align-items: baseline; gap: 4px 8px; margin-top: 6px;
+}
+.cx-comms-day:first-child { margin-top: 0; }
+.cx-comms-day-label {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 999px; padding: 2px 10px;
+  font-size: 11px; font-weight: 700;
+}
+.cx-comms-day-label--today {
+  border-color: color-mix(in oklab, var(--accent-live) 45%, transparent);
+  color: var(--accent-live);
+}
+.cx-comms-day-counts {
+  font-size: 10.5px; font-weight: 600; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+/* — compact entry cards — */
+.cx-comms-entry {
+  position: relative; margin-left: 22px; min-width: 0;
+  display: flex; flex-direction: column; gap: 4px;
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--card); padding: 9px 12px;
+  transition: border-color 0.15s ease;
+}
+.cx-comms-entry:hover { border-color: color-mix(in oklab, var(--accent-live) 45%, transparent); }
+.cx-comms-node {
+  position: absolute; left: -20px; top: 13px; width: 12px; height: 12px;
+  border-radius: 999px; background: var(--card); border: 2.5px solid var(--border);
+}
+.cx-comms-entry[data-dir="in"] .cx-comms-node {
+  border-color: var(--accent-live);
+  background: color-mix(in oklab, var(--accent-live) 22%, var(--card));
+}
+.cx-comms-entry[data-dir="out"] .cx-comms-node { border-color: var(--cx-comms-email); }
+
+.cx-comms-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+
+/* direction glyph chips — in / out, arrow glyphs as text */
+.cx-comms-dir {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 1px 8px 1px 6px; border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--border) 70%, transparent);
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em;
+  text-transform: uppercase; color: var(--muted-foreground); white-space: nowrap;
+}
+.cx-comms-dir::before {
+  content: "\2193"; font-family: var(--cx-comms-mono);
+  font-size: 11px; font-weight: 700; line-height: 1;
+}
+.cx-comms-dir--in {
+  color: var(--accent-live);
+  border-color: color-mix(in oklab, var(--accent-live) 40%, transparent);
+  background: color-mix(in oklab, var(--accent-live) 8%, var(--card));
+}
+.cx-comms-dir--in::before { color: var(--accent-live); }
+.cx-comms-dir--out::before { content: "\2191"; color: var(--muted-foreground); }
+
+/* channel chips — call / SMS / WhatsApp / email */
+.cx-comms-chip {
+  display: inline-flex; align-items: center; padding: 1px 9px;
+  border-radius: 999px; border: 1px solid color-mix(in oklab, var(--cx-comms-email) 35%, transparent);
+  background: var(--cx-comms-email-bg); color: var(--cx-comms-email);
+  font-size: 11px; font-weight: 700; white-space: nowrap;
+}
+.cx-comms-chip--call {
+  color: var(--cx-comms-call); background: var(--cx-comms-call-bg);
+  border-color: color-mix(in oklab, var(--cx-comms-call) 35%, transparent);
+}
+.cx-comms-chip--sms {
+  color: var(--cx-comms-sms); background: var(--cx-comms-sms-bg);
+  border-color: color-mix(in oklab, var(--cx-comms-sms) 35%, transparent);
+}
+.cx-comms-chip--whatsapp {
+  color: var(--cx-comms-whatsapp); background: var(--cx-comms-whatsapp-bg);
+  border-color: color-mix(in oklab, var(--cx-comms-whatsapp) 35%, transparent);
+}
+
+/* identity row: name, MR chip link, time, staff initials */
+.cx-comms-name {
+  font-size: 13.5px; font-weight: 600; min-width: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.cx-comms-mr {
+  flex-shrink: 0; display: inline-flex; align-items: center;
+  padding: 1px 8px; border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--accent-live) 40%, transparent);
+  background: color-mix(in oklab, var(--accent-live) 8%, var(--card));
+  color: var(--accent-live); font-family: var(--cx-comms-mono);
+  font-size: 10.5px; font-weight: 700; cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+.cx-comms-mr:hover { border-color: var(--accent-live); }
+.cx-comms-when {
+  margin-left: auto; flex-shrink: 0; font-family: var(--cx-comms-mono);
+  font-size: 11px; font-weight: 600; color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.cx-comms-staff {
+  flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 999px;
+  background: var(--muted); color: var(--muted-foreground);
+  font-size: 10px; font-weight: 700; letter-spacing: 0.02em;
+}
+
+/* body: reason line, outcome + phone + open next-step loop */
+.cx-comms-line {
+  font-size: 12.5px; color: var(--foreground);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.cx-comms-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.cx-comms-outcome {
+  font-size: 11.5px; color: var(--muted-foreground);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%;
+}
+.cx-comms-phone { font-family: var(--cx-comms-mono); font-size: 11px; color: var(--muted-foreground); }
+.cx-comms-next {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 1px 8px; border-radius: 999px;
+  background: var(--cx-warn-bg); color: var(--cx-warn);
+  font-size: 11px; font-weight: 600;
+}
+
+/* — log-a-call hint + footer — */
+.cx-comms-hint {
+  margin-top: 12px; border: 1px dashed color-mix(in oklab, var(--border) 80%, var(--muted-foreground));
+  border-radius: var(--radius-md); padding: 8px 12px;
+  font-size: 11.5px; color: var(--muted-foreground);
+}
+.cx-comms-hint strong { color: var(--foreground); font-weight: 600; }
+.cx-comms-note { margin-top: 8px; font-size: 11px; color: var(--muted-foreground); }
+
+/* — desktop expansion — */
+@media (min-width: 640px) {
+  .cx-comms-entry { padding: 10px 14px; }
+  .cx-comms-line { font-size: 13px; }
+  .cx-comms-search { max-width: 260px; }
+}
+
+/* — compact adjustments (mobile-first) — */
+@media (max-width: 640px) {
+  .cx-comms-tab { min-height: 36px; padding: 6px 13px; }
+  /* the MR chip is a link — hold its tap area at the 36px floor */
+  .cx-comms-mr { min-height: 36px; }
+  .cx-comms-search { min-height: 36px; max-width: none; flex-basis: 100%; }
+  .cx-comms-entry { margin-left: 20px; padding: 8px 10px; }
+  .cx-comms-node { left: -18px; }
+  .cx-comms-name { font-size: 13px; }
+  .cx-comms-line { white-space: normal; }
+  .cx-comms-outcome { white-space: normal; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-comms-tab, .cx-comms-entry, .cx-comms-mr { transition: none; }
+}

@@ -1638,3 +1638,153 @@
   border-radius: 0;
   background: var(--card);
 }
+
+
+/* ui-labjobs — Optical lab jobs (CxS default, board-compat layer)
+   The legacy sheet for this id lives in capsule-defaults-mdui.ts and is
+   JOINED with this layer by the DEFAULT_CAPSULE_STYLES cascade (same-id
+   entries concatenate, never replace). This layer styles the shared
+   ClinicTableBoard classes the id renders while it rides the ARMS map in
+   MdUiBlocks.tsx; the ui-labjobs capsule agent owns this file and may grow
+   it freely — the legacy sheet keeps styling the original arm's classes. */
+:root {
+  --ctb-accent: var(--accent-live);
+  --ctb-ink: var(--fcx-accent-foreground, #ffffff);
+}
+
+.cx-ctb { min-width: 0; }
+.cx-ctb-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0; }
+.cx-ctb-stat { border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card); padding: 8px 12px; }
+.cx-ctb-stat-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+.cx-ctb-stat-value { font-size: 15px; font-weight: 700; }
+.cx-ctb-toolbar { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.cx-ctb-tab {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px;
+  border-radius: 999px; border: 1px solid var(--border); background: var(--card);
+  color: var(--foreground); font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.cx-ctb-tab--on { background: var(--ctb-accent); border-color: var(--ctb-accent); color: var(--ctb-ink); }
+.cx-ctb-tab-count { padding: 0 6px; border-radius: 999px; font-size: 11px; background: var(--muted); color: var(--muted-foreground); }
+.cx-ctb-pipeline { margin-top: 10px; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); align-items: start; }
+.cx-ctb-col { min-width: 0; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--background); padding: 8px; }
+.cx-ctb-col-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 2px 4px; }
+.cx-ctb-col-title { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+.cx-ctb-col-count { font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--muted); color: var(--muted-foreground); }
+.cx-ctb-card {
+  display: block; width: 100%; text-align: left; cursor: pointer;
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--card); padding: 10px 12px; color: var(--foreground);
+}
+.cx-ctb-card-name { font-size: 13.5px; font-weight: 600; }
+.cx-ctb-card-sub { margin-top: 2px; font-size: 11.5px; color: var(--muted-foreground); }
+.cx-ctb-chips { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px; }
+.cx-ctb-rows { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.cx-ctb-row {
+  display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+  border: 1px solid var(--border); border-left: 3px solid var(--border);
+  border-radius: var(--radius-md); background: var(--card);
+  padding: 10px 12px; color: var(--foreground); cursor: pointer; min-width: 0;
+}
+.cx-ctb-row--overdue { border-left-color: var(--cx-err); background: var(--cx-err-bg); }
+.cx-ctb-row--soon { border-left-color: var(--cx-warn); background: var(--cx-warn-bg); }
+.cx-ctb-main { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cx-ctb-name { font-size: 13.5px; font-weight: 600; }
+.cx-ctb-sub { font-size: 11.5px; color: var(--muted-foreground); }
+.cx-ctb-due { margin-left: auto; flex-shrink: 0; }
+.cx-ctb-note { margin-top: 10px; font-size: 11px; color: var(--muted-foreground); }
+
+@media (max-width: 640px) {
+  .cx-ctb-pipeline { grid-template-columns: 1fr; }
+  .cx-ctb-row { flex-wrap: wrap; }
+  .cx-ctb-due { margin-left: 0; }
+  .cx-ctb-tab { min-height: 36px; }
+}
+
+/* === bench layer — the dedicated LabJobsBoard arm (CxS default) ==========
+   Class family cx-labj-*: the outsource bench identity. Mono job codes,
+   the promise clock per row (sent → expected → back), lab + job-type +
+   OPT- order chips, and the overdue red edge that turns delayed rows
+   into today's phone calls. Relative selectors only; status ink comes
+   from the base layer's --cx-ok/--cx-warn/--cx-err tokens (never hex). */
+:root {
+  --labj-accent: var(--accent-live);
+  --labj-ink: var(--fcx-accent-foreground, #ffffff);
+  --labj-mono: var(--fcx-font-mono, var(--font-geist-mono, ui-monospace)), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* — promise pulse: jobs · open · overdue · lab spend — */
+.cx-labj-pulse { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0; }
+.cx-labj-tile { flex: 1 1 110px; min-width: 0; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card); padding: 8px 12px; }
+.cx-labj-tile-label { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+.cx-labj-tile-value { display: block; margin-top: 2px; font-family: var(--labj-mono); font-size: 16px; font-weight: 700; }
+.cx-labj-tile--late { border-color: color-mix(in oklab, var(--cx-err) 45%, transparent); background: var(--cx-err-bg); }
+.cx-labj-tile--late .cx-labj-tile-value { color: var(--cx-err); }
+
+/* — chase hint: the band that names today's lab phone calls — */
+.cx-labj-chase {
+  margin-top: 10px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px;
+  border: 1px solid color-mix(in oklab, var(--cx-warn) 45%, transparent);
+  border-left: 3px solid var(--cx-warn); border-radius: var(--radius-md);
+  background: var(--cx-warn-bg); padding: 8px 12px;
+}
+.cx-labj-chase-text { font-size: 12px; font-weight: 700; }
+.cx-labj-chase-who { font-family: var(--labj-mono); font-size: 11px; color: var(--muted-foreground); min-width: 0; }
+
+/* — tabs: stage counts + lab filter chips — */
+.cx-labj-toolbar { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.cx-labj-tab {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px;
+  border-radius: 999px; border: 1px solid var(--border); background: var(--card);
+  color: var(--foreground); font-size: 12px; font-weight: 600; cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.cx-labj-tab--mono { font-family: var(--labj-mono); font-size: 11px; }
+.cx-labj-tab--late { border-color: color-mix(in oklab, var(--cx-warn) 55%, transparent); color: var(--cx-warn); }
+.cx-labj-tab--on { background: var(--labj-accent); border-color: var(--labj-accent); color: var(--labj-ink); }
+.cx-labj-tab-count { padding: 0 6px; border-radius: 999px; font-family: var(--labj-mono); font-size: 11px; background: var(--muted); color: var(--muted-foreground); }
+.cx-labj-tab-count--late { background: color-mix(in oklab, var(--cx-warn) 18%, var(--card)); color: var(--cx-warn); }
+.cx-labj-tab--on .cx-labj-tab-count { background: color-mix(in oklab, var(--labj-ink) 22%, transparent); color: inherit; }
+
+/* — job rows: mono code · bench edge · promise clock — */
+.cx-labj-rows { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.cx-labj-row {
+  display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+  border: 1px solid var(--border); border-left: 3px solid var(--border);
+  border-radius: var(--radius-md); background: var(--card);
+  padding: 10px 12px; color: var(--foreground); cursor: pointer; min-width: 0;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.cx-labj-row:hover { border-color: color-mix(in oklab, var(--labj-accent) 45%, var(--border)); }
+.cx-labj-row--late { border-left-color: var(--cx-err); background: var(--cx-err-bg); }
+.cx-labj-row--late:hover { border-left-color: var(--cx-err); background: var(--cx-err-bg); }
+.cx-labj-row--soon { border-left-color: var(--cx-warn); background: var(--cx-warn-bg); }
+.cx-labj-row--soon:hover { border-left-color: var(--cx-warn); background: var(--cx-warn-bg); }
+.cx-labj-row--done { opacity: 0.82; }
+.cx-labj-job { flex-shrink: 0; min-width: 62px; font-family: var(--labj-mono); font-size: 12px; font-weight: 700; color: var(--labj-accent); }
+.cx-labj-job--late { color: var(--cx-err); }
+.cx-labj-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cx-labj-name { font-size: 13.5px; font-weight: 600; }
+.cx-labj-sub { font-size: 11.5px; color: var(--muted-foreground); }
+.cx-labj-chips { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px; }
+.cx-labj-mono { font-family: var(--labj-mono); }
+.cx-labj-clock { flex-shrink: 0; margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+.cx-labj-clock-line { font-family: var(--labj-mono); font-size: 10.5px; color: var(--muted-foreground); white-space: nowrap; }
+.cx-labj-note { margin-top: 10px; font-size: 11px; color: var(--muted-foreground); }
+
+@media (min-width: 640px) {
+  .cx-labj-tile { flex: 0 1 auto; }
+  .cx-labj-clock-line { font-size: 11px; }
+}
+
+@media (max-width: 640px) {
+  .cx-labj-toolbar { gap: 5px; }
+  .cx-labj-tab { padding: 5px 10px; min-height: 36px; }
+  .cx-labj-tile { flex: 1 1 45%; }
+  .cx-labj-row { flex-wrap: wrap; gap: 8px; padding: 10px; }
+  .cx-labj-clock { margin-left: 0; width: 100%; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .cx-labj-clock-line { white-space: normal; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-labj-tab, .cx-labj-row { transition: none; }
+}

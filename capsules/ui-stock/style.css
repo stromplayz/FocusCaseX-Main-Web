@@ -1474,3 +1474,158 @@
   border-radius: 0;
   background: var(--card);
 }
+
+
+/* ui-stock — Stock & inventory (CxS default, board-compat + alarm sheet)
+   The legacy sheet for this id lives in capsule-defaults-mdui.ts and is
+   JOINED with this layer by the DEFAULT_CAPSULE_STYLES cascade (same-id
+   entries concatenate, never replace). Part 1 below styles the shared
+   ClinicTableBoard classes the id rendered while it rode the ARMS map;
+   Part 2 is the alarm identity for the dedicated StockBoard arm
+   (mdui/boards/StockBoard.tsx): shortfall left-edges, a dense purchase
+   list, tokens only, mobile-first with a 640px compaction block. */
+
+/* ============ Part 1 — shared ClinicTableBoard compat layer ============ */
+:root {
+  --ctb-accent: var(--accent-live);
+  --ctb-ink: var(--fcx-accent-foreground, #ffffff);
+  --stock-accent: var(--accent-live);
+  --stock-ink: var(--fcx-accent-foreground, #ffffff);
+}
+
+.cx-ctb { min-width: 0; }
+.cx-ctb-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0; }
+.cx-ctb-stat { border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card); padding: 8px 12px; }
+.cx-ctb-stat-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+.cx-ctb-stat-value { font-size: 15px; font-weight: 700; }
+.cx-ctb-toolbar { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.cx-ctb-tab {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px;
+  border-radius: 999px; border: 1px solid var(--border); background: var(--card);
+  color: var(--foreground); font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.cx-ctb-tab--on { background: var(--ctb-accent); border-color: var(--ctb-accent); color: var(--ctb-ink); }
+.cx-ctb-tab-count { padding: 0 6px; border-radius: 999px; font-size: 11px; background: var(--muted); color: var(--muted-foreground); }
+.cx-ctb-rows { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.cx-ctb-row {
+  display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+  border: 1px solid var(--border); border-left: 3px solid var(--border);
+  border-radius: var(--radius-md); background: var(--card);
+  padding: 10px 12px; color: var(--foreground); cursor: pointer; min-width: 0;
+}
+.cx-ctb-row--overdue { border-left-color: var(--cx-err); background: var(--cx-err-bg); }
+.cx-ctb-row--soon { border-left-color: var(--cx-warn); background: var(--cx-warn-bg); }
+.cx-ctb-row--later { border-left-color: var(--ctb-accent); }
+.cx-ctb-main { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cx-ctb-name { font-size: 13.5px; font-weight: 600; }
+.cx-ctb-sub { font-size: 11.5px; color: var(--muted-foreground); }
+.cx-ctb-chips { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px; }
+.cx-ctb-due { margin-left: auto; flex-shrink: 0; }
+.cx-ctb-tiles { margin-top: 10px; display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cx-ctb-tile { min-width: 0; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--card); padding: 12px 14px; }
+.cx-ctb-tile-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+.cx-ctb-tile-value { font-size: 18px; font-weight: 700; }
+.cx-ctb-note { margin-top: 10px; font-size: 11px; color: var(--muted-foreground); }
+
+@media (max-width: 640px) {
+  .cx-ctb-row { flex-wrap: wrap; }
+  .cx-ctb-due { margin-left: 0; }
+  .cx-ctb-tiles { grid-template-columns: 1fr; }
+  .cx-ctb-tab { min-height: 36px; }
+}
+
+/* ============ Part 2 — StockBoard alarm sheet (cx-stock-*) ============
+   Alarm identity: every at/below row carries a 4px shortfall left-edge
+   (amber; red when stock hits zero), the purchase list stays dense, and
+   the alarm cards tint through the base layer's --cx-* tokens only. */
+.cx-stock { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+
+/* — alarm header — */
+.cx-stock-alarms { margin-top: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.cx-stock-alarm {
+  min-width: 0; display: flex; flex-direction: column; gap: 1px;
+  border: 1px solid var(--border); border-left: 4px solid var(--border);
+  border-radius: var(--radius-md); background: var(--card); padding: 9px 12px;
+}
+.cx-stock-alarm--bad { border-left-color: var(--cx-err); background: var(--cx-err-bg); }
+.cx-stock-alarm--warn { border-left-color: var(--cx-warn); background: var(--cx-warn-bg); }
+.cx-stock-alarm--good { border-left-color: var(--cx-ok); background: var(--cx-ok-bg); }
+.cx-stock-alarm--bad .cx-stock-alarm-value,
+.cx-stock-alarm--warn .cx-stock-alarm-value,
+.cx-stock-alarm--good .cx-stock-alarm-value { color: var(--cx-err); }
+.cx-stock-alarm--warn .cx-stock-alarm-value { color: var(--cx-warn); }
+.cx-stock-alarm--good .cx-stock-alarm-value { color: var(--cx-ok); }
+.cx-stock-alarm-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+.cx-stock-alarm-value { font-size: 20px; font-weight: 700; line-height: 1.2; }
+.cx-stock-alarm-sub { font-size: 11px; color: var(--muted-foreground); }
+/* the lead alarm spans the row on phones */
+.cx-stock-alarms .cx-stock-alarm:first-child { grid-column: 1 / -1; }
+
+/* — freshness hint (days-since-updated) — */
+.cx-stock-hint { margin-top: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 11.5px; color: var(--muted-foreground); }
+
+/* — dense purchase list — */
+.cx-stock-list { margin-top: 0; display: flex; flex-direction: column; gap: 6px; }
+.cx-stock-list-head { margin-top: 0; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+.cx-stock-row {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px;
+  width: 100%; min-width: 0; text-align: left; cursor: pointer;
+  border: 1px solid var(--border); border-left: 4px solid var(--cx-warn);
+  border-radius: var(--radius-md); background: var(--card);
+  padding: 8px 10px; color: var(--foreground);
+}
+.cx-stock-row:hover { border-color: color-mix(in oklab, var(--foreground) 30%, var(--border)); border-left-color: var(--cx-warn); }
+.cx-stock-row--zero { border-left-color: var(--cx-err); background: var(--cx-err-bg); }
+.cx-stock-row--zero:hover { border-left-color: var(--cx-err); }
+.cx-stock-main { min-width: 0; flex: 1 1 100%; display: flex; flex-direction: column; gap: 1px; }
+.cx-stock-name { font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.cx-stock-sub { font-size: 11px; color: var(--muted-foreground); overflow-wrap: anywhere; }
+.cx-stock-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.cx-stock-chips .cx-chip { font-size: 11px; padding: 2px 8px; }
+.cx-stock-healthy {
+  margin-top: 0; padding: 12px 14px; text-align: center; font-style: italic;
+  font-size: 12.5px; color: var(--muted-foreground); border-radius: var(--radius-md);
+  border: 1px dashed color-mix(in oklab, var(--cx-ok) 55%, var(--border));
+  background: var(--cx-ok-bg);
+}
+
+/* — category tiles — */
+.cx-stock-tiles { margin-top: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.cx-stock-tile {
+  min-width: 0; display: flex; flex-direction: column; gap: 1px;
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--card); padding: 9px 12px;
+}
+.cx-stock-tile--hot { border-left: 4px solid var(--cx-warn); }
+.cx-stock-tile-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); overflow-wrap: anywhere; }
+.cx-stock-tile-value { font-size: 17px; font-weight: 700; }
+.cx-stock-tile-sub { font-size: 11px; color: var(--muted-foreground); }
+.cx-stock-tile-sub--warn { color: var(--cx-warn); }
+
+/* — quick actions — */
+.cx-stock-actions { margin-top: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.cx-stock-actions .cx-btn { flex: 1 1 auto; min-width: 0; }
+
+/* — footnote — */
+.cx-stock-note { margin-top: 0; font-size: 11px; color: var(--muted-foreground); }
+
+/* — desktop expansion — */
+@media (min-width: 640px) {
+  .cx-stock-alarms { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cx-stock-alarms .cx-stock-alarm:first-child { grid-column: auto; }
+  .cx-stock-main { flex: 1 1 auto; }
+  .cx-stock-chips { margin-left: auto; }
+  .cx-stock-tiles { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .cx-stock-actions .cx-btn { flex: 0 0 auto; }
+}
+
+/* — mobile compaction — */
+@media (max-width: 640px) {
+  .cx-stock { gap: 9px; }
+  .cx-stock-row { padding: 10px 12px; }
+  .cx-stock-chips { flex: 1 1 100%; }
+  .cx-stock-chips .cx-chip { padding: 4px 10px; }
+  .cx-stock-alarm-value { font-size: 18px; }
+}
+
+/* no motion in this sheet — nothing to flatten under prefers-reduced-motion */

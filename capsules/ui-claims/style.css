@@ -1525,3 +1525,195 @@
   border-radius: 0;
   background: var(--card);
 }
+
+
+/* ui-claims — Insurance claims / TPA desk (CxS default, dedicated-arm layer)
+   The legacy sheet for this id (capsule-defaults-mdui.ts) carries the
+   fcx-claims tab / pill / pulse family and is JOINED with this layer by the
+   DEFAULT_CAPSULE_STYLES cascade — same-id entries concatenate, never
+   replace. This sheet is the claims-desk identity: pre-auth ₹ tiles,
+   insurer chips, lane rhythm, query amber edge, ageing chips. The compact
+   cx-ctb block at the bottom keeps the shared ClinicTableBoard presentable
+   while the ARMS swap in MdUiBlocks.tsx is pending; it can be dropped after. */
+
+:root {
+  --clx-accent: var(--accent-live);
+  --clx-accent-ink: var(--fcx-accent-foreground, #ffffff);
+  /* the legacy sheet pins a literal blue; re-point it to the live accent */
+  --fcx-claims-accent: var(--accent-live);
+}
+
+/* — pre-auth ₹ tiles: filed / query / settled (settled bar spans mobile) — */
+.fcx-claims-desk { min-width: 0; }
+.fcx-claims-tiles { margin-top: 0; display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fcx-claims-tile {
+  min-width: 0; display: flex; flex-direction: column; gap: 1px;
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--card); padding: 8px 12px;
+}
+.fcx-claims-tile--settled { grid-column: 1 / -1; }
+.fcx-claims-tile-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+.fcx-claims-tile-value {
+  font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums;
+  font-family: var(--fcx-font-mono, var(--font-geist-mono, ui-monospace)), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.fcx-claims-tile-sub { font-size: 10.5px; color: var(--muted-foreground); }
+.fcx-claims-tile--warn { border-color: color-mix(in oklab, var(--cx-warn) 45%, transparent); }
+.fcx-claims-tile--warn .fcx-claims-tile-value { color: var(--cx-warn); }
+.fcx-claims-tile--ok { border-color: color-mix(in oklab, var(--cx-ok) 45%, transparent); }
+.fcx-claims-tile--ok .fcx-claims-tile-value { color: var(--cx-ok); }
+
+/* — insurer chips ride the legacy .fcx-claims-tabs family; rhythm only — */
+.fcx-claims-tabs { margin-top: 10px; }
+
+/* — lane rail: eligibility → pre-auth → approved → queried → denied
+     (branch) → billed → settled; horizontal snap strip, columns pinned — */
+.fcx-claims-lanes {
+  margin-top: 0; /* gap comes from .fcx-claims-tabs' margin-bottom */
+  display: grid; gap: 10px; grid-auto-flow: column;
+  grid-auto-columns: minmax(242px, 82vw);
+  overflow-x: auto; scroll-snap-type: x proximity;
+  padding-bottom: 4px; min-width: 0;
+}
+.fcx-claims-lane {
+  min-width: 0; display: flex; flex-direction: column; gap: 6px; scroll-snap-align: start;
+  border: 1px solid var(--border);
+  border-top: 2px solid color-mix(in oklab, var(--border) 75%, transparent);
+  border-radius: var(--radius-lg);
+  background: color-mix(in oklab, var(--background) 55%, transparent);
+  padding: 8px;
+}
+.fcx-claims-lane-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
+.fcx-claims-lane-title {
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.fcx-claims-lane-count {
+  flex-shrink: 0; font-size: 11px; font-weight: 700; padding: 0 8px; border-radius: 999px;
+  background: var(--muted); color: var(--muted-foreground);
+  font-family: var(--fcx-font-mono, var(--font-geist-mono, ui-monospace)), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.fcx-claims-lane-money {
+  font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--foreground);
+  font-family: var(--fcx-font-mono, var(--font-geist-mono, ui-monospace)), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.fcx-claims-lane--query { border-top-color: var(--cx-warn); }
+.fcx-claims-lane--denied {
+  border-style: dashed; border-top-style: solid; border-top-color: var(--cx-err);
+  background: color-mix(in oklab, var(--cx-err-bg) 40%, transparent);
+}
+.fcx-claims-lane--settled { border-top-color: var(--cx-ok); }
+
+/* — claim cards — */
+.fcx-claims-card {
+  display: flex; flex-direction: column; gap: 2px; width: 100%; min-width: 0;
+  text-align: left; cursor: pointer; color: var(--foreground);
+  border: 1px solid color-mix(in oklab, var(--border) 70%, transparent);
+  border-left: 3px solid var(--border);
+  border-radius: var(--radius-md); background: var(--card); padding: 8px 10px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.fcx-claims-card:hover {
+  border-color: color-mix(in oklab, var(--clx-accent) 50%, transparent);
+  border-left-color: color-mix(in oklab, var(--clx-accent) 60%, transparent);
+}
+.fcx-claims-card:focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--clx-accent) 60%, transparent); outline-offset: 2px;
+}
+/* query amber edge — the Queried stage IS the chase */
+.fcx-claims-card--query { border-left-color: var(--cx-warn); background: var(--cx-warn-bg); }
+.fcx-claims-card--query:hover {
+  border-color: color-mix(in oklab, var(--cx-warn) 55%, transparent);
+  border-left-color: var(--cx-warn);
+}
+.fcx-claims-card--denied { border-left-color: var(--cx-err); }
+.fcx-claims-card-meta { margin-top: 6px; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+.fcx-claims-card-meta .fcx-claims-pending { margin-left: auto; }
+
+/* — solid amber query pill (matches the settled pill's weight) — */
+.fcx-claims-pill--query { border-color: var(--cx-warn); background: var(--cx-warn); color: var(--card); }
+
+/* — ageing chips: days in stage, amber past aging-warn — */
+.fcx-claims-age {
+  display: inline-flex; align-items: center; flex-shrink: 0; white-space: nowrap;
+  border: 1px solid color-mix(in oklab, var(--muted-foreground) 40%, transparent);
+  border-radius: 999px; background: var(--muted); padding: 0 7px;
+  font-size: 10px; font-weight: 700; line-height: 18px; font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground);
+  font-family: var(--fcx-font-mono, var(--font-geist-mono, ui-monospace)), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.fcx-claims-age--warn {
+  border-color: color-mix(in oklab, var(--cx-warn) 55%, transparent);
+  background: var(--cx-warn-bg); color: var(--cx-warn);
+}
+
+/* — footer — */
+.fcx-claims-foot { margin-top: 10px; font-size: 11px; color: var(--muted-foreground); }
+
+@media (min-width: 640px) {
+  .fcx-claims-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fcx-claims-tile--settled { grid-column: auto; }
+  .fcx-claims-lanes { grid-auto-columns: minmax(216px, 1fr); padding-bottom: 6px; }
+}
+
+@media (max-width: 640px) {
+  .fcx-claims-tile { padding: 7px 10px; }
+  .fcx-claims-tile-value { font-size: 13.5px; }
+  .fcx-claims-card { padding: 8px 9px; }
+  .fcx-claims-card-meta .fcx-claims-pending { margin-left: 0; /* money wraps under the pills */ }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fcx-claims-card, .fcx-claims-tab { transition: none; }
+  .fcx-claims-lanes { scroll-snap-type: none; }
+}
+
+/* — board-compat: shared ClinicTableBoard classes (pre-swap rendering) — */
+.cx-ctb { min-width: 0; }
+.cx-ctb-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0; }
+.cx-ctb-stat { border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card); padding: 8px 12px; }
+.cx-ctb-stat-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+.cx-ctb-stat-value { font-size: 15px; font-weight: 700; font-family: var(--fcx-font-mono, ui-monospace), monospace; }
+.cx-ctb-toolbar { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.cx-ctb-tab {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px;
+  border-radius: 999px; border: 1px solid var(--border); background: var(--card);
+  color: var(--foreground); font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.cx-ctb-tab--on { background: var(--clx-accent); border-color: var(--clx-accent); color: var(--clx-accent-ink); }
+.cx-ctb-tab-count { padding: 0 6px; border-radius: 999px; font-size: 11px; background: var(--muted); color: var(--muted-foreground); }
+.cx-ctb-pipeline { margin-top: 10px; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); align-items: start; }
+.cx-ctb-col { min-width: 0; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--background); padding: 8px; }
+.cx-ctb-col-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 2px 4px; }
+.cx-ctb-col-title { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+.cx-ctb-col-count { font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--muted); color: var(--muted-foreground); }
+.cx-ctb-card {
+  display: block; width: 100%; text-align: left; cursor: pointer;
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--card); padding: 10px 12px; color: var(--foreground);
+}
+.cx-ctb-card-name { font-size: 13.5px; font-weight: 600; }
+.cx-ctb-card-sub { margin-top: 2px; font-size: 11.5px; color: var(--muted-foreground); }
+.cx-ctb-chips { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px; }
+.cx-ctb-rows { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.cx-ctb-row {
+  display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+  border: 1px solid var(--border); border-left: 3px solid var(--border);
+  border-radius: var(--radius-md); background: var(--card);
+  padding: 10px 12px; color: var(--foreground); cursor: pointer; min-width: 0;
+}
+.cx-ctb-row--overdue { border-left-color: var(--cx-err); background: var(--cx-err-bg); }
+.cx-ctb-row--soon { border-left-color: var(--cx-warn); background: var(--cx-warn-bg); }
+.cx-ctb-main { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cx-ctb-name { font-size: 13.5px; font-weight: 600; }
+.cx-ctb-sub { font-size: 11.5px; color: var(--muted-foreground); }
+.cx-ctb-due { margin-left: auto; flex-shrink: 0; }
+.cx-ctb-note { margin-top: 10px; font-size: 11px; color: var(--muted-foreground); }
+
+@media (max-width: 640px) {
+  .cx-ctb-pipeline { grid-template-columns: 1fr; }
+  .cx-ctb-row { flex-wrap: wrap; }
+  .cx-ctb-due { margin-left: 0; }
+  /* legacy sheet ships no mobile min-height for its pills — clear the 36px tap floor */
+  .cx-ctb-tab, .fcx-claims-tab { min-height: 36px; }
+}

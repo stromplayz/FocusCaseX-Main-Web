@@ -1,0 +1,7 @@
+# Lab jobs board behavior — edit any line and re-render
+stats: true
+counts: true
+open-note: true
+refresh: true
+aging-warn: 1
+chase-hint: 2

@@ -1,7 +1,9 @@
-note: Clinic/PurchaseOrders.md
-supplier: all
+title: Dispensing counter
+note: Clinic/Opticals.md
+book: Clinic/Appointment.md
+pickup: Ready
 stages:
-  - draft
-  - ordered
-  - shipped
-  - paid
+  - Order placed|order placed, placed
+  - Cutting|cutting
+  - Ready|ready
+  - Delivered|delivered, picked up

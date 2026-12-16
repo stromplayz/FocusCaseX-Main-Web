@@ -1,8 +1,17 @@
 note: Clinic/Insurance.md
+table: patient, insurer, settled
 stages:
   - Eligibility|eligibility, eligible
   - Pre-auth sent|pre-auth sent, preauth
   - Approved|approved
+  - Queried|query, query raised, docs pending
   - Denied|denied, rejected
   - Billed|billed
   - Settled|settled, paid
+money:
+  - Pre-auth ₹
+  - Approved ₹
+  - Billed ₹
+  - Settled ₹
+insurer: Insurer / TPA
+aging-warn: 14

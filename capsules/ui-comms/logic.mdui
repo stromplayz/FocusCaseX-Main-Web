@@ -1,0 +1,3 @@
+filters: direction, channel, staff, today, loops, search
+actions: log-comms-call
+open-patient: true
