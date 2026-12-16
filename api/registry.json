@@ -1,6 +1,6 @@
 {
   "schema": "fcx.market.registry.v1",
-  "generatedAt": "2026-12-16T18:18:10.082Z",
+  "generatedAt": "2026-12-16T18:39:40.907Z",
   "coreVersion": "2.2.4",
   "app": {
     "name": "FocusCaseX",
@@ -208,10 +208,10 @@
   },
   "counts": {
     "plugin": 24,
-    "capsule": 60,
-    "theme": 23,
+    "capsule": 66,
+    "theme": 24,
     "template": 16,
-    "all": 123,
+    "all": 130,
     "bundles": 4
   },
   "items": [
@@ -3747,6 +3747,218 @@
       },
       "files": {
         "vars": "themes/solo-optometry.json"
+      }
+    },
+    {
+      "id": "capsule:ui-consult-header",
+      "kind": "capsule",
+      "name": "Consultation header",
+      "tagline": "Patient context bar for the Consultation page — MR/name search over the vault's patient f…",
+      "description": "Patient context for the Consultation page — MR/name search over the vault's charts, the allergy banner, last-visit VA/IOP/Rx chips and the encounter strip with visit type and mode.",
+      "author": "CaseX Labs",
+      "version": "1.0.0",
+      "category": "Clinical",
+      "tags": [
+        "capsule",
+        "clinical",
+        "consultation",
+        "header"
+      ],
+      "icon": "BadgeCheck",
+      "rating": null,
+      "reviews": 110,
+      "downloads": 3162,
+      "released": "2026-12-15",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "capsuleId": "ui-consult-header"
+      },
+      "files": {
+        "spec": "capsules/ui-consult-header/spec.mdui",
+        "style": "capsules/ui-consult-header/style.css",
+        "logic": "capsules/ui-consult-header/logic.mdui"
+      }
+    },
+    {
+      "id": "capsule:ui-consult-diagnosis",
+      "kind": "capsule",
+      "name": "Consultation diagnosis",
+      "tagline": "Coded diagnosis builder for the Consultation page — search-as-you-type over the ICD-10 op…",
+      "description": "Coded diagnosis builder — search-as-you-type over the ICD-10 ophthalmic catalog, eye-side rows with the first-primary star, and the problem list that syncs back to the patient file.",
+      "author": "CaseX Labs",
+      "version": "1.0.0",
+      "category": "Clinical",
+      "tags": [
+        "capsule",
+        "clinical",
+        "consultation",
+        "diagnosis"
+      ],
+      "icon": "Search",
+      "rating": null,
+      "reviews": 124,
+      "downloads": 1020,
+      "released": "2026-12-15",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "capsuleId": "ui-consult-diagnosis"
+      },
+      "files": {
+        "spec": "capsules/ui-consult-diagnosis/spec.mdui",
+        "style": "capsules/ui-consult-diagnosis/style.css"
+      }
+    },
+    {
+      "id": "capsule:ui-consult-rx",
+      "kind": "capsule",
+      "name": "Consultation prescriptions",
+      "tagline": "The Consultation page's prescriptions builder — formulary quick-pick cards and a custom d…",
+      "description": "The encounter's prescription desk — formulary quick-pick cards and a custom drug-line editor beside the per-eye glasses and contact-lens Rx grid with copy-from-last-visit.",
+      "author": "CaseX Labs",
+      "version": "1.0.0",
+      "category": "Clinical",
+      "tags": [
+        "capsule",
+        "clinical",
+        "consultation",
+        "prescriptions"
+      ],
+      "icon": "PenLine",
+      "rating": null,
+      "reviews": 137,
+      "downloads": 1721,
+      "released": "2026-12-15",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "capsuleId": "ui-consult-rx"
+      },
+      "files": {
+        "spec": "capsules/ui-consult-rx/spec.mdui",
+        "style": "capsules/ui-consult-rx/style.css"
+      }
+    },
+    {
+      "id": "capsule:ui-consult-followup",
+      "kind": "capsule",
+      "name": "Consultation follow-up",
+      "tagline": "Follow-up desk for the consultation — review-interval chips with an auto-computed due dat…",
+      "description": "The follow-up and advice desk — review-interval chips with an auto-computed due date, one-tap booking of the review appointment, advice chips and the disposition lines previewed before they land in the patient file.",
+      "author": "CaseX Labs",
+      "version": "1.0.0",
+      "category": "Clinical",
+      "tags": [
+        "capsule",
+        "clinical",
+        "consultation",
+        "follow-up"
+      ],
+      "icon": "CalendarDays",
+      "rating": null,
+      "reviews": 267,
+      "downloads": 4827,
+      "released": "2026-12-15",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "capsuleId": "ui-consult-followup"
+      },
+      "files": {
+        "spec": "capsules/ui-consult-followup/spec.mdui",
+        "style": "capsules/ui-consult-followup/style.css"
+      }
+    },
+    {
+      "id": "capsule:ui-consult-summary",
+      "kind": "capsule",
+      "name": "Consultation summary",
+      "tagline": "Closing block of the Consultation page — the auto-composed visit summary sheet (identity,…",
+      "description": "The closing sheet of the encounter — an auto-composed visit summary with a completeness meter, fee and note, saved to the patient file and printable in one tap.",
+      "author": "CaseX Labs",
+      "version": "1.0.0",
+      "category": "Clinical",
+      "tags": [
+        "capsule",
+        "clinical",
+        "consultation",
+        "summary"
+      ],
+      "icon": "FileText",
+      "rating": null,
+      "reviews": 69,
+      "downloads": 1325,
+      "released": "2026-12-15",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "capsuleId": "ui-consult-summary"
+      },
+      "files": {
+        "spec": "capsules/ui-consult-summary/spec.mdui",
+        "style": "capsules/ui-consult-summary/style.css"
+      }
+    },
+    {
+      "id": "capsule:ui-consult-desk",
+      "kind": "capsule",
+      "name": "Consultation desk",
+      "tagline": "Consultation tracker — the encounter in progress with its section meter and Resume/Open a…",
+      "description": "The consultation tracker — the encounter in progress with its section meter, today's saved consultations, follow-ups due banded by days-left and the diagnosis-frequency strip.",
+      "author": "CaseX Labs",
+      "version": "1.0.0",
+      "category": "Clinical",
+      "tags": [
+        "capsule",
+        "clinical",
+        "consultation",
+        "desk"
+      ],
+      "icon": "Grid2x2",
+      "rating": null,
+      "reviews": 74,
+      "downloads": 1894,
+      "released": "2026-12-15",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "capsuleId": "ui-consult-desk"
+      },
+      "files": {
+        "spec": "capsules/ui-consult-desk/spec.mdui",
+        "style": "capsules/ui-consult-desk/style.css",
+        "logic": "capsules/ui-consult-desk/logic.mdui"
+      }
+    },
+    {
+      "id": "theme:christmas",
+      "kind": "theme",
+      "name": "Christmas",
+      "tagline": "Pine-green night, crimson ribbons and snow-white ink — festive pixel motion.",
+      "description": "The holiday restyle: deep pine-green surfaces, snow-white text, a crimson-ribbon accent and crisp square corners that pair with the pixel-motion graphics layer. One tap remaps every surface — backgrounds, sidebar, panels, text, borders and accent — and it clears back to native just as fast.",
+      "author": "CaseX Labs",
+      "version": "1.0.0",
+      "category": "Dark",
+      "tags": [
+        "theme",
+        "dark",
+        "festive",
+        "holiday",
+        "pixel"
+      ],
+      "icon": "Snowflake",
+      "rating": null,
+      "reviews": 95,
+      "downloads": 3663,
+      "released": "2026-11-21",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "themeId": "christmas"
+      },
+      "files": {
+        "vars": "themes/christmas.json"
       }
     }
   ],
