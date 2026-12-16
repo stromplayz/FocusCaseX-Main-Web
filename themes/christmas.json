@@ -1,0 +1,34 @@
+{
+  "id": "christmas",
+  "name": "Christmas",
+  "builtin": true,
+  "vars": {
+    "bg": "#0b1a12",
+    "bgSidebar": "#081309",
+    "bgPanel": "#10231a",
+    "text": "#eaf3ea",
+    "textMuted": "#86a08c",
+    "accent": "#d4484f",
+    "accentForeground": "#fff6ec",
+    "border": "#1e3a28",
+    "radius": "4px",
+    "density": "cozy",
+    "borderWidth": "1px",
+    "shadow": "raised",
+    "buttonStyle": "sharp",
+    "cardStyle": "outlined",
+    "fontBody": "system",
+    "fontHeading": "system",
+    "fontMono": "mono",
+    "headingWeight": "800",
+    "headingTransform": "none",
+    "tracking": "wide"
+  },
+  "description": "Pine-green night with crimson ribbons, gold trim and snow-white ink — pairs with the pixel-motion layer.",
+  "tags": [
+    "statement",
+    "dark",
+    "festive",
+    "pixel"
+  ]
+}
