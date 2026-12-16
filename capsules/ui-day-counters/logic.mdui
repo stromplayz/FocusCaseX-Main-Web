@@ -1,0 +1,6 @@
+# Day counter tiles behavior — edit any line and re-render
+view:
+  - tiles
+filters:
+stats: true
+refresh: true

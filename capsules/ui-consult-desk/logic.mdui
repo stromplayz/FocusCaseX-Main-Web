@@ -1,0 +1,16 @@
+# Consultation desk behavior — edit any line and re-render
+sections:
+  - in-progress
+  - saved-today
+  - followups-due
+  - dx-strip
+bands:
+  - today
+  - soon
+  - week
+actions:
+  - resume
+  - open
+meter: sections
+refresh: true
+open-note: true

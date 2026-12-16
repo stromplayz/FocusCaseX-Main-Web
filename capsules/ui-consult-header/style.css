@@ -1,0 +1,452 @@
+
+
+/* ui-consult-header — Consultation patient context bar (CxS default)
+   THIS FILE IS THE STYLING SOURCE of the capsule's default look: joined
+   into DEFAULT_CAPSULE_STYLES (capsules.ts) and seeded to disk as
+   capsules/ui-consult-header/style.css on first boot — the CSS a user
+   edits IS the capsule's real styling. Style Contract v1: relative
+   selectors are auto-prefixed with [data-capsule="ui-consult-header"];
+   theme tokens only.
+   Clinical control-surface identity: white card surfaces with ink text and
+   the electric-blue accent carried ONLY by the one active chip/toggle at a
+   time (12% tints + hairlines elsewhere). The allergy strip is the single
+   alarm on the bar — red-tinted with a 4px left rail, and the allergy
+   WORDS carry the warning (status is never color-only). Vitals chips read
+   as mini mono stats (label over value, tabular digits); the encounter
+   strip is one wrap row of pill chips. Mobile-first base, 640px expands,
+   phones compact, reduced motion flattened. No emoji.
+   The ui-consult-header capsule agent owns this file. */
+
+:root {
+  --ch-accent: var(--accent-live, #0f62fe);
+  --ch-on-accent: var(--fcx-accent-foreground, #ffffff);
+  --ch-ink: var(--foreground);
+  --ch-err: var(--cx-err, var(--foreground));
+  --ch-err-bg: var(--cx-err-bg, var(--muted));
+  --ch-tint: color-mix(in oklab, var(--ch-accent) 12%, var(--card));
+  --ch-mono: var(--fcx-font-mono, var(--font-geist-mono, ui-monospace)), monospace;
+}
+
+.fcx-consult-h-root {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 2px 0 6px;
+}
+
+/* — title row — */
+.fcx-consult-h-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 10px;
+}
+.fcx-consult-h-title {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ch-ink);
+  min-width: 0;
+}
+.fcx-consult-h-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted-foreground);
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--ch-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* — patient search combobox — */
+.fcx-consult-h-search { position: relative; min-width: 0; }
+.fcx-consult-h-searchrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 0 6px 0 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md, 12px);
+  background: var(--card);
+}
+.fcx-consult-h-searchrow:focus-within {
+  border-color: color-mix(in oklab, var(--ch-accent) 55%, var(--border));
+}
+.fcx-consult-h-searchicon { flex: none; color: var(--muted-foreground); }
+.fcx-consult-h-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: var(--ch-ink);
+  font: inherit;
+  font-size: 13.5px;
+  padding: 9px 0;
+  outline: none;
+}
+.fcx-consult-h-input::placeholder { color: var(--muted-foreground); }
+.fcx-consult-h-cancel {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 3px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--foreground);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.fcx-consult-h-cancel:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+/* dropdown list */
+.fcx-consult-h-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 320px;
+  overflow-y: auto;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md, 12px);
+  box-shadow: 0 12px 28px color-mix(in oklab, var(--foreground) 16%, transparent);
+}
+.fcx-consult-h-opt { min-width: 0; }
+.fcx-consult-h-optbtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--ch-ink);
+  padding: 8px 10px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 120ms ease;
+}
+.fcx-consult-h-optbtn:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+.fcx-consult-h-opt--hi .fcx-consult-h-optbtn,
+.fcx-consult-h-optbtn:hover { background: var(--ch-tint); }
+.fcx-consult-h-avatar {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--ch-accent) 30%, var(--border));
+  background: var(--ch-tint);
+  color: color-mix(in oklab, var(--ch-accent) 75%, var(--ch-ink));
+  font-size: 12px;
+  font-weight: 700;
+}
+.fcx-consult-h-optmain {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.fcx-consult-h-optname {
+  font-size: 13px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fcx-consult-h-optsub {
+  font-size: 11px;
+  color: var(--muted-foreground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fcx-consult-h-optmr {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: 10.5px;
+  font-weight: 600;
+  font-family: var(--ch-mono);
+  font-variant-numeric: tabular-nums;
+}
+.fcx-consult-h-none {
+  padding: 10px 12px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+
+/* — open-patient identity row — */
+.fcx-consult-h-id {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid color-mix(in oklab, var(--ch-accent) 30%, var(--border));
+  border-radius: var(--radius-md, 12px);
+  background: var(--card);
+}
+.fcx-consult-h-idmain {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.fcx-consult-h-idname {
+  font-size: 14px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fcx-consult-h-idsub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-width: 0;
+}
+.fcx-consult-h-mr, .fcx-consult-h-book {
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.fcx-consult-h-mr {
+  border: 1px solid color-mix(in oklab, var(--ch-accent) 30%, var(--border));
+  background: var(--ch-tint);
+  color: color-mix(in oklab, var(--ch-accent) 75%, var(--ch-ink));
+  font-family: var(--ch-mono);
+  font-variant-numeric: tabular-nums;
+}
+.fcx-consult-h-book {
+  border: 1px solid var(--border);
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+.fcx-consult-h-switch {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 5px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--foreground);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.fcx-consult-h-switch:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+/* — allergy banner: the one alarm on the bar — */
+.fcx-consult-h-allergy {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 9px 12px;
+  border: 1px solid color-mix(in oklab, var(--ch-err) 32%, var(--border));
+  border-left: 4px solid var(--ch-err);
+  border-radius: var(--radius-md, 12px);
+  background: var(--ch-err-bg);
+  color: var(--ch-ink);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.fcx-consult-h-allergy svg { flex: none; margin-top: 1px; color: var(--ch-err); }
+.fcx-consult-h-allergytext { min-width: 0; overflow-wrap: anywhere; }
+.fcx-consult-h-allergytext strong { font-weight: 700; }
+
+/* — last-visit vitals chips: mini mono stats — */
+.fcx-consult-h-vitals {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 6px;
+  min-width: 0;
+}
+.fcx-consult-h-vital {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+}
+.fcx-consult-h-vitallabel {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.fcx-consult-h-vitalvalue {
+  font-size: 13.5px;
+  font-weight: 600;
+  font-family: var(--ch-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  /* a long Rx string must ellipsize inside its chip, never widen the page */
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fcx-consult-h-vital--empty { flex-direction: row; align-items: center; font-size: 12px; color: var(--muted-foreground); }
+.fcx-consult-h-vitaldate {
+  display: inline-flex;
+  align-items: center;
+  margin-left: auto;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+}
+
+/* — encounter strip — */
+.fcx-consult-h-enc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  padding-top: 2px;
+}
+.fcx-consult-h-enclabel {
+  flex: none;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.fcx-consult-h-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+.fcx-consult-h-vt {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--foreground);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+.fcx-consult-h-vt:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.fcx-consult-h-vt--on {
+  background: var(--ch-accent);
+  border-color: var(--ch-accent);
+  color: var(--ch-on-accent);
+}
+/* in-clinic / tele segmented toggle — exactly one segment filled */
+.fcx-consult-h-mode {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  margin-left: auto;
+  padding: 2px;
+  gap: 2px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+}
+.fcx-consult-h-modebtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.fcx-consult-h-modebtn:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+.fcx-consult-h-modebtn--on {
+  background: var(--ch-accent);
+  color: var(--ch-on-accent);
+}
+.fcx-consult-h-saving {
+  flex: none;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  animation: fcx-consult-h-pulse 1.4s ease-in-out infinite;
+}
+@keyframes fcx-consult-h-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+/* — 640px and up: roomier bar — */
+@media (min-width: 640px) {
+  .fcx-consult-h-list { max-height: 380px; }
+  .fcx-consult-h-optsub { max-width: 52ch; }
+}
+
+/* — phones: larger taps, tighter rails — */
+@media (max-width: 640px) {
+  .fcx-consult-h-root { gap: 9px; }
+  .fcx-consult-h-vt, .fcx-consult-h-switch, .fcx-consult-h-cancel { min-height: 40px; }
+  .fcx-consult-h-modebtn { min-height: 40px; }
+  .fcx-consult-h-input { padding: 12px 0; }
+  .fcx-consult-h-optbtn { padding: 10px; }
+  .fcx-consult-h-list { max-height: 60vh; }
+  .fcx-consult-h-vitaldate { margin-left: 0; }
+  .fcx-consult-h-mode { margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fcx-consult-h-optbtn, .fcx-consult-h-vt, .fcx-consult-h-modebtn { transition: none; }
+  .fcx-consult-h-saving { animation: none; }
+}

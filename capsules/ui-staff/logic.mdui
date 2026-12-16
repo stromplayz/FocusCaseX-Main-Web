@@ -1,0 +1,12 @@
+# Staff directory behavior — edit any line and re-render
+view:
+  - pipeline
+  - tiles
+filters:
+  - status
+actions:
+  - open
+stats: true
+counts: true
+open-note: true
+refresh: true

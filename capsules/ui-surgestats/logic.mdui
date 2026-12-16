@@ -1,0 +1,17 @@
+# Surgical pulse behavior — edit any line and re-render
+view:
+  - tiles
+  - pipeline
+  - chase
+chase-fields:
+  - post-op review
+filters:
+  - status
+  - within
+actions:
+  - open
+stats: true
+counts: true
+open-note: true
+refresh: true
+aging-warn: 7

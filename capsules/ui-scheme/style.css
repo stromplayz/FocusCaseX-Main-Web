@@ -1,0 +1,166 @@
+
+
+/* ui-scheme — Scheme offers (CxS default)
+   THIS FILE IS THE STYLING SOURCE of the capsule's default look: joined
+   into DEFAULT_CAPSULE_STYLES (capsules.ts) and seeded to disk as
+   capsules/ui-scheme/style.css on first boot — the CSS a user edits IS the
+   capsule's real styling. Style Contract v1: relative selectors are
+   auto-prefixed with [data-capsule="ui-scheme"]; theme tokens only.
+   Offer-desk identity: gift-adjacent warmth inside the token palette — the
+   value chip leads every card as a coupon badge (pill, dashed border,
+   tinted from the derived --cx-warn hue: the one warm note the base layer
+   mints), date chips stay quiet mono, and the chase view's validity rails
+   band by urgency (err overdue / warn ends-soon / accent runway). Type
+   tiles group discount / voucher / combo / free. Mobile-first base, 640px
+   expands, phones compact, reduced motion flattened. No emoji anywhere.
+   The ui-scheme capsule agent owns this file. */
+
+:root {
+  --scx-accent: var(--accent-live);
+  --scx-ink: var(--fcx-accent-foreground, #ffffff);
+  /* the offer badge warms from the derived status token — no raw hex */
+  --scx-offer-bg: color-mix(in oklab, var(--cx-warn) 13%, var(--card));
+  --scx-offer-border: color-mix(in oklab, var(--cx-warn) 45%, var(--border));
+  --scx-offer-ink: color-mix(in oklab, var(--cx-warn) 62%, var(--foreground));
+}
+
+.cx-ctb { min-width: 0; }
+
+/* — counters / toolbar — */
+.cx-ctb-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0; }
+.cx-ctb-stat {
+  display: flex; flex-direction: column; gap: 2px; min-width: 0;
+  padding: 8px 12px; border: 1px solid var(--border);
+  border-radius: var(--radius-md); background: var(--card);
+}
+.cx-ctb-stat-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+.cx-ctb-stat-value { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cx-ctb-toolbar { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.cx-ctb-tab {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 34px; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--foreground); font-size: 12px; font-weight: 600;
+  cursor: pointer; touch-action: manipulation;
+  transition: border-color 120ms ease, background-color 120ms ease, transform 120ms ease;
+}
+.cx-ctb-tab:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-tab:active { transform: scale(0.97); }
+.cx-ctb-tab--on { background: var(--scx-accent); border-color: var(--scx-accent); color: var(--scx-ink); }
+.cx-ctb-tab-count { padding: 0 6px; border-radius: 999px; font-size: 11px; background: var(--muted); color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.cx-ctb-tab-count--on { background: color-mix(in oklab, var(--scx-ink) 25%, transparent); color: var(--scx-ink); }
+
+/* — offer lanes: status groups, active first — */
+.cx-ctb-pipeline { margin-top: 10px; display: grid; gap: 8px; grid-template-columns: 1fr; align-items: start; }
+.cx-ctb-col {
+  min-width: 0; display: flex; flex-direction: column; gap: 8px;
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--background); padding: 8px 8px 10px;
+}
+.cx-ctb-col-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 2px 4px 0; }
+.cx-ctb-col-title { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+.cx-ctb-col-count { font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--muted); color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+
+/* — offer cards: scheme name leads, an accent spine rails the offer — */
+.cx-ctb-card {
+  min-width: 0; display: flex; flex-direction: column; gap: 5px; text-align: left;
+  border: 1px solid var(--border);
+  border-left: 3px solid color-mix(in oklab, var(--scx-accent) 38%, var(--border));
+  border-radius: var(--radius-md);
+  background: var(--card); padding: 8px 10px; color: var(--foreground); cursor: pointer;
+  transition: border-color 120ms ease, transform 120ms ease;
+}
+.cx-ctb-card:hover { border-color: color-mix(in oklab, var(--scx-accent) 45%, var(--border)); }
+.cx-ctb-card:active { transform: scale(0.97); }
+.cx-ctb-card:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-card-name { font-size: 13px; font-weight: 600; }
+.cx-ctb-card-sub { font-size: 10.5px; color: var(--muted-foreground); font-family: var(--fcx-font-mono, var(--font-geist-mono, ui-monospace)), monospace; }
+.cx-ctb-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.cx-ctb-chips .cx-chip {
+  font-size: 10.5px; padding: 2px 8px; border-radius: 999px;
+  max-width: 30ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+/* chip 1 = value: the coupon badge — dashed warm border, offer ink */
+.cx-ctb-chips .cx-chip:nth-child(1) {
+  background: var(--scx-offer-bg);
+  border: 1px dashed var(--scx-offer-border);
+  color: var(--scx-offer-ink);
+  font-weight: 700;
+}
+/* chip 2 = valid till: the quiet date chip */
+.cx-ctb-chips .cx-chip:nth-child(2) {
+  color: var(--muted-foreground);
+  font-family: var(--fcx-font-mono, var(--font-geist-mono, ui-monospace)), monospace;
+}
+/* chip 3 = applies to: the scope chip, the widest read */
+.cx-ctb-chips .cx-chip:nth-child(3) { max-width: 36ch; color: color-mix(in oklab, var(--foreground) 78%, var(--muted-foreground)); }
+
+/* — type tiles: discount / voucher / combo / free — */
+.cx-ctb-tiles { margin-top: 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.cx-ctb-tile {
+  display: flex; flex-direction: column; gap: 2px; min-width: 0;
+  padding: 10px 12px; border: 1px solid var(--border);
+  border-radius: var(--radius-md); background: var(--card);
+}
+.cx-ctb-tile-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-ctb-tile-value { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cx-ctb-tile-sub { font-size: 11px; color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* — chase: validity rails band each offer against today — */
+.cx-ctb-rows { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.cx-ctb-row {
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 10px;
+  width: 100%; min-width: 0; text-align: left;
+  border: 1px solid var(--border); border-left: 4px solid var(--border);
+  border-radius: var(--radius-md); background: var(--card); padding: 9px 12px 9px 10px;
+  color: var(--foreground); cursor: pointer; touch-action: manipulation;
+  transition: border-color 120ms ease, background-color 120ms ease, transform 120ms ease;
+}
+.cx-ctb-row:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-row:active { transform: scale(0.97); }
+/* past valid till: the err rail */
+.cx-ctb-row--overdue { border-color: color-mix(in oklab, var(--cx-err) 32%, var(--border)); border-left-color: var(--cx-err); background: var(--cx-err-bg); }
+/* ends soon: the warn rail — valid till inside the aging-warn window */
+.cx-ctb-row--soon { border-color: color-mix(in oklab, var(--cx-warn) 32%, var(--border)); border-left-color: var(--cx-warn); background: var(--cx-warn-bg); }
+/* dated runway: the accent rail */
+.cx-ctb-row--later { border-left-color: var(--scx-accent); }
+.cx-ctb-main { min-width: 0; flex: 1 1 auto; display: flex; flex-flow: row wrap; align-items: baseline; gap: 2px 8px; }
+.cx-ctb-name { font-size: 13px; font-weight: 600; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-ctb-sub { font-size: 11px; color: var(--muted-foreground); white-space: nowrap; font-family: var(--fcx-font-mono, var(--font-geist-mono, ui-monospace)), monospace; }
+.cx-ctb-due { margin-left: auto; flex-shrink: 0; }
+.cx-ctb-grid { margin-top: 10px; min-width: 0; overflow-x: auto; }
+.cx-ctb-grid-head, .cx-ctb-grid-row { display: grid; grid-template-columns: var(--ctb-cols, none); gap: 6px; }
+.cx-ctb-grid-cell { min-width: 0; font-size: 12px; padding: 6px 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--card); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-ctb-grid-cell--today { border-color: color-mix(in oklab, var(--scx-accent) 55%, transparent); }
+.cx-ctb-feed { margin-top: 10px; display: flex; flex-direction: column; }
+.cx-ctb-entry {
+  display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left;
+  border: 0; border-top: 1px solid color-mix(in oklab, var(--border) 65%, transparent);
+  background: none; padding: 8px 2px; color: var(--foreground); cursor: pointer;
+}
+.cx-ctb-entry:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-entry-date { flex: none; min-width: 76px; font-size: 11px; font-weight: 600; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.cx-ctb-entry-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+
+.cx-ctb-note { margin-top: 10px; font-size: 11px; color: var(--muted-foreground); }
+
+/* — 640px and up: side-by-side offers — */
+@media (min-width: 640px) {
+  .cx-ctb-pipeline { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+  .cx-ctb-tiles { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .cx-ctb-chips .cx-chip:nth-child(3) { max-width: 42ch; }
+}
+
+/* — phones: larger taps, tighter chips — */
+@media (max-width: 640px) {
+  .cx-ctb-tab { min-height: 40px; }
+  .cx-ctb-row { padding: 8px 10px 8px 9px; }
+  .cx-ctb-chips .cx-chip { max-width: 26ch; }
+  .cx-ctb-chips .cx-chip:nth-child(3) { max-width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-ctb-row, .cx-ctb-tab, .cx-ctb-card { transition: none; }
+  .cx-ctb-row:active, .cx-ctb-tab:active, .cx-ctb-card:active { transform: none; }
+}

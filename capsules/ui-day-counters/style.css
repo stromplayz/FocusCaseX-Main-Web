@@ -1,0 +1,118 @@
+
+
+/* ui-day-counters — Day counter tiles (CxS default)
+   THIS FILE IS THE STYLING SOURCE of the capsule's default look: joined
+   into DEFAULT_CAPSULE_STYLES (capsules.ts) and seeded to disk as
+   capsules/ui-day-counters/style.css on first boot — the CSS a user edits
+   IS the capsule's real styling. Style Contract v1: relative selectors are
+   auto-prefixed with [data-capsule="ui-day-counters"]; theme tokens only.
+   The ui-day-counters capsule agent owns this file.
+
+   Identity: a tight money strip — quiet small-caps labels, big tabular
+   numerals on the rupee figures, the lead tile painted in the live accent.
+   Mobile-first: the strip is a horizontal scroll row on phones, opens into
+   an auto-fit grid at >=640px, and the <=640px block carries the compact
+   adjustments. No color literals; no animations, so no reduced-motion
+   block is needed. */
+:root {
+  --ctb-accent: var(--accent-live);
+  --ctb-on-accent: var(--fcx-accent-foreground, #ffffff);
+}
+
+.cx-ctb { min-width: 0; }
+
+/* — day headline: row count + collected totals, quiet so the tiles lead — */
+.cx-ctb-stats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0; }
+.cx-ctb-stat {
+  display: flex; flex-direction: column; gap: 1px;
+  padding: 6px 10px; border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--card); min-width: 0;
+}
+.cx-ctb-stat-label {
+  font-size: 9.5px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--muted-foreground);
+}
+.cx-ctb-stat-value {
+  font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums;
+  font-family: var(--fcx-font-mono, ui-monospace), monospace;
+}
+
+/* — view tabs (only when the logic layer offers more than tiles) — */
+.cx-ctb-toolbar { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.cx-ctb-tab {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 11px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--foreground); font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.cx-ctb-tab--on { background: var(--ctb-accent); border-color: var(--ctb-accent); color: var(--ctb-on-accent); }
+.cx-ctb-tab-count {
+  padding: 0 6px; border-radius: 999px; font-size: 11px;
+  background: var(--muted); color: var(--muted-foreground);
+}
+.cx-ctb-tab-count--on { background: color-mix(in oklab, var(--ctb-on-accent) 25%, transparent); color: var(--ctb-on-accent); }
+
+/* — the tile strip: mobile-first scroll row, one headline tile per group — */
+.cx-ctb-tiles {
+  margin-top: 10px; display: flex; gap: 8px;
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity; padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+.cx-ctb-tile {
+  position: relative; flex: 0 0 auto; width: min(52vw, 220px);
+  scroll-snap-align: start; min-width: 0; overflow: hidden;
+  display: flex; flex-direction: column; gap: 3px;
+  padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius-lg);
+  background: var(--card);
+}
+.cx-ctb-tile-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.11em;
+  text-transform: uppercase; color: var(--muted-foreground);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+/* the rupee figure is the headline: promote the sum, park the row count */
+.cx-ctb-tile-sub {
+  order: 1; margin-top: 2px;
+  font-size: 22px; line-height: 1.15; font-weight: 700;
+  letter-spacing: -0.01em; font-variant-numeric: tabular-nums;
+  font-family: var(--fcx-font-mono, ui-monospace), monospace;
+  color: var(--foreground);
+}
+.cx-ctb-tile-value {
+  order: 2; margin-top: 4px;
+  font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums;
+  font-family: var(--fcx-font-mono, ui-monospace), monospace;
+  color: var(--muted-foreground);
+}
+
+/* the lead tile carries the accent */
+.cx-ctb-tiles > .cx-ctb-tile:first-child {
+  background: var(--ctb-accent); border-color: var(--ctb-accent); color: var(--ctb-on-accent);
+}
+.cx-ctb-tiles > .cx-ctb-tile:first-child .cx-ctb-tile-label,
+.cx-ctb-tiles > .cx-ctb-tile:first-child .cx-ctb-tile-value {
+  color: color-mix(in oklab, var(--ctb-on-accent) 75%, transparent);
+}
+.cx-ctb-tiles > .cx-ctb-tile:first-child .cx-ctb-tile-sub { color: var(--ctb-on-accent); }
+
+.cx-ctb-note { margin-top: 10px; font-size: 11px; color: var(--muted-foreground); }
+
+/* — >=640px: the strip opens into an auto-fit grid — */
+@media (min-width: 640px) {
+  .cx-ctb-tiles {
+    display: grid; overflow-x: visible; overscroll-behavior-x: auto;
+    scroll-snap-type: none; padding-bottom: 0;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  }
+  .cx-ctb-tile { width: auto; padding: 14px 16px; }
+  .cx-ctb-tile-sub { font-size: 24px; }
+}
+
+/* — <=640px: compact scroll-row adjustments — */
+@media (max-width: 640px) {
+  .cx-ctb-tab { min-height: 36px; }
+  .cx-ctb-tile { padding: 11px 12px; }
+  .cx-ctb-tile-sub { font-size: 20px; }
+  .cx-ctb-stat-value { font-size: 14px; }
+}

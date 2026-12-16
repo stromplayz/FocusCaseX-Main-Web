@@ -1,0 +1,11 @@
+# Chase desk behavior — the renderer reads the spec keys; edit and re-render
+book: Clinic/Appointment.md
+note: Clinic/NoShows.md
+tracker: Clinic/SurgeryTracker.md
+comms: Clinic/CommsLog.md
+soon: 14
+aging-warn: 7
+# merge: recalls (overdue/open/due-soon) + no-shows (to-call, unparked
+# unreachable) + post-op reviews (due/missed tokens within aging-warn)
+# bands: now = call today - soon = this week - later = parked rows
+# done: appends a dated call row to the comms register; state reads back

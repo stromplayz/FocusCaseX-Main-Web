@@ -1,0 +1,14 @@
+# Rota week grid behavior — edit any line and re-render
+view:
+  - grid
+stages:
+  - OPD
+  - OT
+  - Camp
+  - Off
+filters:
+  - status
+stats: false
+counts: false
+open-note: false
+refresh: true

@@ -1,0 +1,8 @@
+# VT program tracker — chase the next session, tile the momentum
+note: Clinic/VisionTherapy.md
+table: patient, program, compliance
+view: chase
+columns: program, dx, session #, compliance
+tiles: program
+title: VT programs
+currency: ₹

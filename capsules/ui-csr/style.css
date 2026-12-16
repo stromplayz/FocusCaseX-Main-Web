@@ -1,0 +1,198 @@
+
+
+/* ui-csr — CSR quota strip (CxS default)
+   THIS FILE IS THE STYLING SOURCE of the capsule's default look: joined
+   into DEFAULT_CAPSULE_STYLES (capsules.ts) and seeded to disk as
+   capsules/ui-csr/style.css on first boot — the CSS a user edits IS the
+   capsule's real styling. Style Contract v1: relative selectors are
+   auto-prefixed with [data-capsule="ui-csr"]; theme tokens only; status
+   hues come from the base layer's --cx-ok/--cx-warn/--cx-err.
+   Stewardship identity — calm institute: quota tiles (one per program,
+   rows used as the big value, sponsored rupees beneath) carry a hairline
+   utilisation rail. Honesty contract of this sheet: the shared board
+   emits no per-tile data attributes (the root carries data-view only),
+   so nothing here meters a sanctioned total on its own — the tile value
+   is the register's used count and reads "N used" via a static suffix
+   true for every tile; the rail's TRACK is the sanctioned scale (0-100%,
+   right edge = the full sanction) and always renders; the FILL reads
+   --csr-fill (0-100%) set per tile by a dedicated arm or a style
+   override — the sanctioned totals live in the register note's
+   "Quotas in force" prose (PM-JAY 20 · Lions 10 · Rotary 12), so the
+   default ships track only and meters nothing. The footer repeats the
+   pointer so the desk knows where the sanctioned figures live. The first
+   chip on every beneficiary row is the sponsor chip (the spec lists
+   scheme first); everything else stays quiet ink on quiet surfaces.
+   Mobile-first base, 640px expands, phones compact, reduced motion
+   flattened. No emoji. The ui-csr capsule agent owns this file. */
+
+:root {
+  --csx-accent: var(--accent-live);
+  --csx-ink: var(--fcx-accent-foreground, #ffffff);
+  --csx-quota-bg: color-mix(in oklab, var(--accent-live) 7%, var(--card));
+  --csx-rail: color-mix(in oklab, var(--accent-live) 16%, var(--muted));
+}
+
+.cx-ctb { min-width: 0; }
+
+/* — money counters: rows + the sponsored total — */
+.cx-ctb-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0; }
+.cx-ctb-stat {
+  display: flex; flex-direction: column; gap: 2px; min-width: 0;
+  padding: 8px 12px; border: 1px solid var(--border);
+  border-radius: var(--radius-md); background: var(--card);
+}
+.cx-ctb-stat-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+.cx-ctb-stat-value { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* — toolbar: view tabs + patient-status filters — */
+.cx-ctb-toolbar { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.cx-ctb-tab {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 34px; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--foreground); font-size: 12px; font-weight: 600;
+  cursor: pointer; touch-action: manipulation;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+.cx-ctb-tab:hover { border-color: color-mix(in oklab, var(--csx-accent) 45%, transparent); }
+.cx-ctb-tab:active { transform: scale(0.97); }
+.cx-ctb-tab:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-tab--on { background: var(--csx-accent); border-color: var(--csx-accent); color: var(--csx-ink); }
+.cx-ctb-tab-count { padding: 0 6px; border-radius: 999px; font-size: 11px; background: var(--muted); color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.cx-ctb-tab-count--on { background: color-mix(in oklab, var(--csx-ink) 25%, transparent); color: var(--csx-ink); }
+
+/* — quota tiles: one per program — used count + sponsored rupees — */
+.cx-ctb-tiles { margin-top: 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.cx-ctb-tile {
+  position: relative;
+  display: flex; flex-direction: column; gap: 2px; min-width: 0;
+  padding: 10px 12px 17px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md); background: var(--csx-quota-bg);
+}
+/* the utilisation rail — the sanctioned scale: the track always ships
+   (right-edge tick = the full sanction); the fill waits for --csr-fill
+   (0-100%) so the meter reads only when an arm meters the totals */
+.cx-ctb-tile::before {
+  content: ""; position: absolute; left: 12px; right: 12px; bottom: 7px;
+  height: 3px; border-radius: 999px;
+  background:
+    linear-gradient(90deg, color-mix(in oklab, var(--csx-accent) 45%, transparent) 0 2px, transparent 2px) right center / 2px 100% no-repeat,
+    var(--csx-rail);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--csx-accent) 12%, transparent);
+}
+.cx-ctb-tile::after {
+  content: ""; position: absolute; left: 12px; bottom: 7px; height: 3px;
+  width: var(--csr-fill, 0%); max-width: calc(100% - 24px);
+  border-radius: 999px;
+  background: linear-gradient(90deg, color-mix(in oklab, var(--csx-accent) 55%, transparent), var(--csx-accent));
+}
+.cx-ctb-tile-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-ctb-tile-value { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+/* quota honesty: the tile value IS the used count (register rows per
+   program); the suffix is static text, true for every tile of this
+   strip — the board renders no sanctioned figure, so none is shown */
+.cx-ctb[data-view="tiles"] .cx-ctb-tile-value::after {
+  content: " used";
+  font-size: 11px; font-weight: 600; letter-spacing: 0.04em;
+  color: var(--muted-foreground);
+}
+.cx-ctb-tile-sub { font-size: 11px; color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* — chips: the sponsor chip leads, the rest stay quiet — */
+.cx-ctb-chips { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
+.cx-ctb-chips .cx-chip {
+  font-size: 10.5px; padding: 2px 8px; max-width: 30ch;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.cx-ctb-chips .cx-chip:first-child {
+  background: color-mix(in oklab, var(--csx-accent) 12%, var(--card));
+  border-color: color-mix(in oklab, var(--csx-accent) 40%, transparent);
+}
+
+/* — pipeline lanes: patient-status mix — */
+.cx-ctb-pipeline { margin-top: 10px; display: grid; gap: 8px; grid-template-columns: 1fr; align-items: start; }
+.cx-ctb-col {
+  min-width: 0; display: flex; flex-direction: column; gap: 8px;
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--background); padding: 8px 8px 10px;
+}
+.cx-ctb-col-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 2px 4px 0; }
+.cx-ctb-col-title { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+.cx-ctb-col-count { font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--muted); color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.cx-ctb-card {
+  min-width: 0; display: flex; flex-direction: column; gap: 5px; text-align: left;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--card); padding: 8px 10px; color: var(--foreground); cursor: pointer;
+  transition: border-color 120ms ease;
+}
+.cx-ctb-card:hover { border-color: color-mix(in oklab, var(--csx-accent) 45%, transparent); }
+.cx-ctb-card:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-card-name { font-size: 13px; font-weight: 600; }
+.cx-ctb-card-sub { font-size: 10.5px; color: var(--muted-foreground); font-family: var(--fcx-font-mono, var(--font-geist-mono, ui-monospace)), monospace; }
+
+/* — register feed (timeline): beneficiaries newest first — */
+.cx-ctb-feed { margin-top: 10px; display: flex; flex-direction: column; }
+.cx-ctb-entry {
+  display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left;
+  border: 0; border-top: 1px solid color-mix(in oklab, var(--border) 65%, transparent);
+  background: none; padding: 8px 2px; color: var(--foreground); cursor: pointer;
+  transition: background-color 120ms ease;
+}
+.cx-ctb-entry:hover { background: color-mix(in oklab, var(--muted) 40%, transparent); }
+.cx-ctb-entry:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-entry-date {
+  flex: none; min-width: 76px; font-size: 11px; font-weight: 600;
+  color: var(--muted-foreground); font-variant-numeric: tabular-nums;
+  font-family: var(--fcx-font-mono, var(--font-geist-mono, ui-monospace)), monospace;
+}
+.cx-ctb-entry-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+
+/* — chase / grid fallbacks: the shared board's other views, kept honest
+   in case the logic layer re-offers them — */
+.cx-ctb-rows { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.cx-ctb-row {
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 10px;
+  width: 100%; min-width: 0; text-align: left;
+  border: 1px solid var(--border); border-left: 4px solid var(--csx-rail);
+  border-radius: var(--radius-md); background: var(--card); padding: 9px 12px 9px 10px;
+  color: var(--foreground); cursor: pointer; touch-action: manipulation;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+.cx-ctb-row:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-row--overdue { border-color: color-mix(in oklab, var(--cx-err) 32%, var(--border)); border-left-color: var(--cx-err); background: var(--cx-err-bg); }
+.cx-ctb-row--soon { border-color: color-mix(in oklab, var(--cx-warn) 32%, var(--border)); border-left-color: var(--cx-warn); background: var(--cx-warn-bg); }
+.cx-ctb-row--later { border-left-color: var(--csx-accent); }
+.cx-ctb-main { min-width: 0; flex: 1 1 auto; display: flex; flex-flow: row wrap; align-items: baseline; gap: 2px 8px; }
+.cx-ctb-name { font-size: 13px; font-weight: 600; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-ctb-sub { font-size: 11px; color: var(--muted-foreground); white-space: nowrap; font-family: var(--fcx-font-mono, var(--font-geist-mono, ui-monospace)), monospace; }
+.cx-ctb-due { margin-left: auto; flex-shrink: 0; }
+.cx-ctb-grid { margin-top: 10px; min-width: 0; overflow-x: auto; }
+.cx-ctb-grid-head, .cx-ctb-grid-row { display: grid; grid-template-columns: var(--ctb-cols, none); gap: 6px; }
+.cx-ctb-grid-cell { min-width: 0; font-size: 12px; padding: 6px 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--card); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-ctb-grid-cell--today { border-color: color-mix(in oklab, var(--csx-accent) 55%, transparent); }
+
+.cx-ctb-note { margin-top: 10px; font-size: 11px; color: var(--muted-foreground); }
+/* footer pointer — the sanctioned / left figures stay in the register
+   note's "Quotas in force" prose; the strip says so instead of guessing */
+.cx-ctb-note::after { content: " · sanctioned totals: the register note's Quotas-in-force prose"; color: var(--muted-foreground); }
+
+/* — 640px and up: roomier quota strip — */
+@media (min-width: 640px) {
+  .cx-ctb-tiles { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+  .cx-ctb-tile-value { font-size: 22px; }
+  .cx-ctb-pipeline { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+}
+
+/* — phones: larger taps, calmer density — */
+@media (max-width: 640px) {
+  .cx-ctb-tab { min-height: 40px; }
+  .cx-ctb-tile { padding: 9px 10px 16px; }
+  .cx-ctb-row { padding: 8px 10px 8px 9px; }
+  .cx-ctb-entry { padding: 10px 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-ctb-tab, .cx-ctb-row, .cx-ctb-card, .cx-ctb-entry { transition: none; }
+  .cx-ctb-tab:active { transform: none; }
+}

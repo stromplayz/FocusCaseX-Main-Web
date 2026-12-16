@@ -1,0 +1,118 @@
+
+
+/* ui-postop-chase — Post-op review chase (CxS default)
+   THIS FILE IS THE STYLING SOURCE of the capsule's default look: joined
+   into DEFAULT_CAPSULE_STYLES (capsules.ts) and seeded to disk as
+   capsules/ui-postop-chase/style.css on first boot — the CSS a user edits
+   IS the capsule's real styling. Style Contract v1: relative selectors are
+   auto-prefixed with [data-capsule="ui-postop-chase"]; theme tokens only.
+   The ui-postop-chase capsule agent owns this file.
+
+   Identity — clinical chase, calm-institute feel: date bands carry the
+   page (err rail for overdue, warn for this week, accent for booked
+   beyond), the cadence chip (the second chip: D1/W1/M1 tokens and their
+   booked/ok/due states) reads in accent mono, surgery-type chips stay
+   quiet, and due chips read as instrument numerals. Mobile-first; 640px
+   blocks expand and compact. */
+:root {
+  --ctb-accent: var(--accent-live);
+  --ctb-ink: var(--fcx-accent-foreground, #ffffff);
+  --pp-mono: var(--fcx-font-mono, var(--font-geist-mono, ui-monospace));
+  --pp-cadence-bg: color-mix(in oklab, var(--accent-live) 11%, transparent);
+  --pp-cadence-line: color-mix(in oklab, var(--accent-live) 42%, transparent);
+  --pp-hairline: color-mix(in oklab, var(--border) 70%, transparent);
+}
+
+.cx-ctb { min-width: 0; }
+
+/* stats header — a quiet count strip, not a dashboard */
+.cx-ctb-stats { margin-top: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.cx-ctb-stat {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 8px 12px; border: 1px solid var(--pp-hairline); border-radius: var(--radius-md);
+  background: var(--card); min-width: 0;
+}
+.cx-ctb-stat-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted-foreground);
+}
+.cx-ctb-stat-value { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* toolbar — stage scope + the ±7d working window */
+.cx-ctb-toolbar { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.cx-ctb-tab {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 40px; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--foreground); font: inherit; font-size: 12px; font-weight: 600;
+  cursor: pointer; touch-action: manipulation;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+.cx-ctb-tab:hover { border-color: var(--pp-cadence-line); }
+.cx-ctb-tab--on { background: var(--ctb-accent); border-color: var(--ctb-accent); color: var(--ctb-ink); }
+.cx-ctb-tab-count {
+  padding: 0 6px; border-radius: 999px; font-size: 11px;
+  background: var(--muted); color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.cx-ctb-tab-count--on { background: color-mix(in oklab, var(--ctb-ink) 25%, transparent); color: var(--ctb-ink); }
+.cx-ctb-tab:focus-visible, .cx-ctb-row:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+/* the chase list — date bands lead */
+.cx-ctb-rows { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.cx-ctb-row {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; text-align: left;
+  border: 1px solid var(--pp-hairline); border-left: 3px solid var(--border);
+  border-radius: var(--radius-md); background: var(--card);
+  padding: 10px 12px; color: var(--foreground); font: inherit; cursor: pointer; min-width: 0;
+  touch-action: manipulation;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+.cx-ctb-row:hover { border-color: var(--pp-cadence-line); }
+.cx-ctb-row--overdue { border-left-color: var(--cx-err); background: var(--cx-err-bg); }
+.cx-ctb-row--soon { border-left-color: var(--cx-warn); background: var(--cx-warn-bg); }
+.cx-ctb-row--later { border-left-color: var(--ctb-accent); }
+.cx-ctb-main { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cx-ctb-name { font-size: 13.5px; font-weight: 600; }
+.cx-ctb-sub { font-size: 11.5px; color: var(--muted-foreground); }
+
+/* chips — surgery type quiet, cadence chip in accent mono */
+.cx-ctb-chips { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px; }
+.cx-ctb-chips .cx-chip { overflow-wrap: anywhere; }
+.cx-ctb-chips .cx-chip:nth-child(2) {
+  font-family: var(--pp-mono), monospace; font-size: 11px;
+  color: var(--ctb-accent);
+  background: var(--pp-cadence-bg);
+  border-color: var(--pp-cadence-line);
+}
+
+/* due chips — band-colored instrument numerals */
+.cx-ctb-due { margin-left: 0; flex-basis: 100%; flex-shrink: 0; }
+.cx-ctb-due .cx-chip {
+  font-family: var(--pp-mono), monospace; font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.cx-ctb-row--overdue .cx-ctb-due .cx-chip,
+.cx-ctb-row--soon .cx-ctb-due .cx-chip { font-weight: 700; }
+
+.cx-ctb-note {
+  margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--pp-hairline);
+  font-size: 11px; color: var(--muted-foreground);
+}
+
+/* desktop: rows breathe, due chip docks right */
+@media (min-width: 640px) {
+  .cx-ctb-row { padding: 12px 14px; }
+  .cx-ctb-due { margin-left: auto; flex-basis: auto; }
+  .cx-ctb-tab { min-height: 34px; }
+}
+
+@media (max-width: 640px) {
+  .cx-ctb-row { flex-wrap: wrap; }
+  .cx-ctb-tab { min-height: 40px; }
+  .cx-ctb-chips .cx-chip { padding: 5px 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-ctb-tab, .cx-ctb-row { transition: none; }
+}

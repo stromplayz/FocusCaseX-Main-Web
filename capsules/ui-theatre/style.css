@@ -1,0 +1,175 @@
+
+
+/* ui-theatre — Theatre pipeline (CxS default)
+   THIS FILE IS THE STYLING SOURCE of the capsule's default look: joined
+   into DEFAULT_CAPSULE_STYLES (capsules.ts) and seeded to disk as
+   capsules/ui-theatre/style.css on first boot — the CSS a user edits IS
+   the capsule's real styling. Style Contract v1: relative selectors are
+   auto-prefixed with [data-capsule="ui-theatre"]; theme tokens only;
+   status hues come from the base layer's --cx-ok/--cx-warn/--cx-err.
+   Surgical identity: one tone per stage column (scheduled = warn amber,
+   pre-op cleared = ok green, theatre = live electric-blue, post-op =
+   calm neutral) carried on --thx-tone, count badges tinted to match,
+   compact case cards, mono MR tokens. Pairs with boards/TheatreBoard.tsx.
+   The ui-theatre capsule agent owns this file. */
+
+:root {
+  --thx-accent: var(--accent-live);
+  --thx-on-accent: var(--fcx-accent-foreground, #ffffff);
+  /* stage rhythm — semantic hues only, re-mixed per stage below */
+  --thx-stage-scheduled: var(--cx-warn);
+  --thx-stage-preop: var(--cx-ok);
+  --thx-stage-theatre: var(--accent-live);
+  --thx-stage-postop: var(--muted-foreground);
+}
+
+.cx-thx { min-width: 0; }
+
+/* — named KPI tiles (today's cases · reviews due · camps booked) — */
+.cx-thx-tiles {
+  margin-top: 0; /* first child — the base sibling gap owns the rest */
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+}
+.cx-thx-tile {
+  min-width: 0; display: flex; flex-direction: column; gap: 2px;
+  padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--card);
+}
+.cx-thx-tile[data-hot] {
+  border-color: color-mix(in oklab, var(--thx-accent) 45%, transparent);
+}
+.cx-thx-tile[data-tile="reviews"][data-hot] {
+  border-color: color-mix(in oklab, var(--cx-warn) 55%, transparent);
+  background: var(--cx-warn-bg);
+}
+.cx-thx-tile-label {
+  font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted-foreground);
+}
+.cx-thx-tile-value {
+  font-size: 18px; font-weight: 700; line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.cx-thx-tile-sub { font-size: 10.5px; color: var(--muted-foreground); }
+
+/* — stage filter chips (counts) — */
+.cx-thx-toolbar { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+.cx-thx-tab {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 12px; border-radius: 999px; min-height: 30px;
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--foreground); font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.cx-thx-tab:hover { border-color: color-mix(in oklab, var(--thx-accent) 45%, transparent); }
+.cx-thx-tab:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-thx-tab--on {
+  background: var(--thx-accent); border-color: var(--thx-accent);
+  color: var(--thx-on-accent);
+}
+.cx-thx-tab-count {
+  padding: 0 6px; border-radius: 999px; font-size: 11px;
+  background: var(--muted); color: var(--muted-foreground);
+}
+.cx-thx-tab-count--on {
+  background: color-mix(in oklab, var(--thx-on-accent) 25%, transparent);
+  color: var(--thx-on-accent);
+}
+
+/* — pipeline: one tone per stage column — */
+.cx-thx-pipeline {
+  margin-top: 10px; display: grid; gap: 8px;
+  grid-template-columns: 1fr; align-items: start;
+}
+.cx-thx-col {
+  min-width: 0; display: flex; flex-direction: column; gap: 8px;
+  border: 1px solid var(--border); border-top: 3px solid var(--thx-tone, var(--border));
+  border-radius: var(--radius-md); background: var(--background); padding: 8px 8px 10px;
+}
+.cx-thx-col[data-stage="Scheduled"] { --thx-tone: var(--thx-stage-scheduled); }
+.cx-thx-col[data-stage="Pre-op cleared"] { --thx-tone: var(--thx-stage-preop); }
+.cx-thx-col[data-stage="Theatre"] { --thx-tone: var(--thx-stage-theatre); }
+.cx-thx-col[data-stage="Post-op"] { --thx-tone: var(--thx-stage-postop); }
+.cx-thx-col[data-stage="Other"] { --thx-tone: var(--muted-foreground); }
+.cx-thx-col-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  padding: 2px 4px 0;
+}
+.cx-thx-col-title {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--thx-tone, var(--muted-foreground));
+}
+.cx-thx-col-count {
+  font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+  color: var(--thx-tone, var(--muted-foreground));
+  background: color-mix(in oklab, var(--thx-tone, var(--muted)) 16%, var(--card));
+  border: 1px solid color-mix(in oklab, var(--thx-tone, var(--border)) 35%, transparent);
+}
+/* the live theatre badge breathes while a case is on the table */
+@keyframes thx-live {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent-live) 35%, transparent); }
+  50% { box-shadow: 0 0 0 5px transparent; }
+}
+.cx-thx-col[data-stage="Theatre"] .cx-thx-col-count {
+  animation: thx-live 2.4s ease-in-out infinite;
+}
+
+/* — compact case cards — */
+.cx-thx-card {
+  min-width: 0; display: flex; flex-direction: column; gap: 5px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--card); padding: 8px 10px;
+}
+.cx-thx-card-top { display: flex; align-items: flex-start; gap: 6px; }
+.cx-thx-open {
+  flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;
+  text-align: left; background: none; border: 0; padding: 2px 0;
+  color: inherit; font: inherit; cursor: pointer;
+}
+.cx-thx-open:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-thx-card-name { font-size: 13px; font-weight: 600; }
+.cx-thx-card-sub {
+  font-size: 10.5px; color: var(--muted-foreground);
+  font-family: var(--fcx-font-mono, ui-monospace, monospace);
+}
+.cx-thx-advance {
+  flex: none; min-width: 34px; min-height: 34px; padding: 0 8px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--background); color: var(--muted-foreground);
+  font-size: 14px; line-height: 1; cursor: pointer;
+}
+.cx-thx-advance:hover:not(:disabled) {
+  color: var(--thx-accent);
+  border-color: color-mix(in oklab, var(--thx-accent) 55%, transparent);
+}
+.cx-thx-advance:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-thx-advance:disabled { opacity: 0.5; cursor: not-allowed; }
+.cx-thx-surgery { font-size: 12px; color: var(--foreground); }
+.cx-thx-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.cx-thx-chips .cx-chip { font-size: 10.5px; padding: 1px 8px; }
+
+.cx-thx-note { margin-top: 10px; font-size: 11px; color: var(--muted-foreground); }
+
+/* — expand: stage lanes sit side by side from 640px — */
+@media (min-width: 640px) {
+  .cx-thx-pipeline { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+  .cx-thx-tiles { gap: 10px; }
+  .cx-thx-tile { padding: 10px 12px; }
+  .cx-thx-tile-value { font-size: 20px; }
+}
+
+/* — compact: 640px and under — */
+@media (max-width: 640px) {
+  .cx-thx-toolbar { gap: 5px; }
+  .cx-thx-tab { min-height: 36px; }
+  .cx-thx-open { min-height: 40px; }
+  .cx-thx-advance { min-width: 40px; min-height: 40px; }
+  .cx-thx-card { padding: 9px 10px; }
+  .cx-thx-tile { padding: 7px 8px; }
+  .cx-thx-tile-value { font-size: 16px; }
+  .cx-thx-tile-label { font-size: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-thx-col[data-stage="Theatre"] .cx-thx-col-count { animation: none; }
+}

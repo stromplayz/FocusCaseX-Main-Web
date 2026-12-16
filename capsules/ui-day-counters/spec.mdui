@@ -1,0 +1,10 @@
+note: Clinic/DaySheet.md
+table: date, counter, net
+view: tiles
+tiles: counter
+money: net
+# tile defs (any clinic table) — table: signature selector, tiles: label
+# column (one tile per value, aggregate count), money: sum column
+# (aggregate sum). e.g. no-show counts: table: date, attempts, status
+# | tiles: status — expected money: table: date, status, fee
+# | tiles: status | money: fee, amount

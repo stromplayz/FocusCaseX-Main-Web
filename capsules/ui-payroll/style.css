@@ -1,0 +1,164 @@
+
+
+/* ui-payroll — Payroll strip (CxS default)
+   THIS FILE IS THE STYLING SOURCE of the capsule's default look: joined
+   into DEFAULT_CAPSULE_STYLES (capsules.ts) and seeded to disk as
+   capsules/ui-payroll/style.css on first boot — the CSS a user edits IS
+   the capsule's real styling. Style Contract v1: relative selectors are
+   auto-prefixed with [data-capsule="ui-payroll"]; theme tokens only.
+   Salary-strip identity: every rupee figure sits in tabular numerals so
+   columns of money align; the stats strip reads Rows · Base · Deductions ·
+   Net and the LAST stat is the net headline (accent rail, tinted card,
+   biggest figure) — keep the spec's money list ending in Net ₹ so the
+   pairing holds. Per-staff tiles are calm hairline rows: the name carries
+   the row, the row count sits small and muted, and the money line
+   (Base · Deductions · Net) is the payload — it wraps, never clipped.
+   Mode chips (NEFT / UPI / Cash) and dates read in mono; pending rows
+   would take the warn tint, overdue chase rows the err tint. Mobile-first
+   base, 640px expands, phones compact, reduced motion flattened.
+   No emoji anywhere.
+   The ui-payroll capsule agent owns this file. */
+
+:root {
+  --pyx-accent: var(--accent-live);
+  --pyx-ink: var(--fcx-accent-foreground, #ffffff);
+  --pyx-net-bg: color-mix(in oklab, var(--pyx-accent) 8%, var(--card));
+  --pyx-net-border: color-mix(in oklab, var(--pyx-accent) 40%, var(--border));
+  --pyx-paid-bg: color-mix(in oklab, var(--cx-ok) 9%, var(--card));
+  --pyx-money-font: var(--fcx-font-mono, var(--font-geist-mono, ui-monospace)), monospace;
+}
+
+.cx-ctb { min-width: 0; font-variant-numeric: tabular-nums; }
+
+/* — the salary strip: Rows · Base · Deductions · Net — */
+.cx-ctb-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0; }
+.cx-ctb-stat {
+  display: flex; flex-direction: column; gap: 2px; min-width: 0;
+  padding: 9px 14px; border: 1px solid var(--border);
+  border-radius: var(--radius-md); background: var(--card);
+}
+.cx-ctb-stat-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+.cx-ctb-stat-value { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+
+/* the net headline: the money list ends in Net ₹, so the strip's last
+   stat is the checked total — the one loud tile on a calm strip */
+.cx-ctb-stat:last-child {
+  border-color: var(--pyx-net-border);
+  border-left: 3px solid var(--pyx-accent);
+  background: var(--pyx-net-bg);
+}
+.cx-ctb-stat:last-child .cx-ctb-stat-label { color: var(--pyx-accent); }
+.cx-ctb-stat:last-child .cx-ctb-stat-value { font-size: 20px; color: var(--pyx-accent); }
+
+/* — toolbar: view tabs + Paid / Pending status chips with counts — */
+.cx-ctb-toolbar { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.cx-ctb-tab {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 34px; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--foreground); font-size: 12px; font-weight: 600;
+  cursor: pointer; touch-action: manipulation;
+}
+.cx-ctb-tab:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-tab--on { background: var(--pyx-accent); border-color: var(--pyx-accent); color: var(--pyx-ink); }
+.cx-ctb-tab-count { padding: 0 6px; border-radius: 999px; font-size: 11px; background: var(--muted); color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.cx-ctb-tab-count--on { background: color-mix(in oklab, var(--pyx-ink) 25%, transparent); color: var(--pyx-ink); }
+
+/* — per-staff salary tiles: calm rows, money line is the payload — */
+.cx-ctb-tiles { margin-top: 10px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.cx-ctb-tile {
+  display: flex; flex-direction: column; gap: 3px; min-width: 0;
+  padding: 10px 12px 11px 14px;
+  border: 1px solid var(--border);
+  border-left: 3px solid color-mix(in oklab, var(--pyx-accent) 30%, var(--border));
+  border-radius: var(--radius-md); background: var(--card);
+}
+.cx-ctb-tile-label { font-size: 13px; font-weight: 700; color: var(--foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-ctb-tile-value { font-size: 11px; font-weight: 600; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.cx-ctb-tile-sub {
+  font-size: 13px; font-weight: 600; color: var(--foreground);
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+  font-family: var(--pyx-money-font);
+}
+
+/* — timeline feed (paid-on history) — */
+.cx-ctb-feed { margin-top: 10px; display: flex; flex-direction: column; }
+.cx-ctb-entry {
+  display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left;
+  border: 0; border-top: 1px solid color-mix(in oklab, var(--border) 65%, transparent);
+  background: none; padding: 9px 2px; color: var(--foreground); cursor: pointer;
+  touch-action: manipulation; transition: background-color 120ms ease;
+}
+.cx-ctb-entry:hover { background: color-mix(in oklab, var(--pyx-accent) 6%, transparent); }
+.cx-ctb-entry:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-entry-date { flex: none; min-width: 76px; font-size: 11px; font-weight: 600; color: var(--muted-foreground); font-variant-numeric: tabular-nums; padding-top: 2px; }
+.cx-ctb-entry-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.cx-ctb-name { font-size: 13px; font-weight: 600; min-width: 0; }
+.cx-ctb-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.cx-ctb-chips .cx-chip { font-size: 10.5px; padding: 2px 8px; max-width: 30ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; font-family: var(--pyx-money-font); }
+
+/* — chase rows / pipeline / grid fallbacks — */
+.cx-ctb-rows { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.cx-ctb-row {
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 10px;
+  width: 100%; min-width: 0; text-align: left;
+  border: 1px solid var(--border); border-left: 4px solid var(--border);
+  border-radius: var(--radius-md); background: var(--card); padding: 9px 12px 9px 10px;
+  color: var(--foreground); cursor: pointer; touch-action: manipulation;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+.cx-ctb-row:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-row--overdue { border-color: color-mix(in oklab, var(--cx-err) 32%, var(--border)); border-left-color: var(--cx-err); background: var(--cx-err-bg); }
+.cx-ctb-row--soon { border-color: color-mix(in oklab, var(--cx-warn) 32%, var(--border)); border-left-color: var(--cx-warn); background: var(--cx-warn-bg); }
+.cx-ctb-row--later { border-left-color: var(--pyx-accent); }
+.cx-ctb-main { min-width: 0; flex: 1 1 auto; display: flex; flex-flow: row wrap; align-items: baseline; gap: 2px 8px; }
+.cx-ctb-sub { font-size: 11px; color: var(--muted-foreground); white-space: nowrap; font-family: var(--pyx-money-font); }
+.cx-ctb-due { margin-left: auto; flex-shrink: 0; }
+.cx-ctb-pipeline { margin-top: 10px; display: grid; gap: 8px; grid-template-columns: 1fr; align-items: start; }
+.cx-ctb-col {
+  min-width: 0; display: flex; flex-direction: column; gap: 8px;
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--background); padding: 8px 8px 10px;
+}
+.cx-ctb-col-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 2px 4px 0; }
+.cx-ctb-col-title { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+.cx-ctb-col-count { font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--muted); color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.cx-ctb-card {
+  min-width: 0; display: flex; flex-direction: column; gap: 5px; text-align: left;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--pyx-paid-bg); padding: 8px 10px; color: var(--foreground); cursor: pointer;
+}
+.cx-ctb-card:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-card-name { font-size: 13px; font-weight: 600; }
+.cx-ctb-card-sub { font-size: 10.5px; color: var(--muted-foreground); font-family: var(--pyx-money-font); }
+.cx-ctb-grid { margin-top: 10px; min-width: 0; overflow-x: auto; }
+.cx-ctb-grid-head, .cx-ctb-grid-row { display: grid; grid-template-columns: var(--ctb-cols, none); gap: 6px; }
+.cx-ctb-grid-cell { min-width: 0; font-size: 12px; padding: 6px 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--card); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-ctb-grid-label { font-weight: 600; color: var(--muted-foreground); }
+.cx-ctb-grid-cell--today { border-color: color-mix(in oklab, var(--pyx-accent) 55%, transparent); }
+
+.cx-ctb-note { margin-top: 10px; font-size: 11px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+
+/* — 640px and up: roomier strip — */
+@media (min-width: 640px) {
+  .cx-ctb-tiles { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+  .cx-ctb-tile-sub { font-size: 13.5px; }
+  .cx-ctb-stat-value { font-size: 17px; }
+  .cx-ctb-stat:last-child .cx-ctb-stat-value { font-size: 22px; }
+  .cx-ctb-entry-date { min-width: 90px; }
+}
+
+/* — phones: the net closes the strip on its own line, larger taps — */
+@media (max-width: 640px) {
+  .cx-ctb-stat { flex: 1 1 40%; padding: 8px 11px; }
+  .cx-ctb-stat:last-child { flex-basis: 100%; }
+  .cx-ctb-tile { padding: 9px 11px; }
+  .cx-ctb-tab { min-height: 40px; }
+  .cx-ctb-row { padding: 8px 10px 8px 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-ctb-entry, .cx-ctb-row, .cx-ctb-tab { transition: none; }
+  .cx-ctb-row:active { transform: none; }
+}

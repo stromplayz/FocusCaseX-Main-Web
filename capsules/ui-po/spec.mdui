@@ -1,0 +1,18 @@
+# PO pipeline — lanes Draft, Sent, Partial, Received, Paid
+# Advance: one click = one stage, draft → sent → partial → received → paid
+# (a partly received Sent row stops at Partial; paid = Settled, disabled)
+# open money = Sent ₹5,410 + Partial ₹16,200 + Received ₹30,400 = ₹52,010 (draft ₹27,600 held out)
+note: Clinic/PurchaseOrders.md
+table: po, order, status
+view: pipeline
+money: Order ₹, Paid ₹, Balance ₹
+tiles: status
+columns: po, invoice, received on, supplier
+stages:
+  - Draft|draft
+  - Sent|sent
+  - Partial|partial
+  - Received|received
+  - Paid|paid
+title: PO pipeline
+currency: ₹

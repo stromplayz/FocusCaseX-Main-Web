@@ -1,0 +1,19 @@
+# CL fitting board behavior — edit any line and re-render
+view:
+  - pipeline
+  - chase
+  - tiles
+tiles:
+  - lens type
+chase-fields:
+  - next review
+filters:
+  - status
+  - within
+actions:
+  - open
+stats: true
+counts: true
+open-note: true
+refresh: true
+aging-warn: 14

@@ -1,0 +1,137 @@
+
+
+/* ui-consult-followup — Consultation follow-up & advice (CxS default)
+   THIS FILE IS THE STYLING SOURCE of the capsule's default look: joined
+   into DEFAULT_CAPSULE_STYLES (capsules.ts) and seeded to disk as
+   capsules/ui-consult-followup/style.css on first boot — the CSS a user
+   edits IS the capsule's real styling. Style Contract v1: relative
+   selectors are auto-prefixed with [data-capsule="ui-consult-followup"]
+   (":root" compiles to the capsule root); theme tokens only.
+   Follow-up desk identity: interval chips read as the exact phrases that
+   land in the consult-disposition fence — one filled chip at a time in
+   the clinic accent, everything else calm hairlines. The due-date chip
+   sits beside the section label in accent tint on mono digits; advice
+   picks are grid cards with a check mark, never color-only; the patient
+   file preview is a dashed mono block — a draft sheet, not a styled
+   quote. Mobile-first base, 640px expands, phones compact, reduced
+   motion flattened. No emoji. The ui-consult-followup capsule agent
+   owns this file. */
+
+:root {
+  --cfu-accent: var(--accent-live, var(--primary, #0f62fe));
+  --cfu-ink: var(--fcx-accent-foreground, #ffffff);
+  --cfu-tint: color-mix(in oklab, var(--cfu-accent) 12%, var(--card));
+  --cfu-line: color-mix(in oklab, var(--cfu-accent) 30%, var(--border));
+  --cfu-mono: var(--fcx-font-mono, var(--font-geist-mono, ui-monospace)), monospace;
+}
+
+& { min-width: 0; }
+
+.fcx-consult-fu { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+/* — head: label + section-done chip — */
+.fcx-consult-fu-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.fcx-consult-fu-head .cx-chip { margin-left: auto; }
+
+/* — sections — */
+.fcx-consult-fu-sec { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.fcx-consult-fu-sec-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.fcx-consult-fu-hint { font-size: 11px; color: var(--muted-foreground); }
+
+/* — review-interval chips: the fence phrase verbatim, one filled at a time — */
+.fcx-consult-fu-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.fcx-consult-fu-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 34px; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--foreground); font-size: 12px; font-weight: 600; line-height: 1.4;
+  cursor: pointer; touch-action: manipulation;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+.fcx-consult-fu-chip:hover { border-color: var(--cfu-line); }
+.fcx-consult-fu-chip:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.fcx-consult-fu-chip:active { transform: scale(0.99); }
+.fcx-consult-fu-chip--on {
+  background: var(--cfu-accent); border-color: var(--cfu-accent); color: var(--cfu-ink);
+}
+
+/* — due-date chip: accent tint, mono digits, rides the section head — */
+.fcx-consult-fu-due {
+  background: var(--cfu-tint);
+  border-color: var(--cfu-line);
+  color: color-mix(in oklab, var(--cfu-accent) 70%, var(--foreground));
+  font-weight: 600; font-variant-numeric: tabular-nums;
+}
+
+/* — booking: switch + optional 24-h time — */
+.fcx-consult-fu-book { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.fcx-consult-fu-switch {
+  display: inline-flex; align-items: center; gap: 7px;
+  min-height: 34px; padding: 5px 12px; border-radius: var(--radius-md);
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--foreground); font-size: 12.5px; font-weight: 600;
+  cursor: pointer; touch-action: manipulation;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+.fcx-consult-fu-switch:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.fcx-consult-fu-switch--on {
+  background: var(--cfu-accent); border-color: var(--cfu-accent); color: var(--cfu-ink);
+}
+.fcx-consult-fu-time {
+  width: 118px; flex: none;
+  font-family: var(--cfu-mono); font-variant-numeric: tabular-nums;
+}
+
+/* — advice grid: multi-pick cards, check mark + text (never color-only) — */
+.fcx-consult-fu-advice {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px;
+}
+.fcx-consult-fu-achip {
+  display: flex; align-items: flex-start; gap: 6px; width: 100%; text-align: left;
+  padding: 7px 10px; border-radius: var(--radius-md);
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--foreground); font-size: 12px; line-height: 1.45;
+  cursor: pointer; touch-action: manipulation;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+.fcx-consult-fu-achip:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.fcx-consult-fu-achip:active { transform: scale(0.99); }
+.fcx-consult-fu-achip svg { flex: none; margin-top: 2px; }
+.fcx-consult-fu-achip span { min-width: 0; }
+.fcx-consult-fu-achip--on {
+  background: var(--cfu-tint);
+  border-color: var(--cfu-line);
+  color: color-mix(in oklab, var(--cfu-accent) 70%, var(--foreground));
+  font-weight: 600;
+}
+
+/* — patient file preview: dashed mono draft sheet — */
+.fcx-consult-fu-preview {
+  display: flex; flex-direction: column; gap: 2px; min-width: 0;
+  padding: 8px 10px; border: 1px dashed var(--border);
+  border-radius: var(--radius-md); background: color-mix(in oklab, var(--muted) 40%, transparent);
+  overflow-x: auto;
+}
+.fcx-consult-fu-preview-line {
+  font-family: var(--cfu-mono); font-size: 11px; white-space: nowrap;
+  font-variant-numeric: tabular-nums; color: var(--foreground);
+}
+
+/* — 640px and up: roomier desk — */
+@media (min-width: 640px) {
+  .fcx-consult-fu-advice { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+}
+
+/* — phones: larger taps, tighter rails — */
+@media (max-width: 640px) {
+  .fcx-consult-fu { gap: 12px; }
+  .fcx-consult-fu-chip { min-height: 40px; }
+  .fcx-consult-fu-switch { min-height: 40px; }
+  .fcx-consult-fu-achip { padding: 9px 10px; min-height: 40px; }
+  .fcx-consult-fu-time { width: 132px; min-height: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fcx-consult-fu-chip, .fcx-consult-fu-achip, .fcx-consult-fu-switch { transition: none; }
+  .fcx-consult-fu-chip:active, .fcx-consult-fu-achip:active { transform: none; }
+}

@@ -1,0 +1,243 @@
+
+
+/* ui-consult-desk — Consultation desk tracker (CxS default)
+   THIS FILE IS THE STYLING SOURCE of the capsule's default look: joined
+   into DEFAULT_CAPSULE_STYLES (capsules.ts) and seeded to disk as
+   capsules/ui-consult-desk/style.css on first boot — the CSS a user
+   edits IS the capsule's real styling. Style Contract v1: relative
+   selectors are auto-prefixed with [data-capsule="ui-consult-desk"]
+   (":root" compiles to the capsule root); theme tokens only.
+   Desk identity: four tracker sections on calm hairline cards. The
+   in-progress card carries the accent — avatar disc, section meter in
+   the clinic accent, Resume as the one filled button. Rows are full-tap
+   buttons: banded follow-ups get an inset rail (accent today, amber
+   1–2 days) and their urgency rides the chip's words, never color
+   alone. The dx strip is a row of mono code chips with count badges.
+   Mobile-first base, 640px expands, phones compact, reduced motion
+   flattened. No emoji. The ui-consult-desk capsule agent owns this file. */
+
+:root {
+  --cdk-accent: var(--accent-live, var(--primary, #0f62fe));
+  --cdk-ink: var(--fcx-accent-foreground, #ffffff);
+  --cdk-tint: color-mix(in oklab, var(--cdk-accent) 12%, var(--card));
+  --cdk-line: color-mix(in oklab, var(--cdk-accent) 30%, var(--border));
+  --cdk-warn: #b45309;
+  --cdk-warn-tint: color-mix(in oklab, var(--cdk-warn) 12%, var(--card));
+  --cdk-danger: var(--destructive, #dc2626);
+  --cdk-mono: var(--fcx-font-mono, var(--font-geist-mono, ui-monospace)), monospace;
+}
+
+& { min-width: 0; }
+
+.fcx-consult-desk-root { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+/* — head: title + updated stamp + refresh chip — */
+.fcx-consult-desk-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.fcx-consult-desk-title { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: var(--foreground); }
+.fcx-consult-desk-topmeta { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.fcx-consult-desk-updated {
+  font-family: var(--cdk-mono); font-size: 11px;
+  font-variant-numeric: tabular-nums; color: var(--muted-foreground);
+}
+.fcx-consult-desk-refresh {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 30px; padding: 4px 10px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--foreground); font-size: 12px; font-weight: 600;
+  cursor: pointer; touch-action: manipulation;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+.fcx-consult-desk-refresh:hover { border-color: var(--cdk-line); }
+.fcx-consult-desk-refresh:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.fcx-consult-desk-refresh:active { transform: scale(0.99); }
+
+/* — sections: calm hairline cards — */
+.fcx-consult-desk-sec {
+  display: flex; flex-direction: column; gap: 8px; min-width: 0;
+  padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--card);
+  /* horizontal-overflow audit: the row tables scroll inside their card
+     if anything ever exceeds the width — the page itself never widens */
+  overflow-x: auto;
+}
+.fcx-consult-desk-sec-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.fcx-consult-desk-seclabel {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.fcx-consult-desk-seclabel svg { flex: none; opacity: 0.8; }
+.fcx-consult-desk-count {
+  margin-left: auto; padding: 2px 8px; border-radius: 999px;
+  border: 1px solid var(--border); background: color-mix(in oklab, var(--muted) 40%, transparent);
+  font-family: var(--cdk-mono); font-size: 11px; font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground);
+}
+.fcx-consult-desk-count--ok {
+  background: var(--cdk-tint); border-color: var(--cdk-line);
+  color: color-mix(in oklab, var(--cdk-accent) 70%, var(--foreground));
+}
+.fcx-consult-desk-empty { margin: 0; font-size: 12px; line-height: 1.5; color: var(--muted-foreground); }
+
+/* — rows: full-tap buttons, avatar + name + right meta — */
+.fcx-consult-desk-list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; gap: 4px; min-width: 0; }
+.fcx-consult-desk-row {
+  position: relative; display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 7px 8px; border-radius: var(--radius-md);
+  border: 1px solid transparent; background: transparent;
+  color: var(--foreground); text-align: left; font-size: 12.5px;
+  cursor: pointer; touch-action: manipulation;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+.fcx-consult-desk-row:hover { background: color-mix(in oklab, var(--muted) 40%, transparent); border-color: var(--border); }
+.fcx-consult-desk-row:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.fcx-consult-desk-row:active { transform: scale(0.995); }
+
+/* day-left banding: an inset rail + tinted row, chip words carry it too */
+.fcx-consult-desk-row--today { box-shadow: inset 3px 0 0 var(--cdk-accent); background: var(--cdk-tint); }
+.fcx-consult-desk-row--soon { box-shadow: inset 3px 0 0 var(--cdk-warn); background: var(--cdk-warn-tint); }
+
+.fcx-consult-desk-avatar {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 30px; height: 30px; border-radius: 999px;
+  background: var(--cdk-tint); border: 1px solid var(--cdk-line);
+  font-size: 11px; font-weight: 700; letter-spacing: 0.02em;
+  color: color-mix(in oklab, var(--cdk-accent) 70%, var(--foreground));
+}
+.fcx-consult-desk-main { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1 1 auto; }
+.fcx-consult-desk-name { font-weight: 600; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fcx-consult-desk-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; font-size: 11px; color: var(--muted-foreground); }
+.fcx-consult-desk-mr {
+  font-family: var(--cdk-mono); font-size: 10.5px; font-variant-numeric: tabular-nums;
+  padding: 1px 6px; border-radius: 999px; border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--muted) 40%, transparent);
+}
+.fcx-consult-desk-started, .fcx-consult-desk-interval { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fcx-consult-desk-meta { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+.fcx-consult-desk-chevron { color: var(--muted-foreground); }
+
+/* visit-type chip: one calm chip, red-tinted when emergency */
+.fcx-consult-desk-chip {
+  display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card);
+  font-size: 11px; font-weight: 600; color: var(--foreground); white-space: nowrap;
+}
+.fcx-consult-desk-chip[data-vt="emergency"] {
+  border-color: color-mix(in oklab, var(--cdk-danger) 35%, var(--border));
+  background: color-mix(in oklab, var(--cdk-danger) 10%, var(--card));
+  color: var(--cdk-danger);
+}
+.fcx-consult-desk-dxcount {
+  font-family: var(--cdk-mono); font-size: 11px; font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground); white-space: nowrap;
+}
+.fcx-consult-desk-time { font-family: var(--cdk-mono); font-size: 11px; font-variant-numeric: tabular-nums; color: var(--muted-foreground); white-space: nowrap; }
+
+/* days-left chip: urgency rides the words, band re-tints the shell */
+.fcx-consult-desk-due {
+  display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card);
+  font-size: 11px; font-weight: 700; color: var(--foreground); white-space: nowrap;
+}
+.fcx-consult-desk-due[data-band="today"] {
+  background: var(--cdk-accent); border-color: var(--cdk-accent); color: var(--cdk-ink);
+}
+.fcx-consult-desk-due[data-band="soon"] {
+  background: var(--cdk-warn-tint); border-color: color-mix(in oklab, var(--cdk-warn) 35%, var(--border));
+  color: var(--cdk-warn);
+}
+
+/* — in-progress card: the accent lives here — */
+.fcx-consult-desk-live { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.fcx-consult-desk-livemain { display: flex; align-items: center; gap: 10px; min-width: 0; flex-wrap: wrap; }
+.fcx-consult-desk-actions { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; flex: none; }
+.fcx-consult-desk-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 30px; padding: 4px 12px; border-radius: var(--radius-md);
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--foreground); font-size: 12px; font-weight: 600;
+  cursor: pointer; touch-action: manipulation;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+.fcx-consult-desk-btn:hover { border-color: var(--cdk-line); }
+.fcx-consult-desk-btn:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.fcx-consult-desk-btn:active { transform: scale(0.99); }
+.fcx-consult-desk-btn--primary {
+  background: var(--cdk-accent); border-color: var(--cdk-accent); color: var(--cdk-ink);
+}
+
+/* section meter: static data-done ladder — no inline styles anywhere */
+.fcx-consult-desk-meterrow { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.fcx-consult-desk-meter {
+  display: inline-block; flex: 1 1 auto; height: 6px; border-radius: 999px;
+  background: color-mix(in oklab, var(--muted) 50%, transparent); overflow: hidden;
+}
+.fcx-consult-desk-meterfill {
+  display: block; height: 100%; width: 0; border-radius: 999px;
+  background: var(--cdk-accent); transition: width 200ms ease;
+}
+.fcx-consult-desk-meterfill[data-done="1"] { width: 16.7%; }
+.fcx-consult-desk-meterfill[data-done="2"] { width: 33.3%; }
+.fcx-consult-desk-meterfill[data-done="3"] { width: 50%; }
+.fcx-consult-desk-meterfill[data-done="4"] { width: 66.7%; }
+.fcx-consult-desk-meterfill[data-done="5"] { width: 83.3%; }
+.fcx-consult-desk-meterfill[data-done="6"] { width: 100%; }
+.fcx-consult-desk-meterlabel {
+  flex: none; font-family: var(--cdk-mono); font-size: 11px;
+  font-variant-numeric: tabular-nums; color: var(--muted-foreground);
+}
+
+/* — dx strip: mono code chips with count badges — */
+.fcx-consult-desk-dxstrip { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.fcx-consult-desk-dx {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 6px 3px 9px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card); max-width: 100%;
+}
+.fcx-consult-desk-dxcode {
+  font-family: var(--cdk-mono); font-size: 11px; font-variant-numeric: tabular-nums;
+  color: var(--foreground); white-space: nowrap;
+}
+.fcx-consult-desk-dxn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px;
+  background: var(--cdk-tint); border: 1px solid var(--cdk-line);
+  font-family: var(--cdk-mono); font-size: 10.5px; font-variant-numeric: tabular-nums;
+  color: color-mix(in oklab, var(--cdk-accent) 70%, var(--foreground));
+}
+
+/* — 640px and up: roomier desk — */
+@media (min-width: 640px) {
+  .fcx-consult-desk-sec { padding: 12px 14px; }
+  .fcx-consult-desk-row { padding: 8px 10px; }
+}
+
+/* — phones: larger taps, tighter rails — */
+@media (max-width: 640px) {
+  .fcx-consult-desk-root { gap: 12px; }
+  .fcx-consult-desk-actions { width: 100%; margin-left: 0; }
+  .fcx-consult-desk-btn { flex: 1 1 auto; min-height: 40px; }
+  .fcx-consult-desk-refresh { min-height: 40px; }
+  .fcx-consult-desk-meta { gap: 5px; }
+  .fcx-consult-desk-chip { max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
+}
+
+/* — 900px and up (mid-tier desktop): title, the in-progress card and the
+   dx strip span both columns; saved-today and follow-ups-due sit side by
+   side. Below 900px the four sections stack single-column. */
+@media (min-width: 900px) {
+  .fcx-consult-desk-root {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+  }
+  .fcx-consult-desk-root > :nth-child(-n+2),
+  .fcx-consult-desk-root > :last-child { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fcx-consult-desk-refresh, .fcx-consult-desk-row, .fcx-consult-desk-btn { transition: none; }
+  .fcx-consult-desk-refresh:active, .fcx-consult-desk-row:active, .fcx-consult-desk-btn:active { transform: none; }
+  .fcx-consult-desk-meterfill { transition: none; }
+}

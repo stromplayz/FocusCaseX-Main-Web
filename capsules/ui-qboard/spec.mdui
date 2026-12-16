@@ -1,0 +1,16 @@
+note: Clinic/WaitingRoom.md
+table: token, patient, stage
+title: Waiting room
+view: tiles
+tiles: stage
+columns: stage, with, waiting, called
+warn-min: 20
+critical-min: 40
+on-deck: 5
+stages:
+  - In exam|in-exam
+  - Arrived|arrived
+  - Optics|optics
+  - Billing|billing
+  - On deck|booked
+  - Done|done

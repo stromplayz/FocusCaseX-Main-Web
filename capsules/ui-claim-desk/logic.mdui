@@ -1,0 +1,10 @@
+# Claims money desk behavior — edit any line and re-render
+view:
+  - pipeline
+  - tiles
+stats: true
+counts: true
+open-note: true
+refresh: true
+actions:
+  - open

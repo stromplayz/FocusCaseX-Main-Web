@@ -1,0 +1,26 @@
+# AMC watch behavior — edit any line and re-render
+#
+# Due clock: chase-fields try in order — log rows hit "next due", register
+# rows hit "calibration due", "warranty till" is the last resort.
+# aging-warn is the amber window: past due = red rail + "Nd overdue" chip,
+# inside 30 d = amber rail + ticking "in Nd" chip, beyond = calm date chip.
+# The ±30d tab is the booking lens — only rows with a due inside the window
+# remain (the Octopus 600 visit on both pages).
+view:
+  - chase
+  - tiles
+chase-fields:
+  - next due
+  - calibration due
+  - warranty till
+tiles:
+  - vendor
+filters:
+  - within
+actions:
+  - open
+stats: true
+counts: true
+open-note: true
+refresh: true
+aging-warn: 30

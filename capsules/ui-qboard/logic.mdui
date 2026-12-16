@@ -1,0 +1,11 @@
+# Waiting room Q-board behavior — edit any line and re-render
+view:
+  - tiles
+stats: true
+counts: true
+open-note: true
+refresh: true
+filters:
+  - status
+actions:
+  - open

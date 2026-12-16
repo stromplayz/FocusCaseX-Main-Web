@@ -1,0 +1,129 @@
+
+
+/* ui-noshow-chase — Broken-appointment chase desk (CxS default)
+   THIS FILE IS THE STYLING SOURCE of the capsule's default look: joined
+   into DEFAULT_CAPSULE_STYLES (capsules.ts) and seeded to disk as
+   capsules/ui-noshow-chase/style.css on first boot — the CSS a user edits
+   IS the capsule's real styling. Style Contract v1: relative selectors are
+   auto-prefixed with [data-capsule="ui-noshow-chase"]; theme tokens only,
+   status colors via the base layer's --cx-ok/--cx-warn/--cx-err family.
+   Identity: a chase DESK — urgency banding on a 3px left rail, compact
+   rows, a right-aligned days-since action column, one play strip on top.
+   The ui-noshow-chase capsule agent owns this file. */
+
+/* — chase-desk tokens — */
+:root {
+  --ctb-accent: var(--accent-live);
+  --ctb-ink: var(--fcx-accent-foreground, #ffffff);
+  --ctb-play-bg: color-mix(in oklab, var(--accent-live) 8%, var(--card));
+  --ctb-play-line: color-mix(in oklab, var(--accent-live) 32%, var(--border));
+}
+
+.cx-ctb { min-width: 0; }
+
+/* — stats: compact tiles, one line — */
+.cx-ctb-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0; }
+.cx-ctb-stat {
+  display: flex; flex-direction: column; gap: 1px;
+  padding: 6px 10px; border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--card); min-width: 0;
+}
+.cx-ctb-stat-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted-foreground);
+}
+.cx-ctb-stat-value { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* — group chips: the urgency groups, to-call first — */
+.cx-ctb-toolbar { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.cx-ctb-tab {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px; min-height: 34px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--foreground); font-size: 12px; font-weight: 600; cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 120ms ease, border-color 120ms ease, transform 80ms ease;
+}
+.cx-ctb-tab:hover { border-color: var(--ctb-play-line); }
+.cx-ctb-tab:active { transform: scale(0.97); }
+.cx-ctb-tab--on { background: var(--ctb-accent); border-color: var(--ctb-accent); color: var(--ctb-ink); }
+.cx-ctb-tab:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-tab-count {
+  padding: 0 6px; border-radius: 999px; font-size: 11px; font-weight: 600;
+  background: var(--muted); color: var(--muted-foreground); font-variant-numeric: tabular-nums;
+}
+.cx-ctb-tab-count--on { background: color-mix(in oklab, var(--ctb-ink) 25%, transparent); color: var(--ctb-ink); }
+
+/* — the chase play: one strip, all four groups — */
+.cx-ctb-rows { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.cx-ctb-rows::before {
+  content: "Play: to-call — call, offer the next slot · rebooked — confirm the booked slot · unreachable — park after 2 tries · lost — archive";
+  margin-bottom: 2px; padding: 7px 10px;
+  border: 1px dashed var(--ctb-play-line); border-left: 3px solid var(--ctb-accent);
+  border-radius: var(--radius-md); background: var(--ctb-play-bg);
+  font-size: 11px; line-height: 1.45; color: var(--muted-foreground);
+}
+
+/* — chase rows: compact, banded by urgency on a 3px rail — */
+.cx-ctb-row {
+  display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+  border: 1px solid var(--border); border-left: 3px solid var(--border);
+  border-radius: var(--radius-md); background: var(--card);
+  padding: 8px 10px; color: var(--foreground); cursor: pointer; min-width: 0;
+  touch-action: manipulation;
+  transition: background-color 120ms ease, border-color 120ms ease, transform 80ms ease;
+}
+.cx-ctb-row:hover { border-color: color-mix(in oklab, var(--ctb-accent) 45%, var(--border)); }
+.cx-ctb-row:active { transform: scale(0.985); }
+.cx-ctb-row:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-row--overdue { border-left-color: var(--cx-err); background: var(--cx-err-bg); }
+.cx-ctb-row--soon { border-left-color: var(--cx-warn); background: var(--cx-warn-bg); }
+.cx-ctb-row--later { border-left-color: var(--ctb-accent); }
+.cx-ctb-main { flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cx-ctb-name { font-size: 13px; font-weight: 600; }
+.cx-ctb-sub {
+  font-size: 11px; color: var(--muted-foreground);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.cx-ctb-chips { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.cx-ctb-chips .cx-chip { font-size: 10.5px; padding: 2px 8px; }
+
+/* phone chip — the row's first chip (columns lead with phone):
+   tap-to-copy feel via CSS — mono digits, dashed copy rule, select-all on
+   tap. Not a link; no fake href, no pointer cursor. */
+.cx-ctb-chips .cx-chip:first-child {
+  font-family: var(--fcx-font-mono, var(--font-geist-mono, ui-monospace));
+  cursor: copy; user-select: all; -webkit-user-select: all;
+  border-bottom: 1px dashed color-mix(in oklab, var(--muted-foreground) 55%, transparent);
+  letter-spacing: 0.01em;
+}
+
+/* days-since chip — the desk's action column */
+.cx-ctb-due { margin-left: auto; flex-shrink: 0; display: inline-flex; }
+.cx-ctb-due .cx-chip { font-variant-numeric: tabular-nums; }
+
+.cx-ctb-note { margin-top: 10px; font-size: 11px; color: var(--muted-foreground); }
+
+/* — desk width: roomier rows, aligned action column — */
+@media (min-width: 640px) {
+  .cx-ctb-row { padding: 10px 12px; gap: 12px; }
+  .cx-ctb-name { font-size: 13.5px; }
+  .cx-ctb-sub { font-size: 11.5px; }
+  .cx-ctb-due { min-width: 84px; justify-content: flex-end; text-align: right; }
+  .cx-ctb-stat { padding: 7px 12px; }
+  .cx-ctb-stat-value { font-size: 15px; }
+}
+
+/* — pocket width: thumb-first compaction — */
+@media (max-width: 640px) {
+  .cx-ctb-tab { min-height: 40px; }
+  .cx-ctb-row { flex-wrap: wrap; }
+  .cx-ctb-main { flex-basis: 200px; }
+  .cx-ctb-due { margin-left: 0; }
+  .cx-ctb-chips .cx-chip { min-height: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-ctb-row, .cx-ctb-tab { transition: none; }
+  .cx-ctb-row:active, .cx-ctb-tab:active { transform: none; }
+}

@@ -1,0 +1,12 @@
+# Staff directory — presence lanes over the roster table
+note: Clinic/Staff.md
+table: name, role, status
+view: pipeline
+tiles: role
+columns: role, qualification, phone, timing
+stages:
+  - Active|active
+  - On leave|on leave
+  - Notice|notice
+label: name
+title: Staff directory

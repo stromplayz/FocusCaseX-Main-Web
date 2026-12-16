@@ -1,0 +1,12 @@
+note: Clinic/Insurance.md
+table: patient, insurer, approved
+view: pipeline
+columns: date, insurer / tpa, policy #, treatment, pre-auth ₹
+money: approved, billed, settled
+stages:
+  - Eligibility|eligibility, eligible
+  - Pre-auth sent|pre-auth, preauth
+  - Approved|approved
+  - Denied|denied, rejected
+  - Billed|billed
+  - Settled|settled, paid

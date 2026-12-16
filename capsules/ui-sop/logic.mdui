@@ -1,0 +1,11 @@
+# SOP cards behavior — edit any line and re-render
+view:
+  - chase
+  - tiles
+filters:
+actions:
+  - open
+stats: false
+counts: false
+open-note: true
+refresh: true

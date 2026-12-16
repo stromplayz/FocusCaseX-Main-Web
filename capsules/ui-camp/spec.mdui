@@ -1,0 +1,18 @@
+# Camp board — planned / done / closed lanes, yield funnel chips per
+# camp, partner yield tiles; tuned to the seeded Clinic/Camps.md table
+note: Clinic/Camps.md
+table: camp site, screened, specs issued, surgeries booked, status
+view: pipeline
+tiles: partner
+label: camp site
+columns: partner, screened, specs issued, surgeries booked
+# read-only crosscheck — booked surgeries vs the tracker's camp tokens
+# (the strip counts this table's booked MR tokens against the tracker
+# rows whose Surgery cell carries each camp code; it never writes)
+crosscheck: Clinic/SurgeryTracker.md
+crosscheck-match: Surgery
+stages:
+  - Planned|planned
+  - Done|done
+  - Closed|closed
+title: Camp board

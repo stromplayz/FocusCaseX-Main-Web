@@ -1,0 +1,9 @@
+# SOP checklist cards — read-only cards over the page's SOP index table;
+# the ## SOP — X checklist bodies stay in the markdown (no write-back).
+# Help.md embeds the same index: note: Clinic/Protocols.md + its own title.
+note: Clinic/Protocols.md
+table: sop, area, owner
+view: chase
+tiles: area
+columns: owner, last reviewed
+title: SOP checklists

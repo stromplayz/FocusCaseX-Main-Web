@@ -1,0 +1,13 @@
+# CL fitting board — trial parameters as chips, next review as the chase
+note: Clinic/ContactLens.md
+table: patient, lens type, status
+view: pipeline
+columns: lens type, bc / dia, power (od / os), trial
+stages:
+  - Trialled|trialled
+  - Dispensed|dispensed
+  - Ordered|ordered
+  - Aftercare|review
+  - Discontinued|discontinued
+title: Lens desk
+currency: ₹

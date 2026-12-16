@@ -1,0 +1,149 @@
+
+
+/* ui-lab-promises — the outsource promise clock (CxS default)
+   THIS FILE IS THE STYLING SOURCE of the capsule's default look: joined
+   into DEFAULT_CAPSULE_STYLES (capsules.ts) and seeded to disk as
+   capsules/ui-lab-promises/style.css on first boot — the CSS a user edits
+   IS the capsule's real styling. Style Contract v1: relative selectors are
+   auto-prefixed with [data-capsule="ui-lab-promises"]; theme tokens only;
+   no animation in this sheet. The ui-lab-promises capsule agent owns it.
+
+   Workshop identity (batch1/10 §6.2 + CSS contract §05):
+   - job codes and the promise countdown read mono — the shop-floor clock;
+   - overdue rows carry the red left edge + err tint (LB-422 leads today);
+   - the chase list groups by promise state: small-caps band labels
+     (Overdue / Due this week / Back later) float above the first row of
+     each band and a gap opens at every band change;
+   - value chips in columns order (job, frame, lab, amount): job code mono,
+     lab chip tagged with the accent, frame chip carries the · OPT- join
+     token verbatim so it resolves against Clinic/Opticals.md;
+   - mobile-first base; compaction at max-width 640px, expansion at 640px+. */
+:root {
+  --ctb-accent: var(--accent-live);
+  --ctb-ink: var(--fcx-accent-foreground, #ffffff);
+  --lp-mono: var(--fcx-font-mono, ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace);
+}
+
+/* — stats: jobs on the clock + lab spend (the Amount column) — */
+.cx-ctb { min-width: 0; }
+
+.cx-ctb-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0; }
+.cx-ctb-stat {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--card); min-width: 0;
+}
+.cx-ctb-stat-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted-foreground);
+}
+.cx-ctb-stat-value { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* — toolbar: status tabs with counts; Delayed leads (today's phone calls) — */
+.cx-ctb-toolbar { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.cx-ctb-tab {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--foreground); font-size: 12px; font-weight: 600; cursor: pointer;
+  min-height: 32px;
+}
+.cx-ctb-tab--on { background: var(--ctb-accent); border-color: var(--ctb-accent); color: var(--ctb-ink); }
+.cx-ctb-tab-count {
+  padding: 0 6px; border-radius: 999px; font-size: 11px;
+  background: var(--muted); color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.cx-ctb-tab-count--on { background: color-mix(in oklab, var(--ctb-ink) 25%, transparent); color: var(--ctb-ink); }
+.cx-ctb-tab:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+/* — the chase list, grouped by promise state —
+   top margin doubles as headroom for the first band label */
+.cx-ctb-rows { margin-top: 20px; display: flex; flex-direction: column; gap: 6px; }
+.cx-ctb-row {
+  position: relative;
+  display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+  border: 1px solid var(--border); border-left: 3px solid var(--border);
+  border-radius: var(--radius-md); background: var(--card);
+  padding: 10px 12px; color: var(--foreground); cursor: pointer; min-width: 0;
+}
+.cx-ctb-row:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+/* band edges — the overdue left edge is red, per the page's promise */
+.cx-ctb-row--overdue { border-left-color: var(--cx-err); background: var(--cx-err-bg); }
+.cx-ctb-row--soon { border-left-color: var(--cx-warn); background: var(--cx-warn-bg); }
+.cx-ctb-row--later { border-left-color: var(--ctb-accent); }
+
+/* band labels — :not(.x ~ .x) = the FIRST row of its band among siblings;
+   the label floats above the row so the row layout itself never moves */
+.cx-ctb-row--overdue:not(.cx-ctb-row--overdue ~ .cx-ctb-row--overdue)::before {
+  content: "Overdue"; color: var(--cx-err);
+}
+.cx-ctb-row--soon:not(.cx-ctb-row--soon ~ .cx-ctb-row--soon)::before {
+  content: "Due this week"; color: var(--cx-warn);
+}
+.cx-ctb-row--later:not(.cx-ctb-row--later ~ .cx-ctb-row--later)::before {
+  content: "Back later"; color: var(--muted-foreground);
+}
+.cx-ctb-row--overdue:not(.cx-ctb-row--overdue ~ .cx-ctb-row--overdue)::before,
+.cx-ctb-row--soon:not(.cx-ctb-row--soon ~ .cx-ctb-row--soon)::before,
+.cx-ctb-row--later:not(.cx-ctb-row--later ~ .cx-ctb-row--later)::before {
+  position: absolute; top: -16px; left: 1px;
+  font-family: var(--lp-mono); font-size: 10px; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
+}
+/* every band change opens a gap (container gap 6px + this 14px) so the
+   promise states read as groups; the container's first child already has
+   headroom from .cx-ctb-rows margin-top */
+.cx-ctb-row--overdue:not(.cx-ctb-row--overdue ~ .cx-ctb-row--overdue):not(:first-child),
+.cx-ctb-row--soon:not(.cx-ctb-row--soon ~ .cx-ctb-row--soon):not(:first-child),
+.cx-ctb-row--later:not(.cx-ctb-row--later ~ .cx-ctb-row--later):not(:first-child) {
+  margin-top: 14px; /* gap comes from this margin + the rows gap */
+}
+
+/* — row anatomy — */
+.cx-ctb-main { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cx-ctb-name { font-size: 13.5px; font-weight: 600; }
+.cx-ctb-sub { font-size: 11.5px; color: var(--muted-foreground); }
+.cx-ctb-chips { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px; }
+.cx-ctb-due { margin-left: auto; flex-shrink: 0; }
+
+/* value chips in columns order: job · frame (with the · OPT- join token)
+   · lab · amount. The job code leads and reads mono; the lab chip (3rd in
+   columns order) wears the accent edge; a blank cell drops its chip and
+   the nth targets degrade harmlessly. */
+.cx-ctb-chips .cx-chip { font-variant-numeric: tabular-nums; }
+.cx-ctb-chips .cx-chip:first-child {
+  font-family: var(--lp-mono); font-size: 11px; font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.cx-ctb-chips .cx-chip:nth-child(3) {
+  border-color: color-mix(in oklab, var(--accent-live) 35%, var(--border));
+}
+
+/* the promise countdown chip — mono, tabular; the overdue one renders in
+   the err tone from the base chip variants ("2d overdue" today) */
+.cx-ctb-due .cx-chip { font-family: var(--lp-mono); font-weight: 500; }
+
+.cx-ctb-note { margin-top: 10px; font-size: 11px; color: var(--muted-foreground); }
+
+/* — compact: rows wrap, the countdown gets its own line — */
+@media (max-width: 640px) {
+  .cx-ctb-row { flex-wrap: wrap; gap: 8px; padding: 10px; }
+  .cx-ctb-due { margin-left: 0; flex-basis: 100%; }
+  .cx-ctb-tab { min-height: 40px; }
+  .cx-ctb-stat { flex: 1 1 40%; }
+  .cx-ctb-name { font-size: 13px; }
+  .cx-ctb-row--overdue:not(.cx-ctb-row--overdue ~ .cx-ctb-row--overdue):not(:first-child),
+  .cx-ctb-row--soon:not(.cx-ctb-row--soon ~ .cx-ctb-row--soon):not(:first-child),
+  .cx-ctb-row--later:not(.cx-ctb-row--later ~ .cx-ctb-row--later):not(:first-child) {
+    margin-top: 16px; /* a touch more air for the floated band label */
+  }
+}
+
+/* — desk widths: a little more room per row — */
+@media (min-width: 640px) {
+  .cx-ctb-row { padding: 11px 14px; }
+  .cx-ctb-stat-value { font-size: 16px; }
+  .cx-ctb-chips .cx-chip:first-child { font-size: 11.5px; }
+}

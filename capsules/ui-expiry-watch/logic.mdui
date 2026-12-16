@@ -1,0 +1,25 @@
+# Expiry watch behavior — edit any line and re-render
+#
+# Band clock (aging-warn is the amber window; red is the past-date tier):
+#   past date -> red edge + "Nd overdue" chip      (overdue band)
+#   <= 90 d   -> amber edge + "in Nd" chip         (soon band = the alarm
+#              tier; the pages' 30-day replace rule reads through the
+#              countdown chip until a dedicated arm lands)
+#   > 90 d    -> calm edge + plain date chip       (later band)
+#   no date   -> calm — tray equipment rows        (plain)
+# FEFO: the chase sort orders each band by expiry, first-to-expire first.
+view:
+  - chase
+chase-fields:
+  - expiry
+  - replace by
+aging-warn: 90
+filters:
+  - within
+stats: false
+counts: true
+open-note: true
+refresh: true
+actions:
+  - open
+  - expiry-replace

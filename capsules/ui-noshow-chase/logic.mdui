@@ -1,0 +1,19 @@
+# No-show chase behavior — edit any line and re-render
+view:
+  - chase
+chase-fields:
+  - rebooked on
+  - last contact
+  - date
+aging-warn: 3
+filters:
+  - status
+  - within
+actions:
+  - open
+  - log
+  - noshow-call
+stats: true
+counts: true
+open-note: true
+refresh: true

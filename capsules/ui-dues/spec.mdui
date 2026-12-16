@@ -1,0 +1,8 @@
+title: Supplier dues
+note: Clinic/Suppliers.md
+table: supplier, due, rating
+view: chase
+money: Due ₹
+due: due date
+columns: due ₹, po, terms, last order
+currency: ₹

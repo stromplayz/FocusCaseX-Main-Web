@@ -1,0 +1,16 @@
+# Post-op review chase behavior — edit any line and re-render
+view:
+  - chase
+chase-fields:
+  - post-op review
+aging-warn: 7
+filters:
+  - status
+  - within
+stats: true
+counts: true
+open-note: true
+refresh: true
+actions:
+  - open
+  - book-review

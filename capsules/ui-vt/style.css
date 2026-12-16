@@ -1,0 +1,202 @@
+
+
+/* ui-vt — Vision therapy programs (CxS default)
+   THIS FILE IS THE STYLING SOURCE of the capsule's default look: joined
+   into DEFAULT_CAPSULE_STYLES (capsules.ts) and seeded to disk as
+   capsules/ui-vt/style.css on first boot — the CSS a user edits IS the
+   capsule's real styling. Style Contract v1: relative selectors are
+   auto-prefixed with [data-capsule="ui-vt"]; theme tokens only.
+   Therapy-desk identity: every chase row carries a CSS-only next-session
+   meter — the bottom rail fills red when a session was missed, amber
+   two-thirds when one is due inside the aging-warn window, accent
+   one-third when it sits later, and stays a bare track when nothing is
+   due. Session counters read as meter chips in mono on the track tint;
+   timeline dates sit in week chips; momentum tiles wear a rank ladder
+   (the tiles view sorts by sessions logged — the bar mirrors rank, not a
+   percentage of any target). Chip anchors follow the spec columns:
+   program (lead tint) · dx (plain) · session # (meter) · compliance
+   (word chip — status is never color-only). Accent stays calm: 12%
+   tints and hairlines, one filled tab at a time. Mobile-first base,
+   640px expands, phones compact, reduced motion flattened. No emoji.
+   The ui-vt capsule agent owns this file. */
+
+:root {
+  --vtx-accent: var(--accent-live);
+  --vtx-ink: var(--fcx-accent-foreground, #ffffff);
+  --vtx-date-line: color-mix(in oklab, var(--accent-live) 30%, var(--border));
+  --vtx-tint: color-mix(in oklab, var(--accent-live) 12%, var(--card));
+  --vtx-track: color-mix(in oklab, var(--muted-foreground) 16%, var(--card));
+}
+
+.cx-ctb { min-width: 0; }
+
+/* — counters — */
+.cx-ctb-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0; }
+.cx-ctb-stat {
+  display: flex; flex-direction: column; gap: 2px; min-width: 0;
+  padding: 8px 12px; border: 1px solid var(--border);
+  border-radius: var(--radius-md); background: var(--card);
+}
+.cx-ctb-stat-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted-foreground);
+}
+.cx-ctb-stat-value { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* — toolbar: view tabs + within chip; one filled tab at a time — */
+.cx-ctb-toolbar { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.cx-ctb-tab {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 34px; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--foreground); font-size: 12px; font-weight: 600;
+  cursor: pointer; touch-action: manipulation;
+}
+.cx-ctb-tab:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-tab--on { background: var(--vtx-accent); border-color: var(--vtx-accent); color: var(--vtx-ink); }
+.cx-ctb-tab-count {
+  padding: 0 6px; border-radius: 999px; font-size: 11px;
+  background: var(--muted); color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.cx-ctb-tab-count--on { background: color-mix(in oklab, var(--vtx-ink) 25%, transparent); color: var(--vtx-ink); }
+
+/* — chase rows: the next-session meter rail — */
+.cx-ctb-rows { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.cx-ctb-row {
+  position: relative; overflow: hidden;
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 10px;
+  width: 100%; min-width: 0; text-align: left;
+  border: 1px solid var(--border); border-left: 4px solid var(--border);
+  border-radius: var(--radius-md); background: var(--card); padding: 9px 12px 12px 10px;
+  color: var(--foreground); cursor: pointer; touch-action: manipulation;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+.cx-ctb-row:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-row:active { transform: scale(0.99); }
+/* meter rail: track by default, data-true fill per urgency band */
+.cx-ctb-row::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  background: var(--vtx-track); pointer-events: none;
+}
+.cx-ctb-row--overdue { border-color: color-mix(in oklab, var(--cx-err) 32%, var(--border)); border-left-color: var(--cx-err); background: var(--cx-err-bg); }
+.cx-ctb-row--overdue::after { background: var(--cx-err); }
+.cx-ctb-row--soon { border-color: color-mix(in oklab, var(--cx-warn) 32%, var(--border)); border-left-color: var(--cx-warn); background: var(--cx-warn-bg); }
+.cx-ctb-row--soon::after { background: linear-gradient(90deg, var(--cx-warn) 0 66%, var(--vtx-track) 66%); }
+.cx-ctb-row--later { border-left-color: var(--vtx-accent); }
+.cx-ctb-row--later::after { background: linear-gradient(90deg, var(--vtx-accent) 0 33%, var(--vtx-track) 33%); }
+.cx-ctb-main { min-width: 0; flex: 1 1 auto; display: flex; flex-flow: row wrap; align-items: baseline; gap: 2px 8px; }
+.cx-ctb-sub { font-size: 11px; color: var(--muted-foreground); white-space: nowrap; font-family: var(--fcx-font-mono, var(--font-geist-mono, ui-monospace)), monospace; }
+.cx-ctb-due { margin-left: auto; flex-shrink: 0; }
+.cx-ctb-due .cx-chip { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* — timeline: week chips on the next-session feed — */
+.cx-ctb-feed { margin-top: 10px; display: flex; flex-direction: column; }
+.cx-ctb-entry {
+  display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left;
+  border: 0; border-top: 1px solid color-mix(in oklab, var(--border) 65%, transparent);
+  background: none; padding: 9px 2px; color: var(--foreground); cursor: pointer;
+  touch-action: manipulation; transition: background-color 120ms ease;
+}
+.cx-ctb-entry:hover { background: color-mix(in oklab, var(--vtx-accent) 6%, transparent); }
+.cx-ctb-entry:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-entry-date {
+  flex: none; margin-top: 1px; padding: 2px 9px; border-radius: 999px;
+  border: 1px solid var(--vtx-date-line); background: var(--vtx-tint);
+  color: color-mix(in oklab, var(--vtx-accent) 70%, var(--foreground));
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap;
+  font-family: var(--fcx-font-mono, var(--font-geist-mono, ui-monospace)), monospace;
+  font-variant-numeric: tabular-nums;
+}
+.cx-ctb-entry-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.cx-ctb-name { font-size: 13px; font-weight: 600; min-width: 0; }
+.cx-ctb-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.cx-ctb-chips .cx-chip { font-size: 10.5px; padding: 2px 8px; max-width: 34ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* chip anchors follow the spec columns: 1 program · 2 dx · 3 session # · 4 compliance */
+.cx-ctb-chips .cx-chip:first-child {
+  background: var(--vtx-tint);
+  border-color: var(--vtx-date-line);
+  color: color-mix(in oklab, var(--vtx-accent) 70%, var(--foreground));
+}
+/* the session counter as a meter chip: mono digits on the track tint */
+.cx-ctb-chips .cx-chip:nth-child(3) {
+  background: var(--vtx-track);
+  border-color: color-mix(in oklab, var(--border) 70%, var(--muted-foreground));
+  font-family: var(--fcx-font-mono, var(--font-geist-mono, ui-monospace)), monospace;
+  font-variant-numeric: tabular-nums; letter-spacing: 0.02em;
+}
+/* compliance rides as the word chip — Good/Fair/Poor, never color-only */
+.cx-ctb-chips .cx-chip:nth-child(4) { font-weight: 600; }
+
+/* — momentum tiles: rank ladder meters —
+   the tiles view sorts by sessions logged; each bar mirrors that rank
+   (first tile full, every next step shorter) — a momentum ladder, not a
+   percentage of any target */
+.cx-ctb-tiles { margin-top: 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.cx-ctb-tile {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; gap: 2px; min-width: 0;
+  padding: 10px 12px 13px; border: 1px solid var(--border);
+  border-radius: var(--radius-md); background: var(--card);
+}
+.cx-ctb-tile::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+  background: var(--vtx-track); pointer-events: none;
+}
+.cx-ctb-tile:nth-child(1)::after { background: var(--vtx-accent); }
+.cx-ctb-tile:nth-child(2)::after { background: linear-gradient(90deg, var(--vtx-accent) 0 84%, var(--vtx-track) 84%); }
+.cx-ctb-tile:nth-child(3)::after { background: linear-gradient(90deg, var(--vtx-accent) 0 70%, var(--vtx-track) 70%); }
+.cx-ctb-tile:nth-child(4)::after { background: linear-gradient(90deg, var(--vtx-accent) 0 58%, var(--vtx-track) 58%); }
+.cx-ctb-tile:nth-child(5)::after { background: linear-gradient(90deg, var(--vtx-accent) 0 46%, var(--vtx-track) 46%); }
+.cx-ctb-tile:nth-child(6)::after { background: linear-gradient(90deg, var(--vtx-accent) 0 36%, var(--vtx-track) 36%); }
+.cx-ctb-tile:nth-child(7)::after { background: linear-gradient(90deg, var(--vtx-accent) 0 28%, var(--vtx-track) 28%); }
+.cx-ctb-tile-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-ctb-tile-value { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cx-ctb-tile-sub { font-size: 11px; color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* — pipeline / grid fallbacks — kept so the sheet covers every view the
+   shared board can render if the logic layer is edited — */
+.cx-ctb-pipeline { margin-top: 10px; display: grid; gap: 8px; grid-template-columns: 1fr; align-items: start; }
+.cx-ctb-col {
+  min-width: 0; display: flex; flex-direction: column; gap: 8px;
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--background); padding: 8px 8px 10px;
+}
+.cx-ctb-col-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 2px 4px 0; }
+.cx-ctb-col-title { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+.cx-ctb-col-count { font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--muted); color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.cx-ctb-card {
+  min-width: 0; display: flex; flex-direction: column; gap: 5px; text-align: left;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--card); padding: 8px 10px; color: var(--foreground); cursor: pointer;
+}
+.cx-ctb-card:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-card-name { font-size: 13px; font-weight: 600; }
+.cx-ctb-card-sub { font-size: 10.5px; color: var(--muted-foreground); font-family: var(--fcx-font-mono, var(--font-geist-mono, ui-monospace)), monospace; }
+.cx-ctb-grid { margin-top: 10px; min-width: 0; overflow-x: auto; }
+.cx-ctb-grid-head, .cx-ctb-grid-row { display: grid; grid-template-columns: var(--ctb-cols, none); gap: 6px; }
+.cx-ctb-grid-cell { min-width: 0; font-size: 12px; padding: 6px 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--card); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-ctb-grid-cell--today { border-color: color-mix(in oklab, var(--vtx-accent) 55%, transparent); }
+
+.cx-ctb-note { margin-top: 10px; font-size: 11px; color: var(--muted-foreground); }
+
+/* — 640px and up: roomier desk — */
+@media (min-width: 640px) {
+  .cx-ctb-chips .cx-chip { max-width: 40ch; }
+  .cx-ctb-pipeline { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+  .cx-ctb-tiles { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+}
+
+/* — phones: larger taps, tighter rails — */
+@media (max-width: 640px) {
+  .cx-ctb-tab { min-height: 40px; }
+  .cx-ctb-row { padding: 8px 10px 11px 9px; }
+  .cx-ctb-chips .cx-chip { max-width: 26ch; }
+  .cx-ctb-tile-value { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-ctb-entry, .cx-ctb-row, .cx-ctb-tab { transition: none; }
+  .cx-ctb-row:active { transform: none; }
+}

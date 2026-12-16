@@ -1,0 +1,151 @@
+
+
+/* ui-moneyline — today's money line (CxS default)
+   THIS FILE IS THE STYLING SOURCE of the capsule's default look: joined
+   into DEFAULT_CAPSULE_STYLES (capsules.ts) and seeded to disk as
+   capsules/ui-moneyline/style.css on first boot — the CSS a user edits
+   IS the capsule's real styling. Style Contract v1: relative selectors are
+   auto-prefixed with [data-capsule="ui-moneyline"]; theme tokens only,
+   status colors via the base layer's --cx-ok/--cx-warn/--cx-err family.
+   Identity: one money feed — the running collected total leading, the
+   unpaid balance tile beside it, counter chips under, payments as compact
+   rows with tabular rupees, the last payment accented. The ui-moneyline
+   capsule agent owns this file. */
+
+:root {
+  --ml-accent: var(--accent-live);
+  --ml-on-accent: var(--fcx-accent-foreground, #ffffff);
+  --ml-live-bg: color-mix(in oklab, var(--accent-live) 6%, var(--card));
+  --ml-live-line: color-mix(in oklab, var(--accent-live) 32%, var(--border));
+}
+
+.cx-ml { min-width: 0; }
+
+/* — headline: running total + the unpaid balance tile — */
+.cx-ml-head {
+  display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; min-width: 0;
+}
+.cx-ml-total {
+  flex: 1 1 240px; min-width: 0;
+  display: flex; flex-direction: column; gap: 3px;
+  padding: 12px 14px;
+  border: 1px solid var(--ml-live-line); border-radius: var(--radius-lg);
+  background: var(--ml-live-bg);
+}
+.cx-ml-total-value {
+  font-size: 26px; line-height: 1.1; font-weight: 700;
+  letter-spacing: -0.01em; font-variant-numeric: tabular-nums;
+  font-family: var(--fcx-font-mono, ui-monospace), monospace;
+  color: var(--foreground);
+}
+.cx-ml-total-sub { font-size: 11px; color: var(--muted-foreground); }
+.cx-ml-track {
+  margin-top: 5px; height: 6px; border-radius: 999px;
+  background: var(--muted); overflow: hidden;
+}
+.cx-ml-fill {
+  height: 100%; border-radius: 999px; background: var(--ml-accent);
+  transition: width 200ms ease;
+}
+.cx-ml-unpaid {
+  flex: 0 1 200px; min-width: 0;
+  display: flex; flex-direction: column; gap: 3px;
+  padding: 12px 14px;
+  border: 1px solid var(--border); border-radius: var(--radius-lg);
+  background: var(--card);
+}
+.cx-ml-unpaid-label {
+  font-size: 9.5px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--muted-foreground);
+}
+.cx-ml-unpaid-value {
+  font-size: 20px; line-height: 1.15; font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-family: var(--fcx-font-mono, ui-monospace), monospace;
+  color: var(--foreground);
+}
+.cx-ml-unpaid-sub { font-size: 11px; color: var(--muted-foreground); }
+.cx-ml-unpaid--due { border-left: 3px solid var(--cx-warn); background: var(--cx-warn-bg); }
+.cx-ml-unpaid--due .cx-ml-unpaid-value { color: var(--cx-warn); }
+.cx-ml-unpaid--clear { border-left: 3px solid var(--cx-ok); background: var(--cx-ok-bg); }
+.cx-ml-unpaid--clear .cx-ml-unpaid-value { color: var(--cx-ok); }
+
+/* — counter chips: Cash / Card / UPI / Other — */
+.cx-ml-counters { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.cx-ml-counters .cx-chip { font-variant-numeric: tabular-nums; font-size: 11.5px; }
+
+/* — last-payment highlight — */
+.cx-ml-last {
+  margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  padding: 8px 12px;
+  border: 1px dashed var(--ml-live-line); border-radius: var(--radius-md);
+  background: var(--ml-live-bg);
+  font-size: 12px; color: var(--foreground); min-width: 0;
+}
+.cx-ml-last-icon { width: 15px; height: 15px; color: var(--ml-accent); flex-shrink: 0; }
+.cx-ml-last-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-ml-last-text b { font-weight: 700; }
+.cx-ml-last .cx-chip { font-size: 10.5px; padding: 2px 8px; }
+
+/* — the feed — */
+.cx-ml-feed { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.cx-ml-row {
+  appearance: none; display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  width: 100%; min-width: 0; text-align: left;
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--card); color: var(--foreground);
+  padding: 8px 10px; font: inherit; font-size: 12px;
+  cursor: pointer; touch-action: manipulation;
+  transition: background-color 120ms ease, border-color 120ms ease, transform 80ms ease;
+}
+.cx-ml-row:hover { border-color: var(--ml-live-line); }
+.cx-ml-row:active { transform: scale(0.985); }
+.cx-ml-row:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ml-row--last {
+  border-color: color-mix(in oklab, var(--ml-accent) 45%, var(--border));
+  background: var(--ml-live-bg);
+}
+.cx-ml-row-time {
+  flex: 0 0 48px;
+  font-family: var(--fcx-font-mono, ui-monospace), monospace;
+  font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground);
+}
+.cx-ml-row-body { flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.cx-ml-row-name {
+  font-size: 13px; font-weight: 600;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.cx-ml-row-meta {
+  font-size: 11px; color: var(--muted-foreground);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.cx-ml-row-mr { font-family: var(--fcx-font-mono, ui-monospace), monospace; }
+.cx-ml-row .cx-chip { font-size: 10.5px; padding: 2px 8px; }
+.cx-ml-row-amount {
+  margin-left: auto; flex-shrink: 0;
+  font-family: var(--fcx-font-mono, ui-monospace), monospace;
+  font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums;
+  color: var(--foreground);
+}
+.cx-ml-row-flag { font-size: 10px; padding: 2px 8px; }
+
+/* — desk width: roomier rows — */
+@media (min-width: 640px) {
+  .cx-ml-row { padding: 10px 12px; gap: 12px; }
+  .cx-ml-total-value { font-size: 28px; }
+}
+
+/* — pocket width: amounts drop under the name, the flag yields — */
+@media (max-width: 640px) {
+  .cx-ml-unpaid { flex-basis: 100%; }
+  .cx-ml-row-body { flex-basis: 160px; }
+  .cx-ml-row-amount { margin-left: 0; flex-basis: 100%; padding-left: 2px; }
+  .cx-ml-row-flag { display: none; }
+  .cx-ml-last-text { white-space: normal; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-ml-row, .cx-ml-fill { transition: none; }
+  .cx-ml-row:active { transform: none; }
+}

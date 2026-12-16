@@ -1,0 +1,19 @@
+# Payroll strip — the month's salary sheet at a glance.
+# The stats line sums the note's rows as-is: Rows (head count), then the
+# money tiles in sheet order — Base, Deductions, Net — so the strip closes
+# on the checked net total (Nov 2026: ₹1,59,900). Keep Net ₹ last: the CSS
+# pins the net headline to the strip's last stat.
+# Month selection = the sheet's Month column (2026-11): one month per
+# table section, and the month rides every entry as a chip; a second month
+# means a second table section, not a selector.
+note: Clinic/Payroll.md
+table: staff, net, status
+view: tiles
+tiles: staff
+money: Base ₹, Deductions ₹, Net ₹
+columns: month, mode, paid on
+stages:
+  - Paid|paid
+  - Pending|pending
+title: Payroll
+currency: ₹

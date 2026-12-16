@@ -1,0 +1,11 @@
+note: Clinic/Referrals.md
+table: patient, direction, referred, letter
+title: Referral chase
+view: chase
+tiles: Direction
+stages:
+  - Out · report due|report due
+  - In · booked|booked
+  - In · seen|seen
+  - Out · closed|closed
+columns: Direction, Referred to, Letter, Reason

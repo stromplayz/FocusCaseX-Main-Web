@@ -1,0 +1,16 @@
+# Camp board behavior — edit any line and re-render
+view:
+  - pipeline
+  - timeline
+  - tiles
+  - grid
+chase-fields:
+  - date
+filters:
+  - status
+actions:
+  - open
+stats: false
+counts: true
+open-note: true
+refresh: true

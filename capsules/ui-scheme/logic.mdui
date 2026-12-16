@@ -1,0 +1,16 @@
+# Scheme offers behavior — edit any line and re-render
+view:
+  - pipeline
+  - chase
+  - tiles
+chase-fields:
+  - valid till
+filters:
+  - status
+actions:
+  - open
+stats: true
+counts: true
+open-note: true
+refresh: true
+aging-warn: 14

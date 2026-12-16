@@ -1,0 +1,5 @@
+# Diagnosis builder — search ICD-10, tap to add, one primary leads
+section: diagnosis
+title: Diagnosis
+search: Search ICD-10 — code or condition
+problem-list: Problem list — syncs to the patient file

@@ -1,0 +1,4 @@
+table: category, expiry
+view: chase
+days: 90
+columns: batch, lot, stock, reorder at, replace by, qty, category

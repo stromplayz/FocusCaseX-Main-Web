@@ -1,0 +1,168 @@
+
+
+/* ui-dues — Supplier dues chase (CxS default)
+   THIS FILE IS THE STYLING SOURCE of the capsule's default look: joined
+   into DEFAULT_CAPSULE_STYLES (capsules.ts) and seeded to disk as
+   capsules/ui-dues/style.css on first boot — the CSS a user edits IS the
+   capsule's real styling. Style Contract v1: relative selectors are
+   auto-prefixed with [data-capsule="ui-dues"]; theme tokens only.
+   Ledger identity: every rupee reads mono and tabular, amounts align to
+   the right edge of their tile, the first chip of each row is the money
+   chip (the seed keeps zero dues as ₹0 so the slot never shifts), the
+   total-dues stat rides the accent, and overdue rows carry the err rail,
+   err ink on the vendor name and a quiet pulse on the due chip. Vendor
+   chips (PO reference, terms, last order) stay quiet mono. Mobile-first
+   base, 640px expands, phones compact, reduced motion flattened. No emoji
+   anywhere. The ui-dues capsule agent owns this file. */
+
+:root {
+  --dux-accent: var(--accent-live);
+  --dux-ink: var(--fcx-accent-foreground, #ffffff);
+  --dux-rail-w: 4px;
+  --dux-mono: var(--fcx-font-mono, var(--font-geist-mono, ui-monospace)), monospace;
+}
+
+.cx-ctb { min-width: 0; }
+
+/* — total-dues tile: rows count + the ₹ sum of every open due — */
+.cx-ctb-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0; }
+.cx-ctb-stat {
+  display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 130px;
+  padding: 8px 12px; border: 1px solid var(--border);
+  border-radius: var(--radius-md); background: var(--card);
+}
+.cx-ctb-stat-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+.cx-ctb-stat-value {
+  align-self: flex-end; text-align: right;
+  font-family: var(--dux-mono); font-variant-numeric: tabular-nums;
+  font-size: 16px; font-weight: 700;
+}
+/* the second stat is the Due ₹ sum — the ledger's headline number */
+.cx-ctb-stat:nth-child(2) { border-color: color-mix(in oklab, var(--dux-accent) 45%, var(--border)); }
+.cx-ctb-stat:nth-child(2) .cx-ctb-stat-value { color: var(--dux-accent); }
+
+/* — toolbar — */
+.cx-ctb-toolbar { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.cx-ctb-tab {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 34px; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--foreground); font-size: 12px; font-weight: 600;
+  cursor: pointer; touch-action: manipulation;
+}
+.cx-ctb-tab:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-tab--on { background: var(--dux-accent); border-color: var(--dux-accent); color: var(--dux-ink); }
+.cx-ctb-tab-count { padding: 0 6px; border-radius: 999px; font-size: 11px; background: var(--muted); color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.cx-ctb-tab-count--on { background: color-mix(in oklab, var(--dux-ink) 25%, transparent); color: var(--dux-ink); }
+
+/* — dues chase rows: the ledger lines — */
+.cx-ctb-rows { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.cx-ctb-row {
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 10px;
+  width: 100%; min-width: 0; text-align: left;
+  border: 1px solid var(--border); border-left: var(--dux-rail-w) solid var(--border);
+  border-radius: var(--radius-md); background: var(--card); padding: 9px 12px 9px 10px;
+  color: var(--foreground); cursor: pointer; touch-action: manipulation;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+.cx-ctb-row:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-row:active { transform: scale(0.99); }
+.cx-ctb-row--overdue { border-color: color-mix(in oklab, var(--cx-err) 32%, var(--border)); border-left-color: var(--cx-err); background: var(--cx-err-bg); }
+.cx-ctb-row--overdue .cx-ctb-name { color: var(--cx-err); }
+.cx-ctb-row--soon { border-color: color-mix(in oklab, var(--cx-warn) 32%, var(--border)); border-left-color: var(--cx-warn); background: var(--cx-warn-bg); }
+.cx-ctb-row--later { border-left-color: var(--dux-accent); }
+.cx-ctb-main { min-width: 0; flex: 1 1 auto; display: flex; flex-flow: row wrap; align-items: baseline; gap: 2px 8px; }
+.cx-ctb-name { font-size: 13px; font-weight: 600; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-ctb-sub { font-size: 11px; color: var(--muted-foreground); white-space: nowrap; font-family: var(--dux-mono); }
+
+/* — vendor chips: money first, quiet mono references after — */
+.cx-ctb-chips { flex-basis: 100%; margin-top: 2px; min-width: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.cx-ctb-chips .cx-chip {
+  font-family: var(--dux-mono); font-variant-numeric: tabular-nums;
+  font-size: 10.5px; padding: 2px 8px; max-width: 30ch;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+/* chip 1 = Due ₹ (spec lists due ₹ first; zero dues stay ₹0 so this
+   slot always holds the amount) */
+.cx-ctb-chips .cx-chip:first-child {
+  font-weight: 700;
+  border-color: color-mix(in oklab, var(--dux-accent) 45%, transparent);
+  color: var(--dux-accent);
+  background: color-mix(in oklab, var(--dux-accent) 8%, var(--card));
+}
+.cx-ctb-due { margin-left: auto; flex-shrink: 0; }
+.cx-ctb-due .cx-chip { font-family: var(--dux-mono); font-weight: 700; font-variant-numeric: tabular-nums; }
+.cx-ctb-row--overdue .cx-ctb-due .cx-chip { animation: dux-pulse 2.4s ease-in-out infinite; }
+
+@keyframes dux-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--cx-err) 0%, transparent); }
+  50% { box-shadow: 0 0 0 4px color-mix(in oklab, var(--cx-err) 18%, transparent); }
+}
+
+/* — vendor tiles (tiles view, grouped by supplier): the biggest due reads
+   first — ₹46,500 Essilor on the seed — and the amount sits flush right — */
+.cx-ctb-tiles { margin-top: 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.cx-ctb-tile {
+  display: flex; flex-direction: column; gap: 2px; min-width: 0;
+  padding: 10px 12px; border: 1px solid var(--border);
+  border-radius: var(--radius-md); background: var(--card);
+}
+.cx-ctb-tile-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-ctb-tile-value { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cx-ctb-tile-sub { align-self: flex-end; text-align: right; font-family: var(--dux-mono); font-variant-numeric: tabular-nums; font-size: 11px; color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* — pipeline / grid / feed fallbacks — */
+.cx-ctb-pipeline { margin-top: 10px; display: grid; gap: 8px; grid-template-columns: 1fr; align-items: start; }
+.cx-ctb-col {
+  min-width: 0; display: flex; flex-direction: column; gap: 8px;
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--background); padding: 8px 8px 10px;
+}
+.cx-ctb-col-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 2px 4px 0; }
+.cx-ctb-col-title { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+.cx-ctb-col-count { font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--muted); color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.cx-ctb-card {
+  min-width: 0; display: flex; flex-direction: column; gap: 5px; text-align: left;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--card); padding: 8px 10px; color: var(--foreground); cursor: pointer;
+}
+.cx-ctb-card:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-card-name { font-size: 13px; font-weight: 600; }
+.cx-ctb-card-sub { font-size: 10.5px; color: var(--muted-foreground); font-family: var(--dux-mono); }
+.cx-ctb-grid { margin-top: 10px; min-width: 0; overflow-x: auto; }
+.cx-ctb-grid-head, .cx-ctb-grid-row { display: grid; grid-template-columns: var(--ctb-cols, none); gap: 6px; }
+.cx-ctb-grid-cell { min-width: 0; font-size: 12px; padding: 6px 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--card); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-ctb-grid-cell--today { border-color: color-mix(in oklab, var(--dux-accent) 55%, transparent); }
+.cx-ctb-feed { margin-top: 10px; display: flex; flex-direction: column; }
+.cx-ctb-entry {
+  display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left;
+  border: 0; border-top: 1px solid color-mix(in oklab, var(--border) 65%, transparent);
+  background: none; padding: 8px 2px; color: var(--foreground); cursor: pointer;
+}
+.cx-ctb-entry:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-entry-date { flex: none; min-width: 76px; font-size: 11px; font-weight: 600; color: var(--muted-foreground); font-family: var(--dux-mono); font-variant-numeric: tabular-nums; }
+.cx-ctb-entry-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+
+.cx-ctb-note { margin-top: 10px; font-size: 11px; color: var(--muted-foreground); }
+
+/* — 640px and up: roomier ledger rows — */
+@media (min-width: 640px) {
+  .cx-ctb-row { padding: 10px 14px 10px 12px; gap: 8px 12px; }
+  .cx-ctb-tiles { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+  .cx-ctb-chips .cx-chip { max-width: 38ch; }
+}
+
+/* — phones: tighter rail padding, larger taps — */
+@media (max-width: 640px) {
+  .cx-ctb-tab { min-height: 40px; }
+  .cx-ctb-stat { flex-basis: 100%; }
+  .cx-ctb-row { padding: 8px 10px 8px 9px; }
+  .cx-ctb-chips .cx-chip { max-width: 24ch; }
+  .cx-ctb-due { flex-basis: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-ctb-row, .cx-ctb-tab { transition: none; }
+  .cx-ctb-row:active { transform: none; }
+  .cx-ctb-row--overdue .cx-ctb-due .cx-chip { animation: none; }
+}

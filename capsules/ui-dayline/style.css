@@ -1,0 +1,106 @@
+
+
+/* ui-dayline — the solo day spine (CxS default)
+   THIS FILE IS THE STYLING SOURCE of the capsule's default look: joined
+   into DEFAULT_CAPSULE_STYLES (capsules.ts) and seeded to disk as
+   capsules/ui-dayline/style.css on first boot — the CSS a user edits
+   IS the capsule's real styling. Style Contract v1: relative selectors are
+   auto-prefixed with [data-capsule="ui-dayline"]; theme tokens only,
+   status colors via the base layer's --cx-ok/--cx-warn/--cx-err family.
+   Identity: ONE vertical rail — hour labels on the left, a rail line, and
+   wrapped entry chips per hour; past hours dim, the current hour carries
+   the live accent. The ui-dayline capsule agent owns this file. */
+
+:root {
+  --dl-accent: var(--accent-live);
+  --dl-on-accent: var(--fcx-accent-foreground, #ffffff);
+  --dl-now-bg: color-mix(in oklab, var(--accent-live) 6%, var(--card));
+  --dl-now-line: color-mix(in oklab, var(--accent-live) 32%, var(--border));
+}
+
+.cx-dl-spine { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+
+/* — one hour row: label + rail + wrapped entries — */
+.cx-dl-hour {
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px;
+  padding: 6px 8px; border-radius: var(--radius-md); min-width: 0;
+}
+.cx-dl-hour-label {
+  flex: 0 0 48px; padding-top: 6px;
+  font-family: var(--fcx-font-mono, ui-monospace), monospace;
+  font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground);
+}
+.cx-dl-hour-rail {
+  flex: 0 0 3px; align-self: stretch; border-radius: 999px;
+  background: var(--border);
+}
+.cx-dl-hour-entries {
+  flex: 1 1 220px; min-width: 0;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+}
+.cx-dl-hour-free { font-size: 11px; font-style: italic; color: var(--muted-foreground); opacity: 0.75; }
+
+/* — entries: tap-to-open chips, time + name + MR + stage — */
+.cx-dl-entry {
+  appearance: none; display: inline-flex; flex-wrap: wrap; align-items: center;
+  gap: 6px; max-width: 100%; min-width: 0; padding: 5px 10px;
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--card); color: var(--foreground);
+  font: inherit; font-size: 12px; text-align: left; cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 120ms ease, border-color 120ms ease, transform 80ms ease;
+}
+.cx-dl-entry:hover { border-color: var(--dl-now-line); }
+.cx-dl-entry:active { transform: scale(0.985); }
+.cx-dl-entry:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-dl-entry-time {
+  font-family: var(--fcx-font-mono, ui-monospace), monospace;
+  font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground);
+}
+.cx-dl-entry-name {
+  font-weight: 600; max-width: 20ch;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.cx-dl-entry-mr {
+  font-family: var(--fcx-font-mono, ui-monospace), monospace;
+  font-size: 10.5px; padding: 1px 7px;
+}
+.cx-dl-entry .cx-chip { font-size: 10.5px; padding: 2px 8px; }
+
+/* — past hours dim; the current hour is marked — */
+.cx-dl-hour--past { opacity: 0.5; }
+.cx-dl-hour--past .cx-dl-hour-rail { background: color-mix(in oklab, var(--muted-foreground) 30%, var(--border)); }
+.cx-dl-hour--now { background: var(--dl-now-bg); }
+.cx-dl-hour--now .cx-dl-hour-label { color: var(--dl-accent); }
+.cx-dl-hour--now .cx-dl-hour-rail { background: var(--dl-accent); }
+
+/* — All day band (surgery cases) + Off hours band — */
+.cx-dl-hour--allday { border: 1px dashed var(--dl-now-line); background: var(--dl-now-bg); }
+.cx-dl-hour--allday .cx-dl-hour-label { color: var(--dl-accent); }
+.cx-dl-hour--off { opacity: 0.75; }
+.cx-dl-hour--off .cx-dl-hour-rail { background: none; border-left: 3px dotted var(--border); flex-basis: 0; padding-left: 0; }
+.cx-dl-hour--off .cx-dl-hour-label { font-weight: 600; }
+
+/* — roomier rows on desk-width screens — */
+@media (min-width: 640px) {
+  .cx-dl-hour { padding: 8px 10px; gap: 12px; }
+  .cx-dl-hour-label { flex-basis: 52px; }
+  .cx-dl-entry { padding: 6px 12px; }
+  .cx-dl-entry-name { font-size: 12.5px; }
+}
+
+/* — pocket width: entries wrap under the hour label — */
+@media (max-width: 640px) {
+  .cx-dl-hour { gap: 8px; }
+  .cx-dl-hour-label { flex-basis: 44px; }
+  .cx-dl-hour-entries { flex-basis: 180px; }
+  .cx-dl-entry-name { max-width: 14ch; }
+  .cx-dl-entry { min-height: 34px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-dl-entry { transition: none; }
+  .cx-dl-entry:active { transform: none; }
+}

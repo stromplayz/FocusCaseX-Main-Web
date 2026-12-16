@@ -1,0 +1,15 @@
+# Referral chase behavior — edit any line and re-render
+view:
+  - chase
+  - tiles
+chase-fields:
+  - report back
+aging-warn: 14
+stats: true
+counts: true
+open-note: true
+refresh: true
+filters:
+  - status
+actions:
+  - open

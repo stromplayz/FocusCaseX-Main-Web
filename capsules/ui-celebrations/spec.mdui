@@ -1,0 +1,7 @@
+note: Clinic/Celebrations.md
+table: patient, occasion, sent
+title: Celebrations
+view: chase
+columns: occasion, phone, sent
+tiles: occasion
+days: 7

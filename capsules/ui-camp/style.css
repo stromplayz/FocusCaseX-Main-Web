@@ -1,0 +1,190 @@
+
+
+/* ui-camp — Camps board (CxS default)
+   THIS FILE IS THE STYLING SOURCE of the capsule's default look: joined
+   into DEFAULT_CAPSULE_STYLES (capsules.ts) and seeded to disk as
+   capsules/ui-camp/style.css on first boot — the CSS a user edits IS the
+   capsule's real styling. Style Contract v1: relative selectors are
+   auto-prefixed with [data-capsule="ui-camp"]; theme tokens only.
+   Outreach identity: every camp site name wears a tone dot that takes its
+   lane color (planned = live electric-blue, done = ok green, closed = calm
+   muted), the planned lane washes faintly live with dashed not-yet cards
+   while closed history recedes, yield chips read as a funnel row on each
+   card ending in the accent-tinted surgeries-booked chip, partner tiles
+   carry the accent rail and count in camps. Mobile-first base, 640px
+   expands, phones compact, reduced motion flattened. No emoji anywhere.
+   The ui-camp capsule agent owns this file. */
+
+:root {
+  --cpx-accent: var(--accent-live);
+  --cpx-ink: var(--fcx-accent-foreground, #ffffff);
+  /* camp states — semantic hues only */
+  --cpx-planned: var(--accent-live);
+  --cpx-done: var(--cx-ok);
+  --cpx-closed: var(--muted-foreground);
+}
+
+.cx-ctb { min-width: 0; }
+
+/* — counters (dormant while stats: false — kept token-clean for reuse) — */
+.cx-ctb-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0; }
+.cx-ctb-stat {
+  display: flex; flex-direction: column; gap: 2px; min-width: 0;
+  padding: 8px 12px; border: 1px solid var(--border);
+  border-radius: var(--radius-md); background: var(--card);
+}
+.cx-ctb-stat-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+.cx-ctb-stat-value { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* — toolbar — */
+.cx-ctb-toolbar { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.cx-ctb-tab {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 34px; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--foreground); font-size: 12px; font-weight: 600;
+  cursor: pointer; touch-action: manipulation;
+}
+.cx-ctb-tab:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-tab--on { background: var(--cpx-accent); border-color: var(--cpx-accent); color: var(--cpx-ink); }
+.cx-ctb-tab-count { padding: 0 6px; border-radius: 999px; font-size: 11px; background: var(--muted); color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.cx-ctb-tab-count--on { background: color-mix(in oklab, var(--cpx-ink) 25%, transparent); color: var(--cpx-ink); }
+
+/* — camp lanes: one tone per state; planned stays visibly live — */
+.cx-ctb-pipeline { margin-top: 10px; display: grid; gap: 8px; grid-template-columns: 1fr; align-items: start; }
+.cx-ctb-col {
+  min-width: 0; display: flex; flex-direction: column; gap: 8px;
+  border: 1px solid var(--border); border-top: 3px solid var(--cpx-tone, var(--border));
+  border-radius: var(--radius-md); background: var(--background); padding: 8px 8px 10px;
+}
+.cx-ctb-col[data-stage="Planned"] {
+  --cpx-tone: var(--cpx-planned);
+  /* the live lane: a faint accent wash says "still to run" */
+  background: color-mix(in oklab, var(--cpx-planned) 5%, var(--background));
+}
+.cx-ctb-col[data-stage="Done"] { --cpx-tone: var(--cpx-done); }
+.cx-ctb-col[data-stage="Closed"] { --cpx-tone: var(--cpx-closed); }
+.cx-ctb-col[data-stage="Other"] { --cpx-tone: var(--muted-foreground); }
+.cx-ctb-col-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 2px 4px 0; }
+.cx-ctb-col-title { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cpx-tone, var(--muted-foreground)); }
+.cx-ctb-col-count {
+  font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+  color: var(--cpx-tone, var(--muted-foreground));
+  background: color-mix(in oklab, var(--cpx-tone, var(--muted)) 16%, var(--card));
+  border: 1px solid color-mix(in oklab, var(--cpx-tone, var(--border)) 35%, transparent);
+}
+
+/* — camp cards: the site badge leads, the yield funnel rides under it — */
+.cx-ctb-card {
+  min-width: 0; display: flex; flex-direction: column; gap: 5px; text-align: left;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--card); padding: 8px 10px; color: var(--foreground); cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+.cx-ctb-card:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-card-name {
+  display: flex; align-items: center; gap: 7px; min-width: 0;
+  font-size: 13px; font-weight: 600;
+}
+/* site badge: a dot in the lane's tone — blue while planned, green when
+   done, muted once closed — so the state reads before the words do */
+.cx-ctb-card-name::before {
+  content: ""; flex: none; width: 7px; height: 7px; border-radius: 999px;
+  background: var(--cpx-tone, var(--cpx-accent));
+}
+/* camps carry no MR, so the card identity sub-line reads as a bare dash
+   here — keep it out of the way except on the Other lane, where the board
+   parks the row's raw status in that slot */
+.cx-ctb-col:not([data-stage="Other"]) .cx-ctb-card-sub { display: none; }
+/* planned camps are not-yet-real: dashed cards inside the live lane */
+.cx-ctb-col[data-stage="Planned"] .cx-ctb-card { border-style: dashed; }
+/* closed history recedes a step behind done and planned */
+.cx-ctb-col[data-stage="Closed"] .cx-ctb-card { opacity: 0.85; }
+.cx-ctb-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.cx-ctb-chips .cx-chip {
+  font-size: 10.5px; padding: 2px 8px; max-width: 30ch;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+/* the partner chip leads the row as the camp's co-host badge */
+.cx-ctb-chips .cx-chip:first-child {
+  font-weight: 600;
+  border-color: color-mix(in oklab, var(--foreground) 16%, var(--border));
+}
+/* the surgeries-booked chip (funnel end, the camp→theatre link) takes the
+   accent tint — on planned camps the solo partner chip inherits it */
+.cx-ctb-chips .cx-chip:last-child {
+  background: color-mix(in oklab, var(--cpx-accent) 12%, var(--card));
+  border-color: color-mix(in oklab, var(--cpx-accent) 30%, var(--border));
+  color: color-mix(in oklab, var(--cpx-accent) 70%, var(--foreground));
+}
+
+/* — partner yield tiles: one tile per partner, counted in camps — */
+.cx-ctb-tiles { margin-top: 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.cx-ctb-tile {
+  display: flex; flex-direction: column; gap: 2px; min-width: 0;
+  padding: 10px 12px; border: 1px solid var(--border); border-left: 3px solid var(--cpx-accent);
+  border-radius: var(--radius-md); background: var(--card);
+}
+.cx-ctb-tile-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-ctb-tile-value { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cx-ctb-tile-value::after { content: " camps"; font-size: 11px; font-weight: 500; color: var(--muted-foreground); }
+.cx-ctb-tile-sub { font-size: 11px; color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* — chase / grid / feed fallbacks — */
+.cx-ctb-rows { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.cx-ctb-row {
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 10px;
+  width: 100%; min-width: 0; text-align: left;
+  border: 1px solid var(--border); border-left: 4px solid var(--border);
+  border-radius: var(--radius-md); background: var(--card); padding: 9px 12px 9px 10px;
+  color: var(--foreground); cursor: pointer; touch-action: manipulation;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+.cx-ctb-row:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-row--overdue { border-color: color-mix(in oklab, var(--cx-err) 32%, var(--border)); border-left-color: var(--cx-err); background: var(--cx-err-bg); }
+.cx-ctb-row--soon { border-color: color-mix(in oklab, var(--cx-warn) 32%, var(--border)); border-left-color: var(--cx-warn); background: var(--cx-warn-bg); }
+.cx-ctb-row--later { border-left-color: var(--cpx-accent); }
+.cx-ctb-main { min-width: 0; flex: 1 1 auto; display: flex; flex-flow: row wrap; align-items: baseline; gap: 2px 8px; }
+.cx-ctb-name { font-size: 13px; font-weight: 600; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-ctb-sub { font-size: 11px; color: var(--muted-foreground); white-space: nowrap; font-family: var(--fcx-font-mono, var(--font-geist-mono, ui-monospace)), monospace; }
+.cx-ctb-due { margin-left: auto; flex-shrink: 0; }
+.cx-ctb-grid { margin-top: 10px; min-width: 0; overflow-x: auto; }
+.cx-ctb-grid-head, .cx-ctb-grid-row { display: grid; grid-template-columns: var(--ctb-cols, none); gap: 6px; }
+.cx-ctb-grid-cell { min-width: 0; font-size: 12px; padding: 6px 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--card); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-ctb-grid-cell--today { border-color: color-mix(in oklab, var(--cpx-accent) 55%, transparent); }
+/* the grid is where the full camps table (Referrals included) stays
+   readable — the camp site column leads in the card name's weight */
+.cx-ctb-grid-label { font-weight: 600; }
+.cx-ctb-feed { margin-top: 10px; display: flex; flex-direction: column; }
+.cx-ctb-entry {
+  display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left;
+  border: 0; border-top: 1px solid color-mix(in oklab, var(--border) 65%, transparent);
+  background: none; padding: 8px 2px; color: var(--foreground); cursor: pointer;
+}
+.cx-ctb-entry:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-entry-date { flex: none; min-width: 76px; font-size: 11px; font-weight: 600; color: var(--muted-foreground); font-variant-numeric: tabular-nums; font-family: var(--fcx-font-mono, var(--font-geist-mono, ui-monospace)), monospace; }
+.cx-ctb-entry-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+
+.cx-ctb-note { margin-top: 10px; font-size: 11px; color: var(--muted-foreground); }
+
+/* — 640px and up: side-by-side lanes — */
+@media (min-width: 640px) {
+  .cx-ctb-pipeline { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+  .cx-ctb-tiles { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+  .cx-ctb-chips .cx-chip { max-width: 38ch; }
+}
+
+/* — phones: larger taps, full-width partner tiles — */
+@media (max-width: 640px) {
+  .cx-ctb-tab { min-height: 40px; }
+  .cx-ctb-row { padding: 8px 10px 8px 9px; }
+  .cx-ctb-tiles { grid-template-columns: 1fr; }
+  .cx-ctb-chips .cx-chip { max-width: 24ch; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-ctb-row, .cx-ctb-tab, .cx-ctb-card { transition: none; }
+  .cx-ctb-row:active { transform: none; }
+}

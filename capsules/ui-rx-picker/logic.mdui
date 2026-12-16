@@ -1,0 +1,11 @@
+# Rx picker behavior — edit any line and re-render
+view:
+  - pipeline
+  - chase
+filters:
+actions:
+  - open
+stats: false
+counts: false
+open-note: true
+refresh: true

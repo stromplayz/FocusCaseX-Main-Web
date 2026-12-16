@@ -1,0 +1,13 @@
+title: Lab promises
+note: Clinic/OpticalLab.md
+table: job, promised, status
+view: chase
+columns: job, frame, lab, amount
+money: amount
+join: Clinic/Opticals.md — match the frame cell · OPT- token first, MR fallback
+stages:
+  - Delayed|delayed
+  - At lab|at lab
+  - Received|received
+  - Fitted|fitted
+  - Delivered|delivered

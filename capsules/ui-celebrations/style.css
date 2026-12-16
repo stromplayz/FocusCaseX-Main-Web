@@ -1,0 +1,185 @@
+
+
+/* ui-celebrations — the greeting board (CxS default)
+   THIS FILE IS THE STYLING SOURCE of the capsule's default look: joined
+   into DEFAULT_CAPSULE_STYLES (capsules.ts) and seeded to disk as
+   capsules/ui-celebrations/style.css on first boot — the CSS a user edits
+   IS the capsule's real styling. Style Contract v1: relative selectors are
+   auto-prefixed with [data-capsule="ui-celebrations"]; theme tokens only.
+   The ui-celebrations capsule agent owns this file.
+
+   IDENTITY — warm accent rhythm: the shared cx-ctb board chrome stays on
+   house tokens (active tabs on var(--accent-live) per contract), while the
+   celebratory layer runs on the base layer's warm token --cx-warn — the
+   upcoming-7-days chase rows lead with warm rails and warm-tinted ground,
+   the rest of the month follows on a quieter warm line, occasion chips and
+   tiles carry the warm wash, and the footer greeting hint closes the rhyme.
+   Mobile-first: narrow rules are the base; 640px blocks expand or compact. */
+:root {
+  --cel-warm: var(--cx-warn);
+  --cel-warm-bg: var(--cx-warn-bg);
+  --cel-warm-line: color-mix(in oklch, var(--cx-warn) 30%, transparent);
+  --cel-accent: var(--accent-live);
+  --cel-ink: var(--fcx-accent-foreground, #ffffff);
+}
+
+.cx-ctb { min-width: 0; }
+
+/* — stats strip (logic.stats) — */
+.cx-ctb-stats { display: flex; flex-wrap: wrap; gap: 8px; }
+.cx-ctb-stat {
+  display: flex; flex-direction: column; gap: 2px; min-width: 0;
+  padding: 8px 12px; border: 1px solid var(--border);
+  border-radius: var(--radius-md); background: var(--card);
+}
+.cx-ctb-stat-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted-foreground);
+}
+.cx-ctb-stat-value { font-size: 15px; font-weight: 600; color: var(--cel-warm); }
+
+/* — toolbar: view tabs + the 7-day window toggle — */
+.cx-ctb-toolbar { display: flex; flex-wrap: wrap; gap: 6px; }
+.cx-ctb-tab {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--foreground); font-size: 12px; font-weight: 600;
+  touch-action: manipulation; transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.cx-ctb-tab:hover { border-color: var(--cel-warm-line); }
+.cx-ctb-tab--on { background: var(--cel-accent); border-color: var(--cel-accent); color: var(--cel-ink); }
+.cx-ctb-tab-count {
+  padding: 0 6px; border-radius: 999px; font-size: 11px;
+  background: var(--muted); color: var(--muted-foreground);
+}
+.cx-ctb-tab-count--on { background: color-mix(in oklab, var(--cel-ink) 25%, transparent); color: var(--cel-ink); }
+
+/* — chase: the greeting list — the warm rhythm lives in the rails — */
+.cx-ctb-rows { display: flex; flex-direction: column; gap: 8px; }
+.cx-ctb-row {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0;
+  text-align: left; cursor: pointer; touch-action: manipulation;
+  border: 1px solid var(--border); border-left: 3px solid var(--border);
+  border-radius: var(--radius-md); background: var(--card);
+  padding: 10px 12px; color: var(--foreground);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.cx-ctb-row:hover { border-color: var(--cel-warm-line); border-left-color: var(--cel-warm); }
+.cx-ctb-row--soon { border-left-color: var(--cel-warm); background: var(--cel-warm-bg); }
+.cx-ctb-row--later { border-left-color: var(--cel-warm-line); }
+.cx-ctb-row--overdue { border-left-color: var(--cx-err); background: var(--cx-err-bg); }
+.cx-ctb-main { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cx-ctb-name { font-size: 13.5px; font-weight: 600; }
+.cx-ctb-sub {
+  font-size: 11.5px; color: var(--muted-foreground);
+  font-family: var(--fcx-font-mono, ui-monospace), monospace;
+}
+.cx-ctb-due { margin-left: auto; flex-shrink: 0; }
+
+/* day chips: "in 3d" countdowns and month dates read as medallions */
+.cx-ctb-due .cx-chip {
+  min-width: 72px; justify-content: center;
+  font-family: var(--fcx-font-mono, ui-monospace), monospace;
+}
+.cx-ctb-row--soon .cx-ctb-due .cx-chip { font-weight: 700; }
+
+/* chips: occasion (1) warm wash · phone (2) mono · sent (3) quiet trail */
+.cx-ctb-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.cx-ctb-chips .cx-chip:nth-child(1) {
+  background: var(--cel-warm-bg); border-color: var(--cel-warm-line); color: var(--foreground);
+}
+.cx-ctb-chips .cx-chip:nth-child(2) {
+  font-family: var(--fcx-font-mono, ui-monospace), monospace;
+}
+.cx-ctb-chips .cx-chip:nth-child(3) {
+  background: transparent; color: var(--muted-foreground);
+}
+
+/* — tiles: occasion groups (Birthday 5 · Birthday (staff) 3 · Anniversary 1) — */
+.cx-ctb-tiles {
+  display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+.cx-ctb-tile {
+  display: flex; flex-direction: column; gap: 2px; min-width: 0;
+  border: 1px solid var(--border); border-top: 3px solid var(--cel-warm-line);
+  border-radius: var(--radius-md); background: var(--card); padding: 10px 12px;
+}
+.cx-ctb-tile-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted-foreground);
+}
+.cx-ctb-tile-value { font-size: 22px; font-weight: 700; color: var(--cel-warm); line-height: 1.2; }
+.cx-ctb-tile-sub { font-size: 11px; color: var(--muted-foreground); }
+
+/* — fallback views (offered set is chase + tiles; these stay presentable) — */
+.cx-ctb-feed { display: flex; flex-direction: column; gap: 8px; }
+.cx-ctb-entry {
+  display: flex; align-items: stretch; gap: 10px; min-width: 0; width: 100%;
+  text-align: left; cursor: pointer; border: 1px solid var(--border);
+  border-left: 3px solid var(--cel-warm-line); border-radius: var(--radius-md);
+  background: var(--card); padding: 10px 12px; color: var(--foreground);
+}
+.cx-ctb-entry-date {
+  flex-shrink: 0; min-width: 86px; font-size: 12px; font-weight: 700;
+  color: var(--cel-warm); font-family: var(--fcx-font-mono, ui-monospace), monospace;
+}
+.cx-ctb-entry-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.cx-ctb-pipeline {
+  display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  align-items: start;
+}
+.cx-ctb-col {
+  min-width: 0; border: 1px solid var(--border); border-radius: var(--radius-lg);
+  background: var(--background); padding: 8px; display: flex; flex-direction: column; gap: 8px;
+}
+.cx-ctb-col-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 2px 4px; }
+.cx-ctb-col-title {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted-foreground);
+}
+.cx-ctb-col-count {
+  font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px;
+  background: var(--cel-warm-bg); color: var(--cel-warm);
+}
+.cx-ctb-card {
+  display: block; width: 100%; min-width: 0; text-align: left; cursor: pointer;
+  border: 1px solid var(--border); border-left: 3px solid var(--cel-warm-line);
+  border-radius: var(--radius-md); background: var(--card);
+  padding: 10px 12px; color: var(--foreground);
+}
+.cx-ctb-card-name { font-size: 13.5px; font-weight: 600; }
+.cx-ctb-card-sub { margin-top: 2px; font-size: 11.5px; color: var(--muted-foreground); }
+.cx-ctb-grid { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+.cx-ctb-grid-head, .cx-ctb-grid-row { display: grid; grid-template-columns: var(--ctb-cols, none); }
+.cx-ctb-grid-cell { padding: 6px 10px; font-size: 12px; border-bottom: 1px solid color-mix(in oklab, var(--border) 65%, transparent); min-width: 0; }
+.cx-ctb-grid-label { font-weight: 600; }
+.cx-ctb-grid-head .cx-ctb-grid-cell {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted-foreground);
+}
+.cx-ctb-grid-cell--today { background: var(--cel-warm-bg); color: var(--cel-warm); }
+
+/* footer tally + the greeting-play hint */
+.cx-ctb-note { font-size: 11px; color: var(--muted-foreground); }
+.cx-ctb-note::after {
+  content: " · Greet by WhatsApp first — call the elders personally";
+  color: var(--cel-warm); font-style: italic;
+}
+
+@media (min-width: 640px) {
+  .cx-ctb-tiles { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+  .cx-ctb-pipeline { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+  .cx-ctb-row { padding: 12px 14px; }
+  .cx-ctb-due .cx-chip { min-width: 84px; }
+}
+
+@media (max-width: 640px) {
+  .cx-ctb-tab { min-height: 40px; }
+  .cx-ctb-row, .cx-ctb-entry, .cx-ctb-card { min-height: 40px; flex-wrap: wrap; }
+  .cx-ctb-due { margin-left: 0; }
+  .cx-ctb-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-ctb-tab, .cx-ctb-row, .cx-ctb-entry, .cx-ctb-card { transition: none; }
+}

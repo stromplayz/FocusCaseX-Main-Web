@@ -1,0 +1,11 @@
+# Rx formulary — one card per template, over the page's index table
+note: Clinic/Prescriptions.md
+table: template, for, lines
+view: pipeline
+stages:
+  - Frequent use|frequent
+  - Routine|routine
+  - Seasonal|seasonal
+  - In review|in review
+columns: for, lines, reviewed
+title: Formulary

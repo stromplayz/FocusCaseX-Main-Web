@@ -1,0 +1,162 @@
+
+
+/* ui-sop — SOP checklist cards (CxS default)
+   THIS FILE IS THE STYLING SOURCE of the capsule's default look: joined
+   into DEFAULT_CAPSULE_STYLES (capsules.ts) and seeded to disk as
+   capsules/ui-sop/style.css on first boot — the CSS a user edits IS the
+   capsule's real styling. Style Contract v1: relative selectors are
+   auto-prefixed with [data-capsule="ui-sop"]; theme tokens only.
+   Procedure-card identity: every chase row is a numbered read-only step of
+   the protocol index — a ruled number box (the unticked checkbox motif,
+   digits inside via CSS counters, never ticked: there is no write-back)
+   rides the card name, area tiles carry the same bare square, owner chips
+   stay quiet, the last-reviewed chip reads in mono, and the no-due dash is
+   dimmed. Mobile-first base, 640px expands, phones compact, reduced motion
+   flattened. No emoji anywhere.
+   The ui-sop capsule agent owns this file. */
+
+:root {
+  --spx-accent: var(--accent-live);
+  --spx-ink: var(--fcx-accent-foreground, #ffffff);
+  --spx-square: color-mix(in oklab, var(--accent-live) 45%, var(--border));
+  --spx-num-bg: color-mix(in oklab, var(--accent-live) 9%, transparent);
+  --spx-mono: var(--fcx-font-mono, var(--font-geist-mono, ui-monospace)), monospace;
+}
+
+.cx-ctb { min-width: 0; }
+
+/* — procedure cards: the chase view, one numbered card per SOP — */
+.cx-ctb-rows {
+  counter-reset: sop-step;
+  margin-top: 10px; display: flex; flex-direction: column; gap: 6px;
+}
+.cx-ctb-row {
+  counter-increment: sop-step;
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 10px;
+  width: 100%; min-width: 0; text-align: left;
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--card); padding: 9px 12px; color: var(--foreground);
+  cursor: pointer; touch-action: manipulation;
+  transition: border-color 120ms ease;
+}
+.cx-ctb-row:hover { border-color: color-mix(in oklab, var(--spx-accent) 45%, var(--border)); }
+.cx-ctb-row:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-main { min-width: 0; flex: 1 1 auto; display: flex; flex-flow: row wrap; align-items: baseline; gap: 2px 8px; }
+.cx-ctb-name { font-size: 13px; font-weight: 600; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* the numbered tick box — index order, read-only by design */
+.cx-ctb-name::before {
+  content: counter(sop-step, decimal-leading-zero);
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 18px; margin-right: 8px;
+  border: 1.5px solid var(--spx-square); border-radius: 2px;
+  background: var(--spx-num-bg); color: var(--spx-accent);
+  font-family: var(--spx-mono); font-size: 10px; font-weight: 700;
+  font-variant-numeric: tabular-nums; letter-spacing: 0.04em;
+  vertical-align: 2px;
+}
+.cx-ctb-sub { font-size: 11px; color: var(--muted-foreground); white-space: nowrap; font-family: var(--spx-mono); }
+.cx-ctb-chips { flex-basis: 100%; margin-top: 2px; min-width: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+/* owner chip first and quiet; the last-reviewed chip reads in mono */
+.cx-ctb-chips .cx-chip { font-size: 10.5px; padding: 2px 8px; max-width: 30ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-ctb-chips .cx-chip:last-child { font-family: var(--spx-mono); font-variant-numeric: tabular-nums; }
+/* the no-due dash: true for a protocol index, so it stays but dims */
+.cx-ctb-due { margin-left: auto; flex-shrink: 0; }
+.cx-ctb-due .cx-chip { opacity: 0.6; font-variant-numeric: tabular-nums; }
+
+/* — area tiles: the walkable index summary — */
+.cx-ctb-tiles {
+  margin-top: 10px; display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+}
+.cx-ctb-tile {
+  display: flex; flex-direction: column; gap: 4px; min-width: 0;
+  padding: 10px 12px; border: 1px solid var(--border);
+  border-radius: var(--radius-md); background: var(--card);
+}
+.cx-ctb-tile-label { font-size: 12px; font-weight: 700; color: var(--foreground); letter-spacing: 0.02em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* the unticked checklist square — same motif as the number boxes */
+.cx-ctb-tile-label::before {
+  content: ""; display: inline-block; width: 9px; height: 9px;
+  margin-right: 7px; border: 1.5px solid var(--spx-square);
+  border-radius: 2px; vertical-align: 0;
+}
+.cx-ctb-tile-value { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cx-ctb-tile-sub { font-size: 11px; color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--spx-mono); }
+
+/* — counters / toolbar — */
+.cx-ctb-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0; }
+.cx-ctb-stat {
+  display: flex; flex-direction: column; gap: 2px; min-width: 0;
+  padding: 8px 12px; border: 1px solid var(--border);
+  border-radius: var(--radius-md); background: var(--card);
+}
+.cx-ctb-stat-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+.cx-ctb-stat-value { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cx-ctb-toolbar { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.cx-ctb-tab {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 34px; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--foreground); font-size: 12px; font-weight: 600;
+  cursor: pointer; touch-action: manipulation;
+}
+.cx-ctb-tab:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-tab--on { background: var(--spx-accent); border-color: var(--spx-accent); color: var(--spx-ink); }
+.cx-ctb-tab-count { padding: 0 6px; border-radius: 999px; font-size: 11px; background: var(--muted); color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.cx-ctb-tab-count--on { background: color-mix(in oklab, var(--spx-ink) 25%, transparent); color: var(--spx-ink); }
+
+/* — pipeline / grid / feed fallbacks (the logic layer is user-editable;
+   any view it re-enables stays presentable) — */
+.cx-ctb-pipeline { margin-top: 10px; display: grid; gap: 8px; grid-template-columns: 1fr; align-items: start; }
+.cx-ctb-col {
+  min-width: 0; display: flex; flex-direction: column; gap: 8px;
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--background); padding: 8px 8px 10px;
+}
+.cx-ctb-col-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 2px 4px 0; }
+.cx-ctb-col-title { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+.cx-ctb-col-count { font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--muted); color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.cx-ctb-card {
+  min-width: 0; display: flex; flex-direction: column; gap: 5px; text-align: left;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--card); padding: 8px 10px; color: var(--foreground); cursor: pointer;
+}
+.cx-ctb-card:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-card-name { font-size: 13px; font-weight: 600; }
+.cx-ctb-card-sub { font-size: 10.5px; color: var(--muted-foreground); font-family: var(--spx-mono); }
+.cx-ctb-feed { margin-top: 10px; display: flex; flex-direction: column; }
+.cx-ctb-entry {
+  display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left;
+  border: 0; border-top: 1px solid color-mix(in oklab, var(--border) 65%, transparent);
+  background: none; padding: 8px 2px; color: var(--foreground); cursor: pointer;
+}
+.cx-ctb-entry:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-entry-date { flex: none; min-width: 76px; font-size: 11px; font-weight: 600; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.cx-ctb-entry-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.cx-ctb-grid { margin-top: 10px; min-width: 0; overflow-x: auto; }
+.cx-ctb-grid-head, .cx-ctb-grid-row { display: grid; grid-template-columns: var(--ctb-cols, none); gap: 6px; }
+.cx-ctb-grid-cell { min-width: 0; font-size: 12px; padding: 6px 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--card); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-ctb-grid-cell--today { border-color: color-mix(in oklab, var(--spx-accent) 55%, transparent); }
+
+.cx-ctb-note { margin-top: 10px; font-size: 11px; color: var(--muted-foreground); }
+
+/* — 640px and up: roomier procedure cards — */
+@media (min-width: 640px) {
+  .cx-ctb-tiles { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+  .cx-ctb-tile-value { font-size: 22px; }
+  .cx-ctb-row { padding: 11px 14px; }
+  .cx-ctb-name { font-size: 13.5px; }
+  .cx-ctb-name::before { width: 26px; height: 19px; font-size: 10.5px; }
+  .cx-ctb-chips .cx-chip { font-size: 11px; }
+}
+
+/* — phones: full-size taps, compact number boxes — */
+@media (max-width: 640px) {
+  .cx-ctb-row { min-height: 44px; padding: 8px 10px; }
+  .cx-ctb-name::before { width: 22px; height: 17px; margin-right: 7px; }
+  .cx-ctb-tab { min-height: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-ctb-row, .cx-ctb-tab { transition: none; }
+}

@@ -1,0 +1,20 @@
+# PO pipeline behavior — edit any line and re-render
+view:
+  - pipeline
+  - tiles
+  - chase
+chase-fields:
+  - date
+filters:
+  - status
+  - within
+actions:
+  - open
+  - po-advance
+# po-advance: one click = one stage — draft → sent → partial → received → paid
+# (a partly received Sent row stops at Partial; paid rows are disabled "Settled")
+stats: true
+counts: true
+open-note: true
+refresh: true
+aging-warn: 14

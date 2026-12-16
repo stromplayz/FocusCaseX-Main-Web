@@ -1,0 +1,9 @@
+note: Clinic/Feedback.md
+table: patient, type, rating, status
+title: Patient voice
+view: tiles
+tiles: rating
+columns: rating, channel, about, owner
+stages:
+  - Open|open
+  - Resolved|closed

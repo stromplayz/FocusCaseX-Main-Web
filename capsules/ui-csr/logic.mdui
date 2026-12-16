@@ -1,0 +1,13 @@
+# CSR quota strip behavior — edit any line and re-render
+view:
+  - tiles
+  - timeline
+  - pipeline
+filters:
+  - status
+actions:
+  - open
+stats: true
+counts: true
+open-note: true
+refresh: true

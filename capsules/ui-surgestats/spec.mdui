@@ -1,0 +1,14 @@
+# Surgical pulse — the quarter in numbers, read straight off the tracker
+note: Clinic/SurgeryTracker.md
+table: patient, surgery, status
+view: tiles
+tiles: surgery
+columns: surgery, theatre, surgeon, pre-op clear
+days: 14
+stages:
+  - Scheduled|scheduled
+  - Pre-op cleared|pre-op cleared, preop
+  - Theatre|theatre
+  - Post-op|post-op, postop
+title: Surgical pulse
+currency: ₹

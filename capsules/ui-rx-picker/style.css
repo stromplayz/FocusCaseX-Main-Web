@@ -1,0 +1,149 @@
+
+
+/* ui-rx-picker — Rx formulary picker (CxS default)
+   THIS FILE IS THE STYLING SOURCE of the capsule's default look: joined
+   into DEFAULT_CAPSULE_STYLES (capsules.ts) and seeded to disk as
+   capsules/ui-rx-picker/style.css on first boot — the CSS a user edits IS
+   the capsule's real styling. Style Contract v1: relative selectors are
+   auto-prefixed with [data-capsule="ui-rx-picker"]; theme tokens only.
+   Formulary identity: stage groups read as a card grid — one bordered
+   group per use bucket, Frequent use first and tinted with the live
+   accent; template cards carry mono chips where the - for: line leads
+   and takes the accent tint, the drug-line count and last-reviewed chip
+   follow; the chase fallback stays a flat two-column pad strip. The
+   board's dash sub-stubs are hidden (the index carries no MR/sub-line).
+   Mobile-first base, 640px expands, phones compact, reduced motion
+   flattened. No emoji anywhere.
+   The ui-rx-picker capsule agent owns this file. */
+
+:root {
+  --rpx-accent: var(--accent-live);
+  --rpx-ink: var(--fcx-accent-foreground, #ffffff);
+  --rpx-line: color-mix(in oklab, var(--accent-live) 28%, var(--border));
+}
+
+.cx-ctb { min-width: 0; }
+
+/* — formulary groups (pipeline view, the picker's default) — */
+.cx-ctb-pipeline { margin-top: 10px; display: grid; gap: 8px; grid-template-columns: 1fr; align-items: start; }
+.cx-ctb-col {
+  min-width: 0; display: flex; flex-direction: column; gap: 8px;
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--background); padding: 8px 8px 10px;
+}
+.cx-ctb-col-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 2px 4px 0; }
+.cx-ctb-col-title { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+.cx-ctb-col-count { font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--muted); color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+/* accent on frequently used — the spec orders Frequent use first */
+.cx-ctb-col:first-child { border-color: var(--rpx-line); }
+.cx-ctb-col:first-child .cx-ctb-col-title { color: color-mix(in oklab, var(--rpx-accent) 72%, var(--foreground)); }
+.cx-ctb-col:first-child .cx-ctb-col-count { background: var(--rpx-accent); color: var(--rpx-ink); }
+
+/* — template cards — */
+.cx-ctb-card {
+  min-width: 0; display: flex; flex-direction: column; gap: 5px; text-align: left;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--card); padding: 8px 10px; color: var(--foreground); cursor: pointer;
+  touch-action: manipulation; transition: border-color 120ms ease;
+}
+.cx-ctb-card:hover { border-color: var(--rpx-line); }
+.cx-ctb-card:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-card:active { transform: scale(0.99); }
+.cx-ctb-card-name { font-size: 13px; font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-ctb-card-sub { display: none; } /* index rows carry no sub-line; the board's dash stub is noise */
+
+/* — chips: the for-line leads with the accent tint, count + review read mono — */
+.cx-ctb-chips { min-width: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.cx-ctb-chips .cx-chip {
+  font-size: 10.5px; padding: 2px 8px; max-width: 34ch;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-family: var(--fcx-font-mono, var(--font-geist-mono, ui-monospace)), monospace;
+  font-variant-numeric: tabular-nums;
+}
+.cx-ctb-chips .cx-chip:first-child {
+  background: color-mix(in oklab, var(--rpx-accent) 12%, var(--card));
+  border-color: var(--rpx-line);
+  color: color-mix(in oklab, var(--rpx-accent) 70%, var(--foreground));
+}
+
+/* — chase fallback: the flat pad strip (second view) — */
+.cx-ctb-rows { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.cx-ctb-row {
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 10px;
+  width: 100%; min-width: 0; text-align: left;
+  border: 1px solid var(--border); border-bottom: 2px solid var(--rpx-line);
+  border-radius: var(--radius-md); background: var(--card); padding: 9px 12px;
+  color: var(--foreground); cursor: pointer; touch-action: manipulation;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+.cx-ctb-row:hover { border-bottom-color: var(--rpx-accent); }
+.cx-ctb-row:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-row:active { transform: scale(0.99); }
+.cx-ctb-main { min-width: 0; flex: 1 1 auto; display: flex; flex-flow: row wrap; align-items: baseline; gap: 2px 8px; }
+.cx-ctb-name { font-size: 13px; font-weight: 700; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-ctb-sub { display: none; } /* dash stub, as in the pipeline cards */
+.cx-ctb-due { margin-left: auto; flex-shrink: 0; } /* reads the Status value as the right-hand chip */
+
+/* — counters / toolbar / other-view fallbacks (kept lean) — */
+.cx-ctb-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0; }
+.cx-ctb-stat {
+  display: flex; flex-direction: column; gap: 2px; min-width: 0;
+  padding: 8px 12px; border: 1px solid var(--border);
+  border-radius: var(--radius-md); background: var(--card);
+}
+.cx-ctb-stat-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+.cx-ctb-stat-value { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cx-ctb-toolbar { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.cx-ctb-tab {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 34px; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--foreground); font-size: 12px; font-weight: 600;
+  cursor: pointer; touch-action: manipulation;
+}
+.cx-ctb-tab:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-tab--on { background: var(--rpx-accent); border-color: var(--rpx-accent); color: var(--rpx-ink); }
+.cx-ctb-tab-count { padding: 0 6px; border-radius: 999px; font-size: 11px; background: var(--muted); color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.cx-ctb-tab-count--on { background: color-mix(in oklab, var(--rpx-ink) 25%, transparent); color: var(--rpx-ink); }
+.cx-ctb-tiles { margin-top: 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.cx-ctb-tile {
+  display: flex; flex-direction: column; gap: 2px; min-width: 0;
+  padding: 10px 12px; border: 1px solid var(--border);
+  border-radius: var(--radius-md); background: var(--card);
+}
+.cx-ctb-tile-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-ctb-tile-value { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cx-ctb-tile-sub { font-size: 11px; color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-ctb-feed { margin-top: 10px; display: flex; flex-direction: column; }
+.cx-ctb-entry {
+  display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left;
+  border: 0; border-top: 1px solid color-mix(in oklab, var(--border) 65%, transparent);
+  background: none; padding: 8px 2px; color: var(--foreground); cursor: pointer;
+}
+.cx-ctb-entry:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-entry-date { flex: none; min-width: 76px; font-size: 11px; font-weight: 600; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.cx-ctb-entry-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.cx-ctb-grid { margin-top: 10px; min-width: 0; overflow-x: auto; }
+.cx-ctb-grid-head, .cx-ctb-grid-row { display: grid; grid-template-columns: var(--ctb-cols, none); gap: 6px; }
+.cx-ctb-grid-cell { min-width: 0; font-size: 12px; padding: 6px 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--card); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.cx-ctb-note { margin-top: 10px; font-size: 11px; color: var(--muted-foreground); }
+
+/* — 640px and up: the formulary opens into a card grid — */
+@media (min-width: 640px) {
+  .cx-ctb-pipeline { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .cx-ctb-rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; }
+  .cx-ctb-chips .cx-chip { max-width: 40ch; }
+}
+
+/* — phones: larger taps, tighter chips — */
+@media (max-width: 640px) {
+  .cx-ctb-tab { min-height: 40px; }
+  .cx-ctb-row, .cx-ctb-card { padding: 9px 10px; }
+  .cx-ctb-chips .cx-chip { max-width: 26ch; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-ctb-row, .cx-ctb-tab, .cx-ctb-card { transition: none; }
+  .cx-ctb-row:active, .cx-ctb-card:active { transform: none; }
+}

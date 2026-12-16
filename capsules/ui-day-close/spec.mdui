@@ -1,0 +1,11 @@
+note: Clinic/DaySheet.md
+date: today
+ledger-table: date, counter, mode, net
+drawer-table: counter, opening, variance
+modes: Cash, UPI, Card
+float: Consultation|1000, Optics|500, Pharma|500
+open-note: Clinic/Expenses.md
+table: date, counter, mode, net
+view: tiles
+tiles: counter
+money: net

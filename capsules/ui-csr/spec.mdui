@@ -1,0 +1,24 @@
+# CSR quota strip — the sponsored-care register (Clinic/CSR.md)
+# Quota side: tiles group by scheme — used = register rows per program
+# (the CSS layer suffixes the tile value with "used"), value = the
+# sponsored rupee sum. Sanctioned / left live in the page's "Quotas in
+# force" prose — PM-JAY 20 · Lions 10 · Rotary 12 — quoted as the
+# reference and NOT parsed here; a dedicated arm may set --csr-fill per
+# tile to meter the utilisation rail in the CSS layer (Rotary = camp +
+# school tiles summed; the Lions welfare tile is direct aid outside the
+# free-surgery quota).
+note: Clinic/CSR.md
+table: scheme, sponsored, status
+view: tiles
+tiles: scheme
+money: Sponsored
+columns: scheme, category, claim
+stages:
+  - Scheduled|scheduled
+  - Booked|booked
+  - Ready|ready
+  - Surgery done|surgery done
+  - Dispensed|dispensed
+  - Received|received
+title: CSR quota strip
+currency: ₹

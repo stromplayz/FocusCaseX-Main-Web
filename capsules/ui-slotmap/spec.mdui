@@ -1,0 +1,18 @@
+# Hour map — the day book's Time column as the occupancy spine
+note: Clinic/Appointment.md
+table: time, patient, status
+view: tiles
+tiles: time
+label: time
+columns: visit type, with, reason, fee
+money: fee, amount
+stages:
+  - Booked|booked
+  - Arrived|arrived
+  - In exam|in-exam
+  - Optics|optics
+  - Billing|billing
+  - Done|done
+  - No-show|no-show
+title: Hour map
+currency: ₹

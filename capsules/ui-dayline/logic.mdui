@@ -1,0 +1,8 @@
+# Day line behavior — the renderer reads the spec keys; edit and re-render
+book: Clinic/Appointment.md
+tracker: Clinic/SurgeryTracker.md
+start: 9
+end: 18
+# rows: today's book rows (undated = today) + tracker rows dated today
+# bands: All day (surgeries, no slot times) - hour rows - Off hours
+# state: past hours dim, the current hour is marked, free hours say free

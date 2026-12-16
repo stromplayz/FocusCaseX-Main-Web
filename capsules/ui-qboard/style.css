@@ -1,0 +1,254 @@
+
+
+/* ui-qboard — Waiting room Q-board (CxS default)
+   THIS FILE IS THE STYLING SOURCE of the capsule's default look: joined
+   into DEFAULT_CAPSULE_STYLES (capsules.ts) and seeded to disk as
+   capsules/ui-qboard/style.css on first boot — the CSS a user edits IS
+   the capsule's real styling. Style Contract v1: relative selectors are
+   auto-prefixed with [data-capsule="ui-qboard"]; theme tokens only; band
+   colors come from the base layer's --cx-ok / --cx-warn / --cx-err
+   (derived from the theme, auto light/dark). The ui-qboard capsule agent
+   owns this file. Big type: this board is read from across the lobby.
+   §1 lobby identity (.cx-qb-* — the dedicated QBoardBlock arm) ·
+   §2 generic ClinicTableBoard fallback (.cx-ctb-*). */
+:root {
+  --qb-accent: var(--accent-live);
+  --qb-ink: var(--fcx-accent-foreground, #ffffff);
+  --ctb-accent: var(--accent-live);
+  --ctb-ink: var(--fcx-accent-foreground, #ffffff);
+}
+
+/* === §1 lobby identity — big token numbers, wait bands, live chips === */
+.cx-qb { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+
+.cx-qb-stats {
+  margin-top: 0; /* gap comes from .cx-qb's flex gap */
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+}
+.cx-qb-stat {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--card); min-width: 0;
+}
+.cx-qb-stat-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted-foreground);
+}
+.cx-qb-stat-value { font: 700 22px/1.1 var(--fcx-font-mono, var(--font-geist-mono, ui-monospace)), monospace; }
+
+/* now-serving banner — the one card the room must see */
+.cx-qb-serving {
+  margin-top: 0; /* gap comes from .cx-qb's flex gap */
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 16px; border: 1px solid var(--border); border-left-width: 4px;
+  border-radius: var(--radius-lg); background: var(--card); min-width: 0;
+  text-align: left; color: var(--foreground); width: 100%;
+}
+.cx-qb-serving-label {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--muted-foreground); white-space: nowrap;
+}
+.cx-qb-serving-label::before {
+  content: ""; width: 8px; height: 8px; border-radius: 999px;
+  background: var(--qb-accent); animation: cx-qb-breathe 2.4s ease-in-out infinite;
+}
+.cx-qb-serving-token {
+  font: 800 46px/0.9 var(--fcx-font-mono, var(--font-geist-mono, ui-monospace)), monospace;
+  letter-spacing: -0.02em; flex: none;
+}
+.cx-qb-serving-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.cx-qb-serving-name { font-size: 18px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-qb-serving-sub { font-size: 12px; color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-qb-serving-band--calm { border-left-color: var(--cx-ok); background: color-mix(in oklab, var(--cx-ok-bg) 55%, var(--card)); }
+.cx-qb-serving-band--amber { border-left-color: var(--cx-warn); background: color-mix(in oklab, var(--cx-warn-bg) 70%, var(--card)); }
+.cx-qb-serving-band--red { border-left-color: var(--cx-err); background: color-mix(in oklab, var(--cx-err-bg) 80%, var(--card)); }
+.cx-qb-serving-band--plain { border-left-color: var(--qb-accent); }
+
+/* wait chips — the band colors are the whole point */
+.cx-qb-wait {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border);
+  font: 700 14px/1 var(--fcx-font-mono, var(--font-geist-mono, ui-monospace)), monospace;
+  background: var(--muted); color: var(--muted-foreground); white-space: nowrap;
+}
+.cx-qb-wait--calm { background: var(--cx-ok-bg); border-color: color-mix(in oklab, var(--cx-ok) 30%, transparent); color: var(--cx-ok); }
+.cx-qb-wait--amber { background: var(--cx-warn-bg); border-color: color-mix(in oklab, var(--cx-warn) 35%, transparent); color: var(--cx-warn); }
+.cx-qb-wait--red { background: var(--cx-err-bg); border-color: color-mix(in oklab, var(--cx-err) 40%, transparent); color: var(--cx-err); animation: cx-qb-pulse 1.6s ease-in-out infinite; }
+.cx-qb-wait--big { padding: 10px 16px; font-size: 16px; }
+
+/* next-up strip — dimmed on purpose; the stage is in the token cards */
+.cx-qb-next {
+  margin-top: 0; /* gap comes from .cx-qb's flex gap */
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-width: 0;
+}
+.cx-qb-next-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--muted-foreground); margin-right: 2px;
+}
+.cx-qb-next-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card);
+  font-size: 12px; color: var(--muted-foreground); min-height: 28px;
+}
+.cx-qb-next-chip-token {
+  font: 700 13px/1 var(--fcx-font-mono, var(--font-geist-mono, ui-monospace)), monospace;
+  color: var(--foreground);
+}
+.cx-qb-next-chip-name { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* stage filter chips */
+.cx-qb-filter { margin-top: 0; /* gap comes from .cx-qb's flex gap */ display: flex; flex-wrap: wrap; gap: 6px; }
+.cx-qb-tab {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px; min-height: 34px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--foreground); font-size: 12px; font-weight: 600; cursor: pointer;
+  touch-action: manipulation;
+}
+.cx-qb-tab:active { transform: scale(0.97); }
+.cx-qb-tab--on { background: var(--qb-accent); border-color: var(--qb-accent); color: var(--qb-ink); }
+.cx-qb-tab-count {
+  padding: 0 6px; border-radius: 999px; font-size: 11px;
+  background: var(--muted); color: var(--muted-foreground);
+}
+.cx-qb-tab-count--on { background: color-mix(in oklab, var(--qb-ink) 25%, transparent); color: var(--qb-ink); }
+
+/* token grid — cards read from across the lobby */
+.cx-qb-grid {
+  margin-top: 0; /* gap comes from .cx-qb's flex gap */
+  display: grid; gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  align-items: stretch;
+}
+.cx-qb-token {
+  display: flex; align-items: center; gap: 10px;
+  min-height: 64px; min-width: 0; width: 100%; text-align: left; cursor: pointer;
+  padding: 10px 12px; border: 1px solid var(--border); border-left-width: 4px;
+  border-radius: var(--radius-md); background: var(--card); color: var(--foreground);
+  touch-action: manipulation;
+}
+.cx-qb-token:hover { border-color: color-mix(in oklab, var(--qb-accent) 55%, transparent); }
+.cx-qb-token:active { transform: scale(0.97); }
+.cx-qb-token--serving { border-color: var(--qb-accent); box-shadow: 0 0 0 2px color-mix(in oklab, var(--qb-accent) 40%, transparent); }
+.cx-qb-token--amber { border-left-color: var(--cx-warn); background: color-mix(in oklab, var(--cx-warn-bg) 55%, var(--card)); }
+.cx-qb-token--red { border-left-color: var(--cx-err); background: color-mix(in oklab, var(--cx-err-bg) 65%, var(--card)); }
+.cx-qb-token--calm { border-left-color: color-mix(in oklab, var(--cx-ok) 45%, var(--border)); }
+.cx-qb-token--plain { border-left-color: var(--border); }
+.cx-qb-token-num {
+  font: 800 30px/0.9 var(--fcx-font-mono, var(--font-geist-mono, ui-monospace)), monospace;
+  letter-spacing: -0.02em; flex: none; min-width: 34px;
+}
+.cx-qb-token-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.cx-qb-token-name { font-size: 14px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-qb-token-sub { font-size: 11px; color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-qb-token-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+.cx-qb-token-chips .cx-chip { font-size: 10.5px; }
+
+.cx-qb-empty { margin-top: 0; }
+.cx-qb-note { margin-top: 0; /* gap comes from .cx-qb's flex gap */ font-size: 11px; color: var(--muted-foreground); }
+
+@media (min-width: 640px) {
+  .cx-qb-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cx-qb-serving { padding: 14px 20px; }
+  .cx-qb-serving-token { font-size: 56px; }
+  .cx-qb-serving-name { font-size: 20px; }
+  .cx-qb-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+  .cx-qb-token-num { font-size: 34px; }
+  .cx-qb-token-name { font-size: 15px; }
+}
+
+@media (max-width: 640px) {
+  .cx-qb-serving { flex-wrap: wrap; gap: 10px; }
+  .cx-qb-serving-token { font-size: 38px; }
+  .cx-qb-serving-wait { margin-left: auto; }
+  .cx-qb-grid { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
+  .cx-qb-token, .cx-qb-tab { min-height: 40px; }
+  .cx-qb-next-chip-name { max-width: 110px; }
+}
+
+@keyframes cx-qb-breathe {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.82); }
+}
+@keyframes cx-qb-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cx-qb-serving-label::before,
+  .cx-qb-wait--red { animation: none; }
+  .cx-qb-tab:active,
+  .cx-qb-token:active { transform: none; }
+}
+
+/* === §2 generic ClinicTableBoard fallback (until the ARMS arm is wired) === */
+.cx-ctb { min-width: 0; }
+
+.cx-ctb-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0; }
+.cx-ctb-stat {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 8px 14px; border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--card); min-width: 0;
+}
+.cx-ctb-stat-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted-foreground);
+}
+.cx-ctb-stat-value { font-size: 18px; font-weight: 700; }
+
+.cx-ctb-toolbar { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.cx-ctb-tab {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--foreground); font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.cx-ctb-tab--on { background: var(--ctb-accent); border-color: var(--ctb-accent); color: var(--ctb-ink); }
+.cx-ctb-tab-count {
+  padding: 0 6px; border-radius: 999px; font-size: 11px;
+  background: var(--muted); color: var(--muted-foreground);
+}
+.cx-ctb-tab-count--on { background: color-mix(in oklab, var(--ctb-ink) 25%, transparent); color: var(--ctb-ink); }
+
+/* lobby columns — token cards read from a distance */
+.cx-ctb-pipeline {
+  margin-top: 10px; display: grid; gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  align-items: start;
+}
+.cx-ctb-col {
+  min-width: 0; border: 1px solid var(--border); border-radius: var(--radius-lg);
+  background: var(--background); padding: 10px; display: flex; flex-direction: column; gap: 8px;
+}
+.cx-ctb-col-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 2px 4px; }
+.cx-ctb-col-title {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--muted-foreground);
+}
+.cx-ctb-col-count {
+  font-size: 13px; font-weight: 700; padding: 1px 9px; border-radius: 999px;
+  background: var(--muted); color: var(--muted-foreground);
+}
+.cx-ctb-card {
+  display: block; width: 100%; text-align: left; cursor: pointer;
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--card); padding: 12px 14px; color: var(--foreground);
+}
+.cx-ctb-card:hover { border-color: color-mix(in oklab, var(--ctb-accent) 55%, transparent); }
+.cx-ctb-card-name { font-size: 16px; font-weight: 700; }
+.cx-ctb-card-sub { margin-top: 3px; font-size: 13px; color: var(--muted-foreground); }
+.cx-ctb-chips { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px; }
+
+.cx-ctb-note { margin-top: 10px; font-size: 11px; color: var(--muted-foreground); }
+
+@media (min-width: 640px) {
+  .cx-ctb-pipeline { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .cx-ctb-card-name { font-size: 17px; }
+}
+
+@media (max-width: 640px) {
+  .cx-ctb-pipeline { grid-template-columns: 1fr; }
+  .cx-ctb-tab, .cx-ctb-card { min-height: 40px; }
+}

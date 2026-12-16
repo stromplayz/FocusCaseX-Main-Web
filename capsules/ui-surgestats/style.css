@@ -1,0 +1,180 @@
+
+
+/* ui-surgestats — Surgical pulse (CxS default)
+   THIS FILE IS THE STYLING SOURCE of the capsule's default look: joined
+   into DEFAULT_CAPSULE_STYLES (capsules.ts) and seeded to disk as
+   capsules/ui-surgestats/style.css on first boot — the CSS a user edits IS
+   the capsule's real styling. Style Contract v1: relative selectors are
+   auto-prefixed with [data-capsule="ui-surgestats"]; theme tokens only.
+
+   Outcomes identity — the quarter in numbers in a quiet-institute register:
+   hairline surfaces, tabular numerals, accent spent sparingly.
+   - Type tiles carry a SHARE RAIL (::after bar). Width is the tile's slice
+     of the quarter: the seeded distribution is 4 / 2 / then ten 1s of 16
+     rows (the "· CSR" token splits a third phaco tile off), so the rails
+     run 100% - 50% - 25% floor via the nth-child rules below. Re-tune
+     those per quarter, or set --sgx-share inline per tile (a dedicated
+     arm sets it from real counts and the rail follows).
+   - Status mix: the counted toolbar chips (Scheduled 4 / Pre-op cleared 2 /
+     Theatre 1 / Post-op 9) read as quiet pills; the four stage tones live
+     on the pipeline lanes via [data-stage] — scheduled = muted, pre-op
+     cleared = ok, theatre = live electric-blue, post-op = warn.
+   - Camp tokens (the "· camp GUD-26-x" text inside a Surgery cell) ride
+     tile labels and card chips; labels two-line clamp so a token never
+     ellipses away.
+   Mobile-first base, 640px expands, phones compact, reduced motion flat.
+   No emoji anywhere. The ui-surgestats capsule agent owns this file. */
+
+:root {
+  --sgx-accent: var(--accent-live);
+  --sgx-ink: var(--fcx-accent-foreground, #ffffff);
+  --sgx-rail: color-mix(in oklab, var(--accent-live) 58%, var(--border));
+  --sgx-bar: 25%; /* share-rail floor — the ten 1-case tiles of the quarter */
+  /* status mix — semantic hues only */
+  --sgx-scheduled: var(--muted-foreground);
+  --sgx-preop: var(--cx-ok);
+  --sgx-theatre: var(--accent-live);
+  --sgx-postop: var(--cx-warn);
+}
+
+.cx-ctb { min-width: 0; }
+
+/* — counters: cases this quarter (Rows) and money stats when present — */
+.cx-ctb-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0; }
+.cx-ctb-stat {
+  display: flex; flex-direction: column; gap: 2px; min-width: 0;
+  padding: 8px 12px; border: 1px solid var(--border);
+  border-radius: var(--radius-md); background: var(--card);
+}
+.cx-ctb-stat-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+.cx-ctb-stat-value { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* — toolbar: view tabs + the status-mix count chips — */
+.cx-ctb-toolbar { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.cx-ctb-tab {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 34px; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--foreground); font-size: 12px; font-weight: 600;
+  cursor: pointer; touch-action: manipulation;
+}
+.cx-ctb-tab:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-tab--on { background: var(--sgx-accent); border-color: var(--sgx-accent); color: var(--sgx-ink); }
+/* counted chips = the stage mix — sit back on muted so the view tabs stay
+   distinct; the count badge carries the number */
+.cx-ctb-tab:has(.cx-ctb-tab-count) { background: var(--muted); }
+.cx-ctb-tab--on:has(.cx-ctb-tab-count) { background: var(--sgx-accent); }
+.cx-ctb-tab-count { padding: 0 6px; border-radius: 999px; font-size: 11px; background: var(--background); color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.cx-ctb-tab-count--on { background: color-mix(in oklab, var(--sgx-ink) 25%, transparent); color: var(--sgx-ink); }
+
+/* — outcome tiles: cases by surgery type, share rail underneath — */
+.cx-ctb-tiles { margin-top: 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.cx-ctb-tile {
+  display: flex; flex-direction: column; gap: 2px; min-width: 0;
+  padding: 10px 12px; border: 1px solid var(--border);
+  border-radius: var(--radius-md); background: var(--card);
+}
+.cx-ctb-tile-label {
+  font-size: 12px; font-weight: 600; line-height: 1.35; color: var(--foreground);
+  min-width: 0; display: -webkit-box; -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical; overflow: hidden;
+}
+.cx-ctb-tile-value { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cx-ctb-tile-sub { font-size: 11px; color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-ctb-tile::after {
+  content: ""; display: block; height: 3px; border-radius: 999px;
+  width: var(--sgx-share, var(--sgx-bar)); margin-top: 6px;
+  background: var(--sgx-rail);
+}
+/* seeded quarter: 4 / 2 / ten 1s of 16 — rails read the distribution; the
+   "· CSR" token keeps a third phaco tile separate. A dedicated arm (or a
+   quarterly tune) sets --sgx-share per tile instead */
+.cx-ctb-tile:nth-child(1) { --sgx-bar: 100%; }
+.cx-ctb-tile:nth-child(2) { --sgx-bar: 50%; }
+
+/* — pipeline lanes: the status mix as stage-toned columns — */
+.cx-ctb-pipeline { margin-top: 10px; display: grid; gap: 8px; grid-template-columns: 1fr; align-items: start; }
+.cx-ctb-col {
+  min-width: 0; display: flex; flex-direction: column; gap: 8px;
+  border: 1px solid var(--border); border-top: 3px solid var(--sgx-tone, var(--border));
+  border-radius: var(--radius-md); background: var(--background); padding: 8px 8px 10px;
+}
+.cx-ctb-col[data-stage="Scheduled"] { --sgx-tone: var(--sgx-scheduled); }
+.cx-ctb-col[data-stage="Pre-op cleared"] { --sgx-tone: var(--sgx-preop); }
+.cx-ctb-col[data-stage="Theatre"] { --sgx-tone: var(--sgx-theatre); }
+.cx-ctb-col[data-stage="Post-op"] { --sgx-tone: var(--sgx-postop); }
+.cx-ctb-col[data-stage="Other"] { --sgx-tone: var(--muted-foreground); }
+.cx-ctb-col-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 2px 4px 0; }
+.cx-ctb-col-title { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sgx-tone, var(--muted-foreground)); }
+.cx-ctb-col-count {
+  font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+  color: var(--sgx-tone, var(--muted-foreground));
+  background: color-mix(in oklab, var(--sgx-tone, var(--muted)) 16%, var(--card));
+  border: 1px solid color-mix(in oklab, var(--sgx-tone, var(--border)) 35%, transparent);
+}
+
+/* — case cards: patient, MR, and the surgery chip carrying camp tokens — */
+.cx-ctb-card {
+  min-width: 0; display: flex; flex-direction: column; gap: 5px; text-align: left;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--card); padding: 8px 10px; color: var(--foreground); cursor: pointer;
+}
+.cx-ctb-card:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-card-name { font-size: 13px; font-weight: 600; }
+.cx-ctb-card-sub { font-size: 10.5px; color: var(--muted-foreground); font-family: var(--fcx-font-mono, var(--font-geist-mono, ui-monospace)), monospace; }
+.cx-ctb-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.cx-ctb-chips .cx-chip { font-size: 10.5px; padding: 2px 8px; max-width: 30ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-ctb-chips .cx-chip:first-child { max-width: none; white-space: normal; }
+
+/* — chase / grid / feed fallbacks: the review window's urgency bands — */
+.cx-ctb-rows { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.cx-ctb-row {
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 10px;
+  width: 100%; min-width: 0; text-align: left;
+  border: 1px solid var(--border); border-left: 4px solid var(--border);
+  border-radius: var(--radius-md); background: var(--card); padding: 9px 12px 9px 10px;
+  color: var(--foreground); cursor: pointer; touch-action: manipulation;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+.cx-ctb-row:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-row--overdue { border-color: color-mix(in oklab, var(--cx-err) 32%, var(--border)); border-left-color: var(--cx-err); background: var(--cx-err-bg); }
+.cx-ctb-row--soon { border-color: color-mix(in oklab, var(--cx-warn) 32%, var(--border)); border-left-color: var(--cx-warn); background: var(--cx-warn-bg); }
+.cx-ctb-row--later { border-left-color: var(--sgx-accent); }
+.cx-ctb-main { min-width: 0; flex: 1 1 auto; display: flex; flex-flow: row wrap; align-items: baseline; gap: 2px 8px; }
+.cx-ctb-name { font-size: 13px; font-weight: 600; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-ctb-sub { font-size: 11px; color: var(--muted-foreground); white-space: nowrap; font-family: var(--fcx-font-mono, var(--font-geist-mono, ui-monospace)), monospace; }
+.cx-ctb-due { margin-left: auto; flex-shrink: 0; }
+.cx-ctb-grid { margin-top: 10px; min-width: 0; overflow-x: auto; }
+.cx-ctb-grid-head, .cx-ctb-grid-row { display: grid; grid-template-columns: var(--ctb-cols, none); gap: 6px; }
+.cx-ctb-grid-cell { min-width: 0; font-size: 12px; padding: 6px 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--card); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-ctb-grid-cell--today { border-color: color-mix(in oklab, var(--sgx-accent) 55%, transparent); }
+.cx-ctb-feed { margin-top: 10px; display: flex; flex-direction: column; }
+.cx-ctb-entry {
+  display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left;
+  border: 0; border-top: 1px solid color-mix(in oklab, var(--border) 65%, transparent);
+  background: none; padding: 8px 2px; color: var(--foreground); cursor: pointer;
+}
+.cx-ctb-entry:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-entry-date { flex: none; min-width: 76px; font-size: 11px; font-weight: 600; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.cx-ctb-entry-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+
+.cx-ctb-note { margin-top: 10px; font-size: 11px; color: var(--muted-foreground); }
+
+/* — 640px and up: the strip spreads — tiles take room, lanes go across — */
+@media (min-width: 640px) {
+  .cx-ctb-tiles { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+  .cx-ctb-tile-value { font-size: 22px; }
+  .cx-ctb-pipeline { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+}
+
+/* — phones: larger taps, tighter rows — */
+@media (max-width: 640px) {
+  .cx-ctb-tab { min-height: 40px; }
+  .cx-ctb-row { padding: 8px 10px 8px 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-ctb-row, .cx-ctb-tab { transition: none; }
+  .cx-ctb-row:active { transform: none; }
+}

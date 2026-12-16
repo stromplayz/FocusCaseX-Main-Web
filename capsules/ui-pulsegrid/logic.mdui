@@ -1,0 +1,7 @@
+# Practice pulse behavior — the renderer reads the spec keys; edit and re-render
+book: Clinic/Appointment.md
+tracker: Clinic/SurgeryTracker.md
+soon: 14
+currency: ₹
+# tiles (fixed order): bookings - arrivals - in exam - collections -
+# unpaid - dispenses - recalls due - surgeries today; zero tiles rest muted

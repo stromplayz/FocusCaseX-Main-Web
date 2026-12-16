@@ -1,0 +1,71 @@
+
+
+/* ui-pulsegrid — the practice pulse grid (CxS default)
+   THIS FILE IS THE STYLING SOURCE of the capsule's default look: joined
+   into DEFAULT_CAPSULE_STYLES (capsules.ts) and seeded to disk as
+   capsules/ui-pulsegrid/style.css on first boot — the CSS a user edits
+   IS the capsule's real styling. Style Contract v1: relative selectors are
+   auto-prefixed with [data-capsule="ui-pulsegrid"]; theme tokens only,
+   status colors via the base layer's --cx-ok/--cx-warn/--cx-err family.
+   Identity: 8 quiet KPI tiles on a 4-across grid — small-caps labels, big
+   tabular numerals; a live tile leans on the accent, a warning tile leans
+   on --cx-warn/--cx-err, and a zero tile rests fully muted. The
+   ui-pulsegrid capsule agent owns this file. */
+
+.cx-pg { min-width: 0; }
+
+/* — the grid: 4 across on desks, 2 across in the pocket — */
+.cx-pg-grid {
+  display: grid; gap: 8px; min-width: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.cx-pg-tile {
+  display: flex; flex-direction: column; gap: 3px; min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border); border-radius: var(--radius-lg);
+  background: var(--card);
+}
+.cx-pg-tile-label {
+  font-size: 9.5px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--muted-foreground);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.cx-pg-tile-value {
+  font-size: 20px; line-height: 1.15; font-weight: 700;
+  letter-spacing: -0.01em; font-variant-numeric: tabular-nums;
+  font-family: var(--fcx-font-mono, ui-monospace), monospace;
+  color: var(--foreground);
+}
+.cx-pg-tile-hint {
+  font-size: 10.5px; line-height: 1.4; color: var(--muted-foreground);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* — tones: accent (live), warn / err (attention), muted (zero states) — */
+.cx-pg-tile--accent {
+  border-color: color-mix(in oklab, var(--accent-live) 40%, var(--border));
+  background: color-mix(in oklab, var(--accent-live) 5%, var(--card));
+}
+.cx-pg-tile--warn {
+  border-left: 3px solid var(--cx-warn);
+  background: var(--cx-warn-bg);
+}
+.cx-pg-tile--warn .cx-pg-tile-value { color: var(--cx-warn); }
+.cx-pg-tile--err {
+  border-left: 3px solid var(--cx-err);
+  background: var(--cx-err-bg);
+}
+.cx-pg-tile--err .cx-pg-tile-value { color: var(--cx-err); }
+.cx-pg-tile--muted .cx-pg-tile-value { color: var(--muted-foreground); }
+.cx-pg-tile--muted { border-style: dashed; }
+
+/* — pocket width: the grid collapses to 2 columns — */
+@media (max-width: 640px) {
+  .cx-pg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .cx-pg-tile { padding: 9px 10px; }
+  .cx-pg-tile-value { font-size: 18px; }
+}
+@media (min-width: 640px) {
+  .cx-pg-tile { padding: 12px 14px; }
+  .cx-pg-tile-value { font-size: 22px; }
+}

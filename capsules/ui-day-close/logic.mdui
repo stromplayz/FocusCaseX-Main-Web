@@ -1,0 +1,10 @@
+# Day close behavior — edit any line and re-render
+sign-off: verified-by
+variance: require-note
+totals: computed
+banked: counted-less-carry
+# board actions — post-daysheet = "Close the day" (board-handlers/post-daysheet.ts)
+actions:
+  - post-daysheet
+view:
+  - tiles

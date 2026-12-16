@@ -1,0 +1,18 @@
+# Payroll behavior — edit any line and re-render
+# view: tiles is the salary strip; timeline is the paid-on history
+# (chase-fields feeds the timeline its date column — keep it).
+view:
+  - tiles
+  - timeline
+chase-fields:
+  - paid on
+filters:
+  - status
+actions:
+  - open
+  - mark
+stats: true
+counts: true
+open-note: true
+refresh: true
+aging-warn: 7

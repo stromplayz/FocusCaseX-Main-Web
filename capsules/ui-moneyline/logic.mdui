@@ -1,0 +1,6 @@
+# Money line behavior — the renderer reads the spec keys; edit and re-render
+book: Clinic/Appointment.md
+currency: ₹
+# feed: today's paid rows (Paid cell method + Amount/Fee), slot order
+# headline: collected (apptMoney) over expected, unpaid balance tile
+# last payment: the feed's latest row, highlighted + flagged

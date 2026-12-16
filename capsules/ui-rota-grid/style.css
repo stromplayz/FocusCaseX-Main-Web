@@ -1,0 +1,124 @@
+
+
+/* ui-rota-grid — Week × staff roster board (CxS default)
+   THIS FILE IS THE STYLING SOURCE of the capsule's default look: joined
+   into DEFAULT_CAPSULE_STYLES (capsules.ts) and seeded to disk as
+   capsules/ui-rota-grid/style.css on first boot — the CSS a user edits IS
+   the capsule's real styling. Style Contract v1: relative selectors are
+   auto-prefixed with [data-capsule="ui-rota-grid"]; theme tokens only;
+   status hues come from the base layer (--cx-ok / --cx-warn / --muted).
+   The ui-rota-grid capsule agent owns this file.
+   Board shape: the shared ClinicTableBoard GRID view — the column
+   template arrives as --ctb-cols (set inline per row; it depends on the
+   column count). Roster identity: legend chips follow logic.stages
+   (toolbar child order = All, OPD, OT, Camp, Off), per-code cell tints
+   ride [data-code] hooks (live once an arm emits the attribute; on the
+   shared board cells stay text-only and the legend carries the tones),
+   today's column gets the accent spine, the Staff column sticks left and
+   the seeded table's Week id column (first data column) reads as row
+   meta. No animations — nothing needs a reduced-motion block. */
+:root {
+  --ctb-accent: var(--accent-live);
+  --ctb-ink: var(--fcx-accent-foreground, #ffffff);
+  --rot-ok-bg: var(--cx-ok-bg, var(--muted));
+  --rot-warn-bg: var(--cx-warn-bg, var(--muted));
+  --rot-ot-bg: color-mix(in oklab, var(--accent-live) 10%, var(--card));
+}
+
+.cx-ctb { min-width: 0; }
+
+/* chip legend row — the shift-code key (All + OPD / OT / Camp / Off) */
+.cx-ctb-toolbar { margin-top: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.cx-ctb-toolbar::before {
+  content: "Shift codes"; flex: none; margin-right: 2px;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted-foreground);
+}
+.cx-ctb-tab {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 11px; min-height: 28px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--foreground); font-size: 12px; font-weight: 600;
+  cursor: default;
+}
+.cx-ctb-tab::before {
+  content: ""; flex: none; width: 8px; height: 8px; border-radius: 999px;
+  background: var(--muted-foreground);
+}
+.cx-ctb-tab:nth-child(1)::before { background: color-mix(in oklab, var(--foreground) 35%, var(--card)); }
+.cx-ctb-tab:nth-child(2)::before { background: var(--cx-ok, var(--muted-foreground)); }
+.cx-ctb-tab:nth-child(3)::before { background: var(--accent-live); }
+.cx-ctb-tab:nth-child(4)::before { background: var(--cx-warn, var(--muted-foreground)); }
+.cx-ctb-tab:nth-child(5)::before { background: var(--muted-foreground); }
+.cx-ctb-tab:nth-child(2) { border-color: color-mix(in oklab, var(--cx-ok, var(--border)) 40%, var(--border)); background: var(--rot-ok-bg); }
+.cx-ctb-tab:nth-child(3) { border-color: color-mix(in oklab, var(--accent-live) 40%, var(--border)); background: var(--rot-ot-bg); }
+.cx-ctb-tab:nth-child(4) { border-color: color-mix(in oklab, var(--cx-warn, var(--border)) 40%, var(--border)); background: var(--rot-warn-bg); }
+.cx-ctb-tab--on { background: var(--ctb-accent); border-color: var(--ctb-accent); color: var(--ctb-ink); }
+
+/* the week × staff matrix — dense, chip-like day cells */
+.cx-ctb-grid {
+  margin-top: 10px; display: flex; flex-direction: column; gap: 3px; min-width: 0;
+  overflow-x: auto; overscroll-behavior-x: contain;
+}
+.cx-ctb-grid-head, .cx-ctb-grid-row {
+  display: grid; grid-template-columns: var(--ctb-cols, 1fr); gap: 3px; min-width: 0;
+}
+.cx-ctb-grid-head { position: sticky; top: 0; z-index: 2; }
+.cx-ctb-grid-head .cx-ctb-grid-cell {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--muted-foreground); background: var(--background);
+  border: 0; border-bottom: 1px solid var(--border); border-radius: 0; padding: 5px 8px;
+  text-align: left;
+}
+.cx-ctb-grid-cell {
+  min-width: 0; padding: 7px 8px; border-radius: var(--radius-sm);
+  border: 1px solid color-mix(in oklab, var(--border) 70%, transparent);
+  background: var(--card); font-size: 12px; line-height: 1.35;
+  text-align: center; font-weight: 600; overflow-wrap: anywhere;
+}
+.cx-ctb-grid-label {
+  position: sticky; left: 0; z-index: 1;
+  text-align: left; font-weight: 600; background: var(--background);
+  box-shadow: 2px 0 0 color-mix(in oklab, var(--border) 65%, transparent);
+}
+.cx-ctb-grid-head .cx-ctb-grid-label { z-index: 3; }
+
+/* the seeded table's Week id column (first data column) reads as row meta */
+.cx-ctb-grid-head .cx-ctb-grid-cell:nth-child(2),
+.cx-ctb-grid-row .cx-ctb-grid-cell:nth-child(2) {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.04em;
+  color: var(--muted-foreground); background: var(--background);
+}
+
+/* per-code cell tints — hooks for a dedicated arm ([data-code]); the map
+   matches the seeded codes: OPD calm ok-tint, OT accent, Camp warn-tint,
+   Off muted. Unknown codes fall back to the neutral cell. */
+.cx-ctb-grid-cell[data-code="opd"] { background: var(--rot-ok-bg); border-color: color-mix(in oklab, var(--cx-ok, var(--border)) 40%, transparent); }
+.cx-ctb-grid-cell[data-code="ot"] { background: var(--rot-ot-bg); border-color: color-mix(in oklab, var(--accent-live) 45%, transparent); }
+.cx-ctb-grid-cell[data-code="camp"] { background: var(--rot-warn-bg); border-color: color-mix(in oklab, var(--cx-warn, var(--border)) 40%, transparent); }
+.cx-ctb-grid-cell[data-code="off"] { background: var(--muted); border-color: var(--border); color: var(--muted-foreground); }
+
+/* today's column — accent spine + tint; wins over the code tints */
+.cx-ctb-grid-cell--today {
+  border-color: color-mix(in oklab, var(--ctb-accent) 55%, transparent);
+  background: color-mix(in oklab, var(--ctb-accent) 11%, var(--card));
+  box-shadow: inset 0 2px 0 var(--ctb-accent);
+}
+
+.cx-ctb-note { margin-top: 10px; font-size: 11px; color: var(--muted-foreground); }
+.cx-ctb-note::after {
+  content: "Leave register and clinic holidays sit on the page beneath this board.";
+  display: block; margin-top: 3px;
+}
+
+@media (min-width: 640px) {
+  .cx-ctb-grid-cell { padding: 8px 10px; }
+}
+
+@media (max-width: 640px) {
+  .cx-ctb-toolbar::before { flex-basis: 100%; }
+  .cx-ctb-tab { min-height: 34px; }
+  .cx-ctb-grid-cell { padding: 6px 5px; font-size: 11.5px; }
+  .cx-ctb-grid-head .cx-ctb-grid-cell { padding: 5px 6px; }
+  .cx-ctb-grid-label { box-shadow: 1px 0 0 color-mix(in oklab, var(--border) 65%, transparent); }
+}

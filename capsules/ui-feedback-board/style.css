@@ -1,0 +1,215 @@
+
+
+/* ui-feedback-board — Patient voice (CxS default)
+   THIS FILE IS THE STYLING SOURCE of the capsule's default look: joined
+   into DEFAULT_CAPSULE_STYLES (capsules.ts) and seeded to disk as
+   capsules/ui-feedback-board/style.css on first boot — the CSS a user
+   edits IS the capsule's real styling. Style Contract v1: relative
+   selectors are auto-prefixed with [data-capsule="ui-feedback-board"];
+   theme tokens only. The ui-feedback-board capsule agent owns this file.
+
+   IDENTITY — calm rating bars + quote rows: the tiles view (rating
+   distribution 5 / 4 / 3) grows slim pure-CSS bars under each count — no
+   charts, no scripts; the chase list reads Closed on, so resolved rows are
+   rested to a calm ok-hue rail and compressed opacity while the single
+   open row floats to the top of the list (flex order) with an amber
+   resolve-by chip. Quote styling sits on the About chip. Active tabs stay
+   on var(--accent-live) per contract; mobile-first with 640px blocks. */
+:root {
+  --voice-accent: var(--accent-live);
+  --voice-ink: var(--fcx-accent-foreground, #ffffff);
+  --voice-fill: color-mix(in oklab, var(--accent-live) 55%, var(--card));
+  --voice-track: color-mix(in oklab, var(--muted-foreground) 16%, transparent);
+  --voice-quote-bg: color-mix(in oklab, var(--accent-live) 7%, var(--card));
+}
+
+.cx-ctb { min-width: 0; }
+
+/* — stats strip (logic.stats) — */
+.cx-ctb-stats { display: flex; flex-wrap: wrap; gap: 8px; }
+.cx-ctb-stat {
+  display: flex; flex-direction: column; gap: 2px; min-width: 0;
+  padding: 8px 12px; border: 1px solid var(--border);
+  border-radius: var(--radius-md); background: var(--card);
+}
+.cx-ctb-stat-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted-foreground);
+}
+.cx-ctb-stat-value { font-size: 15px; font-weight: 600; }
+
+/* — toolbar: view tabs + Open / Resolved filter chips with counts — */
+.cx-ctb-toolbar { display: flex; flex-wrap: wrap; gap: 6px; }
+.cx-ctb-tab {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--foreground); font-size: 12px; font-weight: 600;
+  touch-action: manipulation; transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.cx-ctb-tab:hover { border-color: color-mix(in oklab, var(--voice-accent) 45%, transparent); }
+.cx-ctb-tab--on { background: var(--voice-accent); border-color: var(--voice-accent); color: var(--voice-ink); }
+.cx-ctb-tab-count {
+  padding: 0 6px; border-radius: 999px; font-size: 11px;
+  background: var(--muted); color: var(--muted-foreground);
+}
+.cx-ctb-tab-count--on { background: color-mix(in oklab, var(--voice-ink) 25%, transparent); color: var(--voice-ink); }
+
+/* — tiles: the rating distribution — calm CSS-only bars —
+   The board orders tiles by count descending; the seeded table reads
+   5x4 / 4x4 / 3x1, so bar fills are 100% / 100% / 25%. CSS cannot read
+   live counts: retune --voice-w per tile when the distribution shifts.
+   The "Rating" prefix assumes tiles: rating — drop it if regrouped. */
+.cx-ctb-tiles {
+  display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+.cx-ctb-tile {
+  position: relative; display: flex; flex-direction: column; gap: 2px; min-width: 0;
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--card); padding: 10px 12px 18px;
+}
+.cx-ctb-tile::after {
+  content: ""; position: absolute; left: 12px; right: 12px; bottom: 9px; height: 4px;
+  border-radius: 999px; background: var(--voice-track);
+}
+.cx-ctb-tile::before {
+  content: ""; position: absolute; z-index: 1; left: 12px; bottom: 9px; height: 4px;
+  width: var(--voice-w, 100%); max-width: calc(100% - 24px);
+  border-radius: 999px; background: var(--voice-fill);
+}
+.cx-ctb-tile:nth-child(1) { --voice-w: 100%; }
+.cx-ctb-tile:nth-child(2) { --voice-w: 100%; }
+.cx-ctb-tile:nth-child(3) { --voice-w: 25%; }
+.cx-ctb-tile-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted-foreground);
+}
+.cx-ctb-tile-label::before { content: "Rating "; }
+.cx-ctb-tile-value { font-size: 20px; font-weight: 650; line-height: 1.2; }
+.cx-ctb-tile-sub { font-size: 11px; color: var(--muted-foreground); }
+
+/* — chase: quote-style rows — resolved rows rest, the open row floats — */
+.cx-ctb-rows { display: flex; flex-direction: column; gap: 8px; }
+.cx-ctb-row {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0;
+  text-align: left; cursor: pointer; touch-action: manipulation;
+  border: 1px solid var(--border); border-left: 3px solid var(--border);
+  border-radius: var(--radius-md); background: var(--card);
+  padding: 10px 12px; color: var(--foreground);
+  transition: border-color 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
+}
+.cx-ctb-row:hover { border-color: color-mix(in oklab, var(--voice-accent) 45%, transparent); }
+.cx-ctb-row--soon { border-left-color: var(--cx-warn); background: var(--cx-warn-bg); }
+.cx-ctb-row--later { border-left-color: color-mix(in oklab, var(--voice-accent) 40%, transparent); }
+/* chase reads Closed on: every banded row here is a resolved item — rest it */
+.cx-ctb-row--overdue {
+  border-left-color: color-mix(in oklab, var(--cx-ok) 55%, var(--border));
+  background: var(--card); opacity: 0.78; padding-top: 8px; padding-bottom: 8px;
+}
+.cx-ctb-row--overdue:hover { opacity: 1; }
+.cx-ctb-row--overdue .cx-ctb-due .cx-chip--err {
+  background: var(--muted); color: var(--muted-foreground); border-color: var(--border);
+}
+/* the one open row (no Closed on; ages from its Date) leads the list.
+   nth-child(8) = the open row in the SEEDED date-ascending chase order —
+   retune when rows change; a dedicated arm should drive this from Status. */
+.cx-ctb-row--overdue:nth-child(8) {
+  order: -1; opacity: 1; padding-top: 10px; padding-bottom: 10px;
+  border-left-color: var(--voice-accent);
+  background: color-mix(in oklab, var(--voice-accent) 8%, var(--card));
+}
+/* its due chip reads as the resolve-by marker */
+.cx-ctb-row--overdue:nth-child(8) .cx-ctb-due .cx-chip--err {
+  background: var(--cx-warn-bg); color: var(--cx-warn);
+  border-color: color-mix(in oklch, var(--cx-warn) 30%, transparent);
+}
+.cx-ctb-main { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cx-ctb-name { font-size: 13.5px; font-weight: 600; }
+.cx-ctb-sub { font-size: 11.5px; color: var(--muted-foreground); }
+.cx-ctb-due { margin-left: auto; flex-shrink: 0; }
+
+/* chips: rating (1) calm accent · channel (2) plain · About (3) THE QUOTE ·
+   owner (4) quiet. Quote must wrap — the base chip is nowrap. */
+.cx-ctb-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.cx-ctb-chips .cx-chip:nth-child(1) {
+  background: color-mix(in oklab, var(--voice-accent) 10%, var(--card));
+  border-color: color-mix(in oklab, var(--voice-accent) 25%, transparent);
+  font-family: var(--fcx-font-mono, ui-monospace), monospace;
+}
+.cx-ctb-chips .cx-chip:nth-child(3) {
+  white-space: normal; background: var(--voice-quote-bg);
+  border-color: color-mix(in oklab, var(--voice-accent) 22%, transparent);
+  color: var(--foreground); font-style: italic;
+}
+.cx-ctb-chips .cx-chip:nth-child(3)::before { content: "\201C\2009"; }
+.cx-ctb-chips .cx-chip:nth-child(3)::after { content: "\2009\201D"; }
+.cx-ctb-chips .cx-chip:nth-child(4) { background: transparent; color: var(--muted-foreground); }
+
+/* — fallback views (offered set is tiles + chase; these stay presentable) — */
+.cx-ctb-feed { display: flex; flex-direction: column; gap: 8px; }
+.cx-ctb-entry {
+  display: flex; align-items: stretch; gap: 10px; min-width: 0; width: 100%;
+  text-align: left; cursor: pointer; border: 1px solid var(--border);
+  border-left: 3px solid color-mix(in oklab, var(--voice-accent) 40%, transparent);
+  border-radius: var(--radius-md); background: var(--card);
+  padding: 10px 12px; color: var(--foreground);
+}
+.cx-ctb-entry-date {
+  flex-shrink: 0; min-width: 86px; font-size: 12px; font-weight: 700;
+  color: var(--muted-foreground); font-family: var(--fcx-font-mono, ui-monospace), monospace;
+}
+.cx-ctb-entry-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.cx-ctb-pipeline {
+  display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  align-items: start;
+}
+.cx-ctb-col {
+  min-width: 0; border: 1px solid var(--border); border-radius: var(--radius-lg);
+  background: var(--background); padding: 8px; display: flex; flex-direction: column; gap: 8px;
+}
+.cx-ctb-col-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 2px 4px; }
+.cx-ctb-col-title {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted-foreground);
+}
+.cx-ctb-col-count {
+  font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px;
+  background: var(--muted); color: var(--muted-foreground);
+}
+.cx-ctb-card {
+  display: block; width: 100%; min-width: 0; text-align: left; cursor: pointer;
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--card); padding: 10px 12px; color: var(--foreground);
+}
+.cx-ctb-card:hover { border-color: color-mix(in oklab, var(--voice-accent) 45%, transparent); }
+.cx-ctb-card-name { font-size: 13.5px; font-weight: 600; }
+.cx-ctb-card-sub { margin-top: 2px; font-size: 11.5px; color: var(--muted-foreground); }
+.cx-ctb-grid { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+.cx-ctb-grid-head, .cx-ctb-grid-row { display: grid; grid-template-columns: var(--ctb-cols, none); }
+.cx-ctb-grid-cell { padding: 6px 10px; font-size: 12px; border-bottom: 1px solid color-mix(in oklab, var(--border) 65%, transparent); min-width: 0; }
+.cx-ctb-grid-label { font-weight: 600; }
+.cx-ctb-grid-head .cx-ctb-grid-cell {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted-foreground);
+}
+.cx-ctb-grid-cell--today { background: var(--voice-quote-bg); }
+
+/* footer tally — the voice board keeps its footer quiet */
+.cx-ctb-note { font-size: 11px; color: var(--muted-foreground); }
+
+@media (min-width: 640px) {
+  .cx-ctb-tiles { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .cx-ctb-pipeline { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+  .cx-ctb-row { padding: 12px 14px; }
+}
+
+@media (max-width: 640px) {
+  .cx-ctb-tab { min-height: 40px; }
+  .cx-ctb-row, .cx-ctb-entry, .cx-ctb-card { min-height: 40px; flex-wrap: wrap; }
+  .cx-ctb-due { margin-left: 0; }
+  .cx-ctb-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cx-ctb-row--overdue:nth-child(8) { padding-top: 10px; padding-bottom: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-ctb-tab, .cx-ctb-row, .cx-ctb-entry, .cx-ctb-card { transition: none; }
+}

@@ -1,0 +1,15 @@
+# Lab promise clock behavior — edit any line and re-render
+view:
+  - chase
+chase-fields:
+  - promised
+  - delivered
+aging-warn: 3
+filters:
+  - status
+stats: true
+counts: true
+open-note: true
+refresh: true
+actions:
+  - open

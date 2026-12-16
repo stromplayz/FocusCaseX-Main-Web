@@ -1,0 +1,287 @@
+
+
+/* ui-day-close — Day-close money desk (CxS default)
+   THIS FILE IS THE STYLING SOURCE of the capsule's default look: joined
+   into DEFAULT_CAPSULE_STYLES (capsules.ts) and seeded to disk as
+   capsules/ui-day-close/style.css on first boot — the CSS a user edits IS
+   the capsule's real styling. Style Contract v1: relative selectors are
+   auto-prefixed with [data-capsule="ui-day-close"]; theme tokens only;
+   status colors come from the base layer's --cx-ok/--cx-warn/--cx-err.
+   The ui-day-close capsule agent owns this file.
+
+   Identity: the money desk. Rupee values sit in the mono stack with
+   tabular numerals so columns of cash line up; the net tile is the one
+   accent surface; variance speaks through --cx-ok (zero) and --cx-err
+   (short/over); the sign-off chip uses --cx-warn while the day is open.
+   Mobile-first: the base grid is the narrow layout, (min-width: 640px)
+   expands the desk, (max-width: 640px) compacts it. */
+
+:root {
+  --dc-accent: var(--accent-live);
+  --dc-ink: var(--fcx-accent-foreground, #ffffff);
+  --dc-num: var(--fcx-font-mono, ui-monospace), monospace;
+}
+
+.cx-dc { min-width: 0; }
+
+/* — section labels — */
+.cx-dc-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted-foreground);
+}
+
+/* — header: the day + the sign-off chip — */
+.cx-dc-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 0; }
+.cx-dc-date {
+  font-size: 12px; font-weight: 600; color: var(--muted-foreground);
+  font-family: var(--dc-num); font-variant-numeric: tabular-nums;
+}
+.cx-dc-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
+  border: 1px solid var(--border); background: var(--muted); color: var(--muted-foreground);
+  min-width: 0; max-width: 100%;
+}
+.cx-dc-chip--ok {
+  background: var(--cx-ok-bg, var(--muted)); color: var(--cx-ok, var(--foreground));
+  border-color: color-mix(in oklab, var(--cx-ok, var(--border)) 30%, transparent);
+}
+.cx-dc-chip--warn {
+  background: var(--cx-warn-bg, var(--muted)); color: var(--cx-warn, var(--foreground));
+  border-color: color-mix(in oklab, var(--cx-warn, var(--border)) 30%, transparent);
+}
+.cx-dc-chip--err {
+  background: var(--cx-err-bg, var(--muted)); color: var(--cx-err, var(--foreground));
+  border-color: color-mix(in oklab, var(--cx-err, var(--border)) 30%, transparent);
+}
+
+/* — money tiles: mode split + the net tile — */
+.cx-dc-tiles {
+  margin-top: 8px; display: grid; gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cx-dc-tile {
+  min-width: 0; display: flex; flex-direction: column; gap: 5px;
+  padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-lg);
+  background: var(--card);
+}
+.cx-dc-tile-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted-foreground);
+}
+.cx-dc-tile-value {
+  font-size: 17px; font-weight: 700; line-height: 1.2;
+  font-family: var(--dc-num); font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+.cx-dc-tile-sub {
+  font-size: 11px; color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums; min-width: 0;
+}
+.cx-dc-bar { height: 4px; border-radius: 999px; background: var(--muted); overflow: hidden; }
+.cx-dc-bar i {
+  display: block; height: 100%; width: var(--dc-share, 0%);
+  border-radius: 999px; background: var(--dc-accent);
+}
+.cx-dc-tile--net { background: var(--dc-accent); border-color: var(--dc-accent); color: var(--dc-ink); }
+.cx-dc-tile--net .cx-dc-tile-label { color: color-mix(in oklab, var(--dc-ink) 72%, transparent); }
+.cx-dc-tile--net .cx-dc-tile-sub { color: color-mix(in oklab, var(--dc-ink) 82%, transparent); }
+.cx-dc-tile--net .cx-dc-bar { background: color-mix(in oklab, var(--dc-ink) 28%, transparent); }
+.cx-dc-tile--net .cx-dc-bar i { background: var(--dc-ink); }
+
+/* — per-counter tiles — */
+.cx-dc-counters {
+  margin-top: 8px; display: grid; gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cx-dc-counter {
+  min-width: 0; display: flex; flex-direction: column; gap: 4px;
+  padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-lg);
+  background: var(--card);
+}
+.cx-dc-counter-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; }
+.cx-dc-counter-name { font-size: 12.5px; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-dc-counter-net {
+  font-size: 14px; font-weight: 700; flex-shrink: 0;
+  font-family: var(--dc-num); font-variant-numeric: tabular-nums;
+}
+.cx-dc-counter-meta { font-size: 11px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.cx-dc-counter-modes { display: flex; flex-wrap: wrap; gap: 4px; }
+.cx-dc-modechip {
+  font-size: 10px; font-weight: 600; padding: 1px 8px; border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--border) 85%, transparent);
+  color: var(--muted-foreground);
+}
+
+/* — drawer reconciliation — */
+.cx-dc-drawer {
+  margin-top: 10px; min-width: 0;
+  padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius-lg);
+  background: var(--card); display: flex; flex-direction: column; gap: 10px;
+}
+.cx-dc-drawer-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.cx-dc-flow { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.cx-dc-flow-item {
+  display: flex; flex-direction: column; gap: 1px; min-width: 0;
+  padding: 6px 10px; border-radius: var(--radius-md); background: var(--muted);
+}
+.cx-dc-flow-label {
+  font-size: 9.5px; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--muted-foreground); white-space: nowrap;
+}
+.cx-dc-flow-value {
+  font-size: 12.5px; font-weight: 700; white-space: nowrap;
+  font-family: var(--dc-num); font-variant-numeric: tabular-nums;
+}
+.cx-dc-flow-item--accent {
+  background: color-mix(in oklab, var(--dc-accent) 14%, var(--card));
+}
+.cx-dc-flow-item--accent .cx-dc-flow-value { color: var(--dc-accent); }
+.cx-dc-scroll { overflow-x: auto; min-width: 0; }
+.cx-dc-table { width: 100%; min-width: 480px; border-collapse: collapse; }
+.cx-dc-table th {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--muted-foreground); text-align: right; padding: 4px 8px;
+  border-bottom: 1px solid var(--border); white-space: nowrap;
+}
+.cx-dc-table th:first-child { text-align: left; }
+.cx-dc-table td {
+  font-size: 12.5px; text-align: right; padding: 5px 8px;
+  font-family: var(--dc-num); font-variant-numeric: tabular-nums;
+  border-bottom: 1px solid color-mix(in oklab, var(--border) 65%, transparent);
+}
+.cx-dc-table td:first-child {
+  text-align: left; font-family: inherit; font-weight: 600; color: var(--foreground);
+}
+.cx-dc-table tr:last-child td { border-bottom: none; }
+.cx-dc-neg { color: var(--cx-err, var(--foreground)); }
+
+/* — close-the-day checklist — */
+.cx-dc-close {
+  margin-top: 10px; display: flex; flex-direction: column; gap: 8px;
+  padding: 12px 14px; border: 1px dashed color-mix(in oklab, var(--border) 85%, transparent);
+  border-radius: var(--radius-lg); background: color-mix(in oklab, var(--muted) 35%, transparent);
+  min-width: 0;
+}
+.cx-dc-check { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.cx-dc-check-item { display: flex; align-items: center; gap: 8px; font-size: 12.5px; min-width: 0; }
+.cx-dc-check-dot {
+  width: 8px; height: 8px; border-radius: 999px; flex-shrink: 0;
+  background: transparent; border: 1.5px solid var(--muted-foreground);
+}
+.cx-dc-check-item--done .cx-dc-check-dot {
+  background: var(--cx-ok, var(--foreground)); border-color: var(--cx-ok, var(--foreground));
+}
+.cx-dc-check-item--todo .cx-dc-check-dot {
+  border-color: color-mix(in oklab, var(--cx-warn, var(--muted-foreground)) 70%, transparent);
+}
+.cx-dc-check-text { min-width: 0; font-weight: 600; }
+.cx-dc-check-meta {
+  margin-left: auto; font-size: 11px; color: var(--muted-foreground);
+  text-align: right; font-variant-numeric: tabular-nums; min-width: 0;
+}
+.cx-dc-hint { font-size: 11px; color: var(--muted-foreground); margin-top: 0; }
+.cx-dc-btn {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 6px;
+  min-height: 34px; padding: 6px 14px; border-radius: var(--radius-md);
+  border: 1px solid color-mix(in oklab, var(--cx-err, var(--foreground)) 35%, transparent);
+  background: var(--cx-err-bg, var(--muted)); color: var(--cx-err, var(--foreground));
+  font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.cx-dc-btn:hover { border-color: var(--cx-err, var(--foreground)); }
+.cx-dc-btn:active { transform: scale(0.98); }
+
+/* — desk expansion at 640px+ — */
+@media (min-width: 640px) {
+  .cx-dc-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cx-dc-counters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cx-dc-tile-value { font-size: 20px; }
+  .cx-dc-counter-net { font-size: 15px; }
+  .cx-dc-flow-item { padding: 8px 12px; }
+  .cx-dc-flow-value { font-size: 13.5px; }
+}
+
+/* — compact desk at 640px and below — */
+@media (max-width: 640px) {
+  .cx-dc-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cx-dc-tile--net { grid-column: 1 / -1; }
+  .cx-dc-counters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cx-dc-check-item { flex-wrap: wrap; }
+  .cx-dc-check-meta { margin-left: 0; flex-basis: 100%; text-align: left; padding-left: 16px; }
+  .cx-dc-btn { min-height: 40px; }
+  .cx-dc-table { min-width: 440px; }
+}
+
+/* ============================================================
+   Transitional fallback — generic ClinicTableBoard classes.
+   Keeps the shared-board render (tiles grouped by counter) presentable
+   until the ARMS swap to DayCloseBlock lands; remove when it does.
+   ============================================================ */
+.cx-ctb { min-width: 0; }
+.cx-ctb-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0; }
+.cx-ctb-stat {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--card); min-width: 0;
+}
+.cx-ctb-stat-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted-foreground);
+}
+.cx-ctb-stat-value {
+  font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums;
+  font-family: var(--fcx-font-mono, ui-monospace), monospace;
+}
+.cx-ctb-toolbar { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.cx-ctb-tab {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 34px;
+  padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--foreground); font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.cx-ctb-tab--on { background: var(--dc-accent); border-color: var(--dc-accent); color: var(--dc-ink); }
+.cx-ctb-tab-count {
+  padding: 0 6px; border-radius: 999px; font-size: 11px;
+  background: var(--muted); color: var(--muted-foreground);
+}
+.cx-ctb-tab-count--on { background: color-mix(in oklab, var(--dc-ink) 25%, transparent); color: var(--dc-ink); }
+.cx-ctb-tiles {
+  margin-top: 10px; display: grid; gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cx-ctb-tile {
+  min-width: 0; border: 1px solid var(--border); border-radius: var(--radius-lg);
+  background: var(--card); padding: 12px 14px; display: flex; flex-direction: column; gap: 4px;
+}
+.cx-ctb-tile-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted-foreground);
+}
+.cx-ctb-tile-value {
+  font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums;
+  font-family: var(--fcx-font-mono, ui-monospace), monospace;
+}
+.cx-ctb-tile-sub { font-size: 11.5px; color: var(--muted-foreground); display: flex; flex-wrap: wrap; gap: 4px; }
+.cx-ctb-rows { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.cx-ctb-row {
+  display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--card); padding: 9px 12px; color: var(--foreground);
+  cursor: pointer; min-width: 0;
+}
+.cx-ctb-main { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cx-ctb-name { font-size: 13.5px; font-weight: 600; }
+.cx-ctb-sub { font-size: 11.5px; color: var(--muted-foreground); }
+.cx-ctb-due { margin-left: auto; flex-shrink: 0; }
+.cx-ctb-note { margin-top: 10px; font-size: 11px; color: var(--muted-foreground); }
+
+@media (min-width: 640px) {
+  .cx-ctb-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cx-ctb-tile-value { font-size: 22px; }
+}
+
+@media (max-width: 640px) {
+  .cx-ctb-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cx-ctb-row { flex-wrap: wrap; }
+  .cx-ctb-tab { min-height: 36px; }
+}

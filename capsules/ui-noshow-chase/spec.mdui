@@ -1,0 +1,15 @@
+title: No-show chase
+note: Clinic/NoShows.md
+table: patient, attempts, status
+view: chase
+days: 7
+columns:
+  - phone
+  - slot
+  - attempts
+  - rebooked on
+stages:
+  - To call|to-call
+  - Rebooked|rebooked
+  - Unreachable|unreachable
+  - Lost|lost

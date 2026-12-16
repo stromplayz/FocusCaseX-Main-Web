@@ -1,0 +1,18 @@
+# Consultation header behavior — edit any line and re-render
+search:
+  - mr
+  - name
+vitals:
+  - va
+  - iop
+  - rx
+visit-types:
+  - new
+  - follow-up
+  - emergency
+  - camp
+modes:
+  - in-clinic
+  - tele
+date: true
+mark-context: true

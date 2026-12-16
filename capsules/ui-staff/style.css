@@ -1,0 +1,198 @@
+
+
+/* ui-staff — Staff directory (CxS default)
+   THIS FILE IS THE STYLING SOURCE of the capsule's default look: joined
+   into DEFAULT_CAPSULE_STYLES (capsules.ts) and seeded to disk as
+   capsules/ui-staff/style.css on first boot — the CSS a user edits IS the
+   capsule's real styling. Style Contract v1: relative selectors are
+   auto-prefixed with [data-capsule="ui-staff"]; theme tokens only.
+   Team identity: each staff card opens with an initial circle drawn from
+   the name's real first letter (::first-letter on an accent disc tint);
+   the role chip (first) leads in the accent family while phone and timing
+   chips read mono with tabular digits; each lane's LEAD card — the seeded
+   roster lists the owner first — carries the filled accent chip and tinted
+   ring. The shared board's MR/type sub line has no roster column (it would
+   read a bare dash), so the card sub is muted out and the chips carry the
+   data. No rota-code chip: the board joins nothing across notes, so the
+   Timing chip is the honest when-to-find-them hint. Compact cards,
+   mobile-first base, 640px expands, phones compact, reduced motion
+   flattened. No emoji anywhere.
+   The ui-staff capsule agent owns this file. */
+
+:root {
+  --sfx-accent: var(--accent-live);
+  --sfx-ink: var(--fcx-accent-foreground, #ffffff);
+  --sfx-disc-bg: color-mix(in oklab, var(--accent-live) 13%, var(--card));
+  --sfx-disc-border: color-mix(in oklab, var(--accent-live) 38%, transparent);
+  --sfx-disc-ink: color-mix(in oklab, var(--accent-live) 72%, var(--foreground));
+  --sfx-role-bg: color-mix(in oklab, var(--accent-live) 11%, var(--card));
+  --sfx-role-border: color-mix(in oklab, var(--accent-live) 28%, var(--border));
+}
+
+.cx-ctb { min-width: 0; }
+
+/* — counters / toolbar — */
+.cx-ctb-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0; }
+.cx-ctb-stat {
+  display: flex; flex-direction: column; gap: 2px; min-width: 0;
+  padding: 8px 12px; border: 1px solid var(--border);
+  border-radius: var(--radius-md); background: var(--card);
+}
+.cx-ctb-stat-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+.cx-ctb-stat-value { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cx-ctb-toolbar { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.cx-ctb-tab {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 34px; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--foreground); font-size: 12px; font-weight: 600;
+  cursor: pointer; touch-action: manipulation;
+  transition: border-color 120ms ease;
+}
+.cx-ctb-tab:hover { border-color: color-mix(in oklab, var(--sfx-accent) 40%, var(--border)); }
+.cx-ctb-tab:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-tab--on { background: var(--sfx-accent); border-color: var(--sfx-accent); color: var(--sfx-ink); }
+.cx-ctb-tab-count { padding: 0 6px; border-radius: 999px; font-size: 11px; background: var(--muted); color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.cx-ctb-tab-count--on { background: color-mix(in oklab, var(--sfx-ink) 25%, transparent); color: var(--sfx-ink); }
+
+/* — directory lanes: presence columns — */
+.cx-ctb-pipeline { margin-top: 10px; display: grid; gap: 8px; grid-template-columns: 1fr; align-items: start; }
+.cx-ctb-col {
+  min-width: 0; display: flex; flex-direction: column; gap: 7px;
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--background); padding: 8px 8px 9px;
+}
+.cx-ctb-col-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 2px 4px 0; }
+.cx-ctb-col-title { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+.cx-ctb-col-count { font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--muted); color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+
+/* — staff cards: the initial circle leads — */
+.cx-ctb-card {
+  min-width: 0; display: flex; flex-direction: column; gap: 4px; text-align: left;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--card); padding: 8px 10px; color: var(--foreground); cursor: pointer;
+  transition: border-color 120ms ease;
+}
+.cx-ctb-card:hover { border-color: color-mix(in oklab, var(--sfx-accent) 45%, var(--border)); }
+.cx-ctb-card:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-card-name { font-size: 13px; font-weight: 600; line-height: 1.4; }
+/* the initial circle: the name's real first letter inside an accent disc.
+   The board renders names as plain text, so ::first-letter is the one
+   honest hook — no fabricated monograms. */
+.cx-ctb-card-name::first-letter {
+  padding: 3px 8px; margin-right: 7px;
+  border-radius: 999px;
+  background: var(--sfx-disc-bg);
+  border: 1px solid var(--sfx-disc-border);
+  color: var(--sfx-disc-ink);
+  font-weight: 700;
+  vertical-align: middle;
+}
+/* the shared board's MR/type sub line has no roster column to read —
+   hide the bare dash and let the chips carry the data */
+.cx-ctb-card-sub { display: none; }
+.cx-ctb-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.cx-ctb-chips .cx-chip {
+  font-size: 10.5px; padding: 2px 8px; max-width: 30ch;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-family: var(--fcx-font-mono, var(--font-geist-mono, ui-monospace)), monospace;
+  font-variant-numeric: tabular-nums;
+}
+/* the role chip (first) keeps the readable card ink, not mono */
+.cx-ctb-chips .cx-chip:first-child {
+  font-family: inherit;
+  background: var(--sfx-role-bg);
+  border-color: var(--sfx-role-border);
+  color: var(--sfx-disc-ink);
+}
+
+/* — owner / lead-card accent: the roster lists the owner first, so each
+   lane's first card carries the filled accent chip and tinted ring.
+   Position, not parsed text — the accent follows the lead row. — */
+.cx-ctb-col > .cx-ctb-card:first-of-type {
+  border-color: color-mix(in oklab, var(--sfx-accent) 42%, var(--border));
+  background: color-mix(in oklab, var(--sfx-accent) 4%, var(--card));
+}
+.cx-ctb-col > .cx-ctb-card:first-of-type .cx-chip:first-child {
+  background: var(--sfx-accent);
+  border-color: var(--sfx-accent);
+  color: var(--sfx-ink);
+}
+.cx-ctb-col > .cx-ctb-card:first-of-type .cx-ctb-card-name::first-letter {
+  background: var(--sfx-accent);
+  border-color: var(--sfx-accent);
+  color: var(--sfx-ink);
+}
+
+/* — role tiles — */
+.cx-ctb-tiles { margin-top: 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.cx-ctb-tile {
+  display: flex; flex-direction: column; gap: 2px; min-width: 0;
+  padding: 9px 12px; border: 1px solid var(--border);
+  border-radius: var(--radius-md); background: var(--card);
+}
+.cx-ctb-tile-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-ctb-tile-value { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--sfx-disc-ink); }
+.cx-ctb-tile-sub { font-size: 11px; color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* — chase / grid / feed fallbacks (not offered by default logic) — */
+.cx-ctb-rows { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.cx-ctb-row {
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 10px;
+  width: 100%; min-width: 0; text-align: left;
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--card); padding: 9px 12px; color: var(--foreground);
+  cursor: pointer; touch-action: manipulation;
+  transition: border-color 120ms ease;
+}
+.cx-ctb-row:hover { border-color: color-mix(in oklab, var(--sfx-accent) 45%, var(--border)); }
+.cx-ctb-row:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-main { min-width: 0; flex: 1 1 auto; display: flex; flex-flow: row wrap; align-items: baseline; gap: 2px 8px; }
+.cx-ctb-name { font-size: 13px; font-weight: 600; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-ctb-name::first-letter {
+  padding: 2px 7px; margin-right: 6px;
+  border-radius: 999px;
+  background: var(--sfx-disc-bg);
+  border: 1px solid var(--sfx-disc-border);
+  color: var(--sfx-disc-ink);
+  font-weight: 700;
+  vertical-align: middle;
+}
+.cx-ctb-sub { font-size: 11px; color: var(--muted-foreground); white-space: nowrap; font-family: var(--fcx-font-mono, var(--font-geist-mono, ui-monospace)), monospace; }
+.cx-ctb-chips { flex-basis: 100%; margin-top: 2px; min-width: 0; }
+.cx-ctb-due { margin-left: auto; flex-shrink: 0; }
+.cx-ctb-grid { margin-top: 10px; min-width: 0; overflow-x: auto; }
+.cx-ctb-grid-head, .cx-ctb-grid-row { display: grid; grid-template-columns: var(--ctb-cols, none); gap: 6px; }
+.cx-ctb-grid-cell { min-width: 0; font-size: 12px; padding: 6px 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--card); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-ctb-grid-cell--today { border-color: color-mix(in oklab, var(--sfx-accent) 55%, transparent); }
+.cx-ctb-feed { margin-top: 10px; display: flex; flex-direction: column; }
+.cx-ctb-entry {
+  display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left;
+  border: 0; border-top: 1px solid color-mix(in oklab, var(--border) 65%, transparent);
+  background: none; padding: 8px 2px; color: var(--foreground); cursor: pointer;
+}
+.cx-ctb-entry:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-entry-date { flex: none; min-width: 76px; font-size: 11px; font-weight: 600; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.cx-ctb-entry-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+
+.cx-ctb-note { margin-top: 10px; font-size: 11px; color: var(--muted-foreground); }
+
+/* — 640px and up: side-by-side presence — */
+@media (min-width: 640px) {
+  .cx-ctb-pipeline { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+  .cx-ctb-tiles { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+  .cx-ctb-chips .cx-chip { max-width: 38ch; }
+}
+
+/* — phones: larger taps, tighter cards — */
+@media (max-width: 640px) {
+  .cx-ctb-tab { min-height: 40px; }
+  .cx-ctb-card { padding: 8px 9px; }
+  .cx-ctb-card-name::first-letter { padding: 2px 7px; }
+  .cx-ctb-row { padding: 8px 10px; }
+  .cx-ctb-chips .cx-chip { max-width: 26ch; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-ctb-card, .cx-ctb-row, .cx-ctb-tab { transition: none; }
+}

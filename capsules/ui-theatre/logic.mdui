@@ -1,0 +1,15 @@
+# Theatre pipeline behavior — edit any line and re-render
+view:
+  - pipeline
+filters:
+  - status
+actions:
+  - open
+  - advance
+stats: true
+counts: true
+open-note: true
+refresh: true
+chase-fields:
+  - post-op review
+aging-warn: 7

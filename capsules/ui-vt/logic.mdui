@@ -1,0 +1,16 @@
+# VT program tracker behavior — edit any line and re-render
+view:
+  - chase
+  - tiles
+  - timeline
+chase-fields:
+  - next session
+filters:
+  - within
+actions:
+  - open
+stats: true
+counts: false
+open-note: true
+refresh: true
+aging-warn: 7

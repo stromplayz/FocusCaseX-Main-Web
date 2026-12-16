@@ -1,0 +1,112 @@
+
+
+/* ui-expiry-watch — expiry alarm strip (CxS default)
+   THIS FILE IS THE STYLING SOURCE of the capsule's default look: joined
+   into DEFAULT_CAPSULE_STYLES (capsules.ts) and seeded to disk as
+   capsules/ui-expiry-watch/style.css on first boot — the CSS a user edits
+   IS the capsule's real styling. Style Contract v1: relative selectors are
+   auto-prefixed with [data-capsule="ui-expiry-watch"]; theme tokens only.
+   The ui-expiry-watch capsule agent owns this file.
+
+   Identity: a dense alarm strip. One row = one batch or tray item; the
+   3px left edge carries the band rhythm (red = past date, amber = inside
+   the 90-day window, neutral = calm), the data chips (batch/lot codes, the
+   stock and reorder pair, replace-by and qty) sit in the mono stack, and
+   the days-left clock rides the row edge. One sheet serves BOTH pages —
+   the pharmacy stock table and the emergency tray checklist — so every
+   rule below is page-agnostic. */
+
+:root {
+  --xw-edge: 3px;   /* band edge width */
+  --xw-gap: 5px;    /* strip rhythm between rows */
+  --xw-mono: var(--fcx-font-mono, ui-monospace), monospace;
+  --xw-accent: var(--accent-live);
+  --xw-ink: var(--fcx-accent-foreground, #ffffff);
+}
+
+/* — strip shell — */
+.cx-ctb { min-width: 0; }
+
+/* stats block stays off in the built-in logic; kept token-clean for users
+   who re-enable stats in logic.mdui */
+.cx-ctb-stats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0; }
+.cx-ctb-stat {
+  display: flex; flex-direction: column; gap: 1px;
+  padding: 6px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--card); min-width: 0;
+}
+.cx-ctb-stat-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted-foreground);
+}
+.cx-ctb-stat-value { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* — window lens: the ±90d days-filter tab — */
+.cx-ctb-toolbar { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.cx-ctb-tab {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 40px; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--foreground); font-size: 12px; font-weight: 600; cursor: pointer;
+  touch-action: manipulation;
+}
+.cx-ctb-tab:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-tab--on { background: var(--xw-accent); border-color: var(--xw-accent); color: var(--xw-ink); }
+.cx-ctb-tab-count {
+  padding: 0 6px; border-radius: 999px; font-size: 11px;
+  background: var(--muted); color: var(--muted-foreground);
+}
+.cx-ctb-tab-count--on { background: color-mix(in oklab, var(--xw-ink) 25%, transparent); color: var(--xw-ink); }
+
+/* — the alarm strip: banded rows — */
+.cx-ctb-rows { margin-top: 10px; display: flex; flex-direction: column; gap: var(--xw-gap); }
+.cx-ctb-row {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  width: 100%; min-height: 44px; text-align: left;
+  border: 1px solid var(--border);
+  border-left: var(--xw-edge) solid var(--border); /* calm edge until banded */
+  border-radius: var(--radius-md); background: var(--card);
+  padding: 7px 10px; color: var(--foreground); cursor: pointer; min-width: 0;
+  touch-action: manipulation;
+}
+.cx-ctb-row:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-ctb-row:hover { box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 25%, transparent); }
+
+/* band rhythm — red is the past-date tier, amber the 90-day window */
+.cx-ctb-row--overdue { border-left-color: var(--cx-err); background: var(--cx-err-bg); }
+.cx-ctb-row--soon { border-left-color: var(--cx-warn); background: var(--cx-warn-bg); }
+.cx-ctb-row--later { border-left-color: var(--border); } /* calm: date far out */
+
+.cx-ctb-main { min-width: 0; flex: 1 1 160px; display: flex; flex-direction: column; gap: 1px; }
+.cx-ctb-name { font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.cx-ctb-sub { font-size: 11px; color: var(--muted-foreground); }
+.cx-ctb-chips { margin-top: 3px; display: flex; flex-wrap: wrap; gap: 4px; }
+/* batch/lot codes, the stock and reorder pair, replace-by and qty — mono
+   data tokens so a code like TIM-2601 reads as an identifier, not prose */
+.cx-ctb-chips .cx-chip {
+  font-family: var(--xw-mono);
+  font-size: 11px;
+  padding: 2px 8px;
+}
+
+/* days-left clock */
+.cx-ctb-due { flex-shrink: 0; }
+.cx-ctb-due .cx-chip { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.cx-ctb-note { margin-top: 10px; font-size: 11px; color: var(--muted-foreground); }
+
+/* — widen: the clock parks on the right edge of each row — */
+@media (min-width: 640px) {
+  .cx-ctb-row { flex-wrap: nowrap; min-height: 38px; padding: 8px 12px 8px 10px; }
+  .cx-ctb-due { margin-left: auto; }
+  .cx-ctb-tab { min-height: 34px; }
+}
+
+/* — compact: ≤640px strip — */
+@media (max-width: 640px) {
+  .cx-ctb-rows { gap: 4px; }
+  .cx-ctb-row { padding: 7px 9px 7px 8px; }
+  .cx-ctb-name { font-size: 12.5px; }
+  .cx-ctb-chips .cx-chip { font-size: 10.5px; padding: 2px 7px; }
+  .cx-ctb-due .cx-chip { padding: 3px 10px; }
+}

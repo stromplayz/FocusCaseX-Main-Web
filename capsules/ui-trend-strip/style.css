@@ -1,0 +1,111 @@
+
+
+/* ui-trend-strip — Monthly trend strip arm (CxS default)
+   THIS FILE IS THE STYLING SOURCE of the capsule's default look: joined
+   into DEFAULT_CAPSULE_STYLES (capsules.ts) and seeded to disk as
+   capsules/ui-trend-strip/style.css on first boot — the CSS a user edits
+   IS the capsule's real styling. Style Contract v1: relative selectors are
+   auto-prefixed with [data-capsule="ui-trend-strip"]; theme tokens only;
+   no chart libraries — the bars are plain CSS.
+
+   Strip identity: pill-rounded bars (border-radius 999px) grown from the
+   baseline with a staggered scaleY rise, a hairline baseline between the
+   cells row and the tick row, the current month in solid accent, and a
+   peak dot above the best month. Sections: tokens / toolbar / head /
+   strip / note / motion. */
+:root {
+  --tsp-accent: var(--accent-live);
+  --tsp-on-accent: var(--fcx-accent-foreground, #ffffff);
+  --tsp-bar: color-mix(in oklab, var(--accent-live) 38%, var(--card));
+  --tsp-bar-zero: color-mix(in oklab, var(--muted-foreground) 22%, transparent);
+}
+
+/* — toolbar: metric + range chip groups — */
+.cx-tsp-toolbar { margin-top: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+.cx-tsp-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.cx-tsp-tab {
+  display: inline-flex; align-items: center;
+  min-height: 30px; padding: 3px 12px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--foreground); font: inherit; font-size: 12px; font-weight: 600;
+  cursor: pointer; touch-action: manipulation;
+}
+.cx-tsp-tab:hover { border-color: color-mix(in oklab, var(--accent-live) 55%, var(--border)); }
+.cx-tsp-tab:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cx-tsp-tab--on { background: var(--tsp-accent); border-color: var(--tsp-accent); color: var(--tsp-on-accent); }
+
+/* — head: current month value + delta chip + captions — */
+.cx-tsp-head {
+  margin-top: 10px; display: flex; flex-wrap: wrap;
+  align-items: flex-end; justify-content: space-between; gap: 8px 16px;
+}
+.cx-tsp-now { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cx-tsp-now-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted-foreground);
+}
+.cx-tsp-now-value {
+  font-size: 20px; font-weight: 700; line-height: 1.15;
+  font-family: var(--fcx-font-mono, ui-monospace), monospace;
+  font-variant-numeric: tabular-nums;
+}
+.cx-tsp-side { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.cx-tsp-cap { font-size: 11px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+
+/* — the strip: cells row, hairline baseline, tick row — */
+.cx-tsp-strip { margin-top: 12px; min-width: 0; }
+.cx-tsp-cells { display: flex; }
+.cx-tsp-cell { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; padding: 0 3px; }
+.cx-tsp-marks { height: 10px; display: flex; align-items: center; justify-content: center; }
+.cx-tsp-dot {
+  width: 6px; height: 6px; border-radius: 999px;
+  background: var(--tsp-accent); box-shadow: 0 0 0 3px color-mix(in oklab, var(--tsp-accent) 22%, transparent);
+}
+.cx-tsp-track { height: 112px; display: flex; align-items: flex-end; justify-content: center; }
+.cx-tsp-bar {
+  width: 100%; max-width: 30px; height: var(--fill, 3%);
+  border-radius: 999px; background: var(--tsp-bar);
+  transform-origin: bottom;
+  transition: height 0.3s ease;
+  animation: tsp-rise 0.45s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+}
+.cx-tsp-bar--now { background: var(--tsp-accent); }
+.cx-tsp-bar--zero { background: var(--tsp-bar-zero); }
+.cx-tsp-baseline { height: 1px; background: var(--border); }
+.cx-tsp-ticks { display: flex; margin-top: 5px; }
+.cx-tsp-tick {
+  flex: 1 1 0; min-width: 0; padding: 0 3px; text-align: center;
+  font-size: 10px; color: var(--muted-foreground);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.cx-tsp-tick--now { color: var(--tsp-accent); font-weight: 700; }
+
+/* — footnote — */
+.cx-tsp-note { margin-top: 10px; font-size: 11px; color: var(--muted-foreground); }
+
+@keyframes tsp-rise {
+  from { transform: scaleY(0.04); }
+  to { transform: scaleY(1); }
+}
+
+/* — expansion: wider bars, taller strip — */
+@media (min-width: 640px) {
+  .cx-tsp-track { height: 140px; }
+  .cx-tsp-bar { max-width: 34px; }
+  .cx-tsp-now-value { font-size: 24px; }
+  .cx-tsp-tab { min-height: 34px; }
+}
+
+/* — compaction: small screens keep every tick legible — */
+@media (max-width: 640px) {
+  .cx-tsp-cell { padding: 0 2px; }
+  .cx-tsp-track { height: 96px; }
+  .cx-tsp-bar { max-width: 26px; }
+  .cx-tsp-now-value { font-size: 18px; }
+  .cx-tsp-head { align-items: flex-start; flex-direction: column; }
+  .cx-tsp-tab { min-height: 38px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-tsp-bar { animation: none; transition: none; }
+}

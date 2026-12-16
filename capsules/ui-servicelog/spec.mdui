@@ -1,0 +1,10 @@
+# AMC watch — the page's own service table, due dates banded
+table: equipment, vendor
+view: chase
+money: Cost ₹
+due: next due, calibration due, warranty till
+days: 30
+columns: model / serial, type, vendor, report
+title: AMC watch
+currency: ₹
+aging-warn: 30

@@ -1,0 +1,22 @@
+# Patient voice behavior — edit any line and re-render
+# Real table: Date | Patient | MR | Channel | Type | Rating | About | Action |
+# Owner | Closed on | Status. Seed: ratings 5x4 / 4x4 / 3x1, one rating-3
+# complaint resolved 2026-11-16, one open suggestion (Closed on dash).
+# tiles group by Rating (5 / 4 / 3 counts); chase reads Closed on, so
+# resolved rows band by closure age and the open row ages from its Date.
+view:
+  - tiles
+  - chase
+chase-fields:
+  - closed on
+filters:
+  - status
+aging-warn: 7
+stats: false
+counts: true
+open-note: true
+refresh: true
+actions:
+  - open
+close: true
+types: complaint, suggestion, praise

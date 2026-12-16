@@ -1,0 +1,24 @@
+# Supplier dues behavior — edit any line and re-render
+view:
+  - chase
+  - tiles
+chase-fields:
+  - due date
+tiles:
+  - supplier
+filters:
+  - within
+actions:
+  - open
+  # settle-dues = Log payment on a due row: the row's Due ₹ cell is rewritten
+  # to ₹0 and one dated line ("today · vendor · settled ₹amount · ref PO") is
+  # appended under the page's Dues reconciliation block — history kept, no
+  # row deleted. The purchase-orders page stays the money source of truth;
+  # this only logs the settlement on the ledger. Disabled ("Nothing due")
+  # when Due is already ₹0; a drifted row is never written (null contract).
+  - settle-dues
+stats: true
+counts: false
+open-note: true
+refresh: true
+aging-warn: 7

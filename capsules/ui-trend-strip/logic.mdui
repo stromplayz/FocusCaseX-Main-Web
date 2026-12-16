@@ -1,0 +1,7 @@
+# Trend strip behavior — the arm reads the spec lines; edit and re-render
+# metric: revenue | visits | new  (default revenue = "Collections")
+# months: initial window, clamped 2-24 (default 6)
+# ranges: the selectable range chips, ints clamped 2-24
+# data: monthlySeries(ctx.emr, months) — one series per metric, no
+#   consultations-vs-optics split exists in the helper, so bars render
+#   single-series and metric chips switch the series

@@ -1,0 +1,12 @@
+# Scheme offer cards — what the counter can quote today
+note: Clinic/Schemes.md
+table: scheme, type, status
+view: pipeline
+tiles: type
+columns: value, valid till, applies to
+stages:
+  - Active|active
+  - Paused|paused
+  - Expired|expired
+title: Counter desk
+currency: ₹
