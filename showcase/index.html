@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/FocusCaseX-Main-Web/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Showcase — FocusCaseX in motion, film by film</title>
+<meta name="description" content="The FocusCaseX Showcase: twelve short films — one brand banner, eight product demos and three platform spots — every one built with Brag, our motion engine. The app's real flows redrawn in the brand's paper, ink and electric blue, then rendered to video. Hover a card to play on a pointer device; films start as they come into view on touch.">
+<meta property="og:title" content="Showcase — FocusCaseX in motion">
+<meta property="og:description" content="Twelve short films — one brand banner, eight product demos and three platform spots — built with Brag, our motion engine, showing the app doing its actual job.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og-image.png">
+<link rel="canonical" href="https://stromplayz.github.io/FocusCaseX-Main-Web/showcase/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  /* Showcase glue — layout only; composes with the design system v4 "Electric".
+     One page, four beats: page head → brand banner → the eight product films
+     → three platform spots → how the films are made (black band). */
+
+  /* page head (white) */
+  .show-head { padding: 58px 0 30px; }
+  .show-head h1 { font-size: clamp(30px, 4.6vw, 46px); letter-spacing: -.028em; max-width: 820px; }
+  .show-head h1 .hl { color: var(--blue); }
+  .show-head .lede { margin-top: 16px; max-width: 680px; }
+  .show-jumps { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 26px; }
+  .show-jumps a {
+    display: inline-flex; align-items: center;
+    border: 1px solid var(--line-2); border-radius: 999px;
+    font-size: 12.5px; font-weight: 500; color: var(--ink-2); padding: 7px 14px;
+    transition: border-color .16s ease, color .16s ease, background .16s ease;
+  }
+  .show-jumps a:hover { border-color: var(--blue); color: var(--blue-deep); background: var(--blue-soft); }
+
+  /* brand banner — same shell as the landing page */
+  .banner-sec { padding: 6px 0 40px; }
+  .banner-wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .banner-shell {
+    position: relative;
+    border: 1px solid var(--line-2);
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--bg-soft);
+    box-shadow: var(--shadow-2);
+    aspect-ratio: 1600 / 640;
+  }
+  .banner-shell video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .banner-cap { display: flex; justify-content: center; margin-top: 16px; }
+  .banner-cap span {
+    font-family: var(--font-mono); font-size: 12px; color: var(--ink-2);
+    background: var(--bg-soft); border: 1px solid var(--line);
+    border-radius: 999px; padding: 7px 15px;
+    letter-spacing: .02em;
+  }
+
+  /* the eight product films (soft band, ruled top/bottom) */
+  .films-band {
+    background: var(--bg-soft);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .films-sec { padding: 72px 0 84px; }
+  .sec-lede { margin-top: 14px; color: var(--ink-2); max-width: 640px; line-height: 1.6; font-size: 15.5px; }
+  .films-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 36px; }
+
+  .film {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper);
+    box-shadow: var(--shadow-1);
+    transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+  }
+  .film:hover { border-color: var(--blue-line); transform: translateY(-3px); box-shadow: var(--shadow-2); }
+  .film-media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-bottom: 1px solid var(--line);
+    border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+    overflow: hidden;
+    background: var(--paper);
+  }
+  .film-media video { width: 100%; height: 100%; object-fit: cover; display: block; background: var(--paper); }
+  .film-body { padding: 15px 18px 17px; }
+  .film-body h3 { font-size: 16.5px; }
+  .film-body p { margin-top: 5px; font-size: 13.2px; color: var(--ink-2); line-height: 1.55; }
+
+  /* film number — mono chip over the poster's corner */
+  .film-idx {
+    position: absolute; top: 12px; left: 12px; z-index: 2;
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em;
+    color: var(--ink-2); background: var(--paper);
+    border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px;
+  }
+
+  /* "Hover to play" — pointer devices only; hidden on touch (films start on
+     their own there) and whenever the film is already running */
+  .show-hint {
+    position: absolute; right: 12px; bottom: 12px; z-index: 2;
+    display: none;
+    font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-3);
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: 999px; padding: 5px 10px; letter-spacing: .02em;
+    pointer-events: none;
+    transition: opacity .16s ease;
+  }
+  @media (hover: hover) and (pointer: fine) { .show-hint { display: block; } }
+  html.no-motion .show-hint { display: none !important; }
+  .is-playing .show-hint { opacity: 0; }
+
+  /* play / pause — appears when a film waits for a decision (reduced motion,
+     or an autoplay the browser refused). Hidden otherwise. */
+  .show-play {
+    position: absolute; left: 14px; bottom: 14px; z-index: 3;
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--paper); border: 1px solid var(--line-2);
+    border-radius: 999px; padding: 8px 14px;
+    font-family: var(--font-display); font-size: 12.5px; font-weight: 600;
+    color: var(--ink); box-shadow: var(--shadow-1);
+    transition: border-color .16s ease, color .16s ease, background .16s ease;
+  }
+  .show-play:hover { border-color: var(--blue); color: var(--blue-deep); background: var(--blue-soft); }
+  .show-play svg { color: var(--blue); flex-shrink: 0; }
+  .show-play .i-pause { display: none; }
+  .show-play.playing .i-play { display: none; }
+  .show-play.playing .i-pause { display: block; }
+  .banner-play { left: 50%; transform: translateX(-50%); }
+
+  /* three platform spots (white) */
+  .spots-sec { padding: 72px 0 88px; }
+  .spots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 36px; }
+  .spot {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper);
+    box-shadow: var(--shadow-1);
+    transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+  }
+  .spot:hover { border-color: var(--blue-line); transform: translateY(-3px); box-shadow: var(--shadow-2); }
+  .spot-media {
+    position: relative;
+    aspect-ratio: 1280 / 800;
+    border-bottom: 1px solid var(--line);
+    border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+    overflow: hidden;
+    background: #060609;
+  }
+  .spot-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .spot-body { padding: 16px 18px 18px; }
+  .spot-head { display: flex; align-items: center; gap: 11px; }
+  .spot-head .tile {
+    width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--blue-soft); color: var(--blue);
+  }
+  .spot-head h3 { font-size: 16.5px; }
+  .spot p { margin-top: 10px; font-size: 13.2px; color: var(--ink-2); line-height: 1.6; }
+
+  /* how these are made (black band) */
+  .how-para { margin-top: 16px; color: #a7adc2; max-width: 720px; font-size: 15px; line-height: 1.7; }
+  .how-credits { margin-top: 22px; font-family: var(--font-mono); font-size: 11.5px; color: #6f7a92; letter-spacing: .03em; }
+  .how-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+
+  @media (max-width: 1080px) { .spots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 860px) {
+    .films-grid { grid-template-columns: 1fr; }
+    .banner-shell { border-radius: 14px; }
+    .films-sec { padding: 56px 0 64px; }
+    .spots-sec { padding: 56px 0 68px; }
+  }
+  @media (max-width: 640px) { .spots { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) {
+    .show-head { padding: 46px 0 26px; }
+    .how-actions { flex-direction: column; align-items: stretch; }
+    .banner-sec { padding: 6px 0 34px; }
+  }
+</style>
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+
+  <!-- 1. PAGE HEAD -->
+  <section class="show-head">
+    <div class="wrap">
+      <div class="kicker">Showcase · FocusCaseX in motion</div>
+      <h1>Showcase — <span class="hl">the product in motion.</span></h1>
+      <p class="lede">Twelve short films: one brand banner, eight product demos and three platform spots. Each is built with Brag, our motion engine — the app's real flows redrawn in the brand's paper, ink and blue, then rendered to video. Sample data throughout; the real boards read your own records.</p>
+      <div class="show-jumps">
+        <a href="#films">The eight product films</a>
+        <a href="#platforms">Three platforms</a>
+        <a href="#how">How these are made</a>
+        <a href="install/">Install FocusCaseX</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. BRAND BANNER — eager, muted, looped -->
+  <section class="banner-sec" id="banner" aria-label="The brand banner">
+    <div class="banner-wrap">
+      <div class="banner-shell" data-film>
+        <video id="banner-video" class="show-video" autoplay muted loop playsinline preload="metadata" poster="assets/motion/hero-banner.jpg" data-title="The brand banner" aria-label="FocusCaseX brand banner — the clinic workspace in motion">
+          <source src="assets/motion/hero-banner.mp4" type="video/mp4">
+        </video>
+        <button class="show-play banner-play" type="button" hidden>
+          <svg class="i-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+          <svg class="i-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+          <span>Play</span>
+        </button>
+      </div>
+      <div class="banner-cap"><span>The brand banner — the clinic workspace in one loop</span></div>
+    </div>
+  </section>
+
+  <!-- 3. THE EIGHT PRODUCT FILMS (soft band) -->
+  <section class="films-band" id="films">
+    <div class="wrap films-sec">
+      <div class="kicker">The eight product films</div>
+      <h2>The whole product, one flow at a time.</h2>
+      <p class="sec-lede">Each film follows one real flow — registering a patient, running a workup, installing an add-on. On a pointer device, a card plays while the pointer is on it; on touch, each film starts as it comes into view. With reduced motion preferred, the posters stay still and every film waits for its play button.</p>
+
+      <div class="films-grid">
+        <article class="film" data-film tabindex="0" aria-roledescription="film card" aria-label="Register a patient — plays while focused">
+          <div class="film-media">
+            <span class="film-idx" aria-hidden="true">01</span>
+            <span class="show-hint" aria-hidden="true">Hover to play</span>
+            <video class="show-video" muted loop playsinline preload="none" poster="assets/motion/demo-register.jpg" data-src="assets/motion/demo-register.mp4" data-title="Register a patient" aria-label="Film — registering a patient with quick book"></video>
+            <button class="show-play" type="button" hidden>
+              <svg class="i-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              <svg class="i-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+              <span>Play</span>
+            </button>
+          </div>
+          <div class="film-body">
+            <h3>Register a patient</h3>
+            <p>Quick-book a slot — the patient file and the MR number create themselves.</p>
+          </div>
+        </article>
+
+        <article class="film" data-film tabindex="0" aria-roledescription="film card" aria-label="Run the workup — plays while focused">
+          <div class="film-media">
+            <span class="film-idx" aria-hidden="true">02</span>
+            <span class="show-hint" aria-hidden="true">Hover to play</span>
+            <video class="show-video" muted loop playsinline preload="none" poster="assets/motion/demo-exam.jpg" data-src="assets/motion/demo-exam.mp4" data-title="Run the workup" aria-label="Film — running an examination workup"></video>
+            <button class="show-play" type="button" hidden>
+              <svg class="i-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              <svg class="i-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+              <span>Play</span>
+            </button>
+          </div>
+          <div class="film-body">
+            <h3>Run the workup</h3>
+            <p>Pick the patient, record vision, fill normals, write the plan — one board.</p>
+          </div>
+        </article>
+
+        <article class="film" data-film tabindex="0" aria-roledescription="film card" aria-label="Build a page with capsules — plays while focused">
+          <div class="film-media">
+            <span class="film-idx" aria-hidden="true">03</span>
+            <span class="show-hint" aria-hidden="true">Hover to play</span>
+            <video class="show-video" muted loop playsinline preload="none" poster="assets/motion/demo-capsule.jpg" data-src="assets/motion/demo-capsule.mp4" data-title="Build a page with capsules" aria-label="Film — building a page with capsules"></video>
+            <button class="show-play" type="button" hidden>
+              <svg class="i-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              <svg class="i-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+              <span>Play</span>
+            </button>
+          </div>
+          <div class="film-body">
+            <h3>Build a page with capsules</h3>
+            <p>A fenced block in markdown renders as a live board.</p>
+          </div>
+        </article>
+
+        <article class="film" data-film tabindex="0" aria-roledescription="film card" aria-label="Find a chart — plays while focused">
+          <div class="film-media">
+            <span class="film-idx" aria-hidden="true">04</span>
+            <span class="show-hint" aria-hidden="true">Hover to play</span>
+            <video class="show-video" muted loop playsinline preload="none" poster="assets/motion/demo-find.jpg" data-src="assets/motion/demo-find.mp4" data-title="Find a chart" aria-label="Film — finding a patient from the command palette"></video>
+            <button class="show-play" type="button" hidden>
+              <svg class="i-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              <svg class="i-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+              <span>Play</span>
+            </button>
+          </div>
+          <div class="film-body">
+            <h3>Find a chart</h3>
+            <p>Ctrl+K, type a name — the patient file opens.</p>
+          </div>
+        </article>
+
+        <article class="film" data-film tabindex="0" aria-roledescription="film card" aria-label="Read the clinic at a glance — plays while focused">
+          <div class="film-media">
+            <span class="film-idx" aria-hidden="true">05</span>
+            <span class="show-hint" aria-hidden="true">Hover to play</span>
+            <video class="show-video" muted loop playsinline preload="none" poster="assets/motion/demo-dashboard.jpg" data-src="assets/motion/demo-dashboard.mp4" data-title="Read the clinic at a glance" aria-label="Film — reading the clinic dashboard"></video>
+            <button class="show-play" type="button" hidden>
+              <svg class="i-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              <svg class="i-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+              <span>Play</span>
+            </button>
+          </div>
+          <div class="film-body">
+            <h3>Read the clinic at a glance</h3>
+            <p>Every number resolves from the markdown case files and the day book.</p>
+          </div>
+        </article>
+
+        <article class="film" data-film tabindex="0" aria-roledescription="film card" aria-label="Make it yours — plays while focused">
+          <div class="film-media">
+            <span class="film-idx" aria-hidden="true">06</span>
+            <span class="show-hint" aria-hidden="true">Hover to play</span>
+            <video class="show-video" muted loop playsinline preload="none" poster="assets/motion/demo-theme.jpg" data-src="assets/motion/demo-theme.mp4" data-title="Make it yours" aria-label="Film — applying a workspace theme"></video>
+            <button class="show-play" type="button" hidden>
+              <svg class="i-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              <svg class="i-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+              <span>Play</span>
+            </button>
+          </div>
+          <div class="film-body">
+            <h3>Make it yours</h3>
+            <p>One file of tokens re-skins every capsule — preview, apply, done.</p>
+          </div>
+        </article>
+
+        <article class="film" data-film tabindex="0" aria-roledescription="film card" aria-label="Connect an AI agent — plays while focused">
+          <div class="film-media">
+            <span class="film-idx" aria-hidden="true">07</span>
+            <span class="show-hint" aria-hidden="true">Hover to play</span>
+            <video class="show-video" muted loop playsinline preload="none" poster="assets/motion/demo-mcp.jpg" data-src="assets/motion/demo-mcp.mp4" data-title="Connect an AI agent" aria-label="Film — connecting an AI agent with MCP"></video>
+            <button class="show-play" type="button" hidden>
+              <svg class="i-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              <svg class="i-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+              <span>Play</span>
+            </button>
+          </div>
+          <div class="film-body">
+            <h3>Connect an AI agent</h3>
+            <p>A token per agent; anything without one waits for your approval.</p>
+          </div>
+        </article>
+
+        <article class="film" data-film tabindex="0" aria-roledescription="film card" aria-label="Install an add-on — plays while focused">
+          <div class="film-media">
+            <span class="film-idx" aria-hidden="true">08</span>
+            <span class="show-hint" aria-hidden="true">Hover to play</span>
+            <video class="show-video" muted loop playsinline preload="none" poster="assets/motion/demo-install.jpg" data-src="assets/motion/demo-install.mp4" data-title="Install an add-on" aria-label="Film — installing an add-on by code"></video>
+            <button class="show-play" type="button" hidden>
+              <svg class="i-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              <svg class="i-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+              <span>Play</span>
+            </button>
+          </div>
+          <div class="film-body">
+            <h3>Install an add-on</h3>
+            <p>Type an item's code, confirm it once — one tap applies it.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. THREE PLATFORM SPOTS (white) -->
+  <section class="spots-sec" id="platforms">
+    <div class="wrap">
+      <div class="kicker">Three platforms, three spots</div>
+      <h2>One workspace, every device.</h2>
+      <p class="sec-lede">The same clinic, three ways to run it — the fcx CLI in the terminal, the Android app on phones and tablets, and the desktop app on Windows.</p>
+
+      <div class="spots">
+        <article class="spot" data-film tabindex="0" aria-roledescription="platform spot" aria-label="The fcx CLI spot — plays while focused">
+          <div class="spot-media">
+            <span class="show-hint" aria-hidden="true">Hover to play</span>
+            <video class="show-video" muted loop playsinline preload="none" poster="assets/motion/card-terminal.jpg" data-src="assets/motion/card-terminal.mp4" data-title="The fcx CLI" aria-label="Spot — the fcx CLI installing with one command"></video>
+            <button class="show-play" type="button" hidden>
+              <svg class="i-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              <svg class="i-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+              <span>Play</span>
+            </button>
+          </div>
+          <div class="spot-body">
+            <div class="spot-head">
+              <span class="tile" aria-hidden="true"><span data-icon="Terminal" data-icon-size="19"></span></span>
+              <h3>The fcx CLI</h3>
+            </div>
+            <p>One command installs the FocusCaseX registry and the fcx CLI on any computer with Node 18 — Windows, macOS and Linux.</p>
+          </div>
+        </article>
+
+        <article class="spot" data-film tabindex="0" aria-roledescription="platform spot" aria-label="The Android app spot — plays while focused">
+          <div class="spot-media">
+            <span class="show-hint" aria-hidden="true">Hover to play</span>
+            <video class="show-video" muted loop playsinline preload="none" poster="assets/motion/card-android.jpg" data-src="assets/motion/card-android.mp4" data-title="The Android app" aria-label="Spot — the FocusCaseX Android app downloading and opening on a phone"></video>
+            <button class="show-play" type="button" hidden>
+              <svg class="i-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              <svg class="i-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+              <span>Play</span>
+            </button>
+          </div>
+          <div class="spot-body">
+            <div class="spot-head">
+              <span class="tile" aria-hidden="true"><span data-icon="Smartphone" data-icon-size="19"></span></span>
+              <h3>The Android app</h3>
+            </div>
+            <p>Carries the clinic on phones and tablets — download it, open it, the workspace is there.</p>
+          </div>
+        </article>
+
+        <article class="spot" data-film tabindex="0" aria-roledescription="platform spot" aria-label="The desktop app spot — plays while focused">
+          <div class="spot-media">
+            <span class="show-hint" aria-hidden="true">Hover to play</span>
+            <video class="show-video" muted loop playsinline preload="none" poster="assets/motion/card-desktop.jpg" data-src="assets/motion/card-desktop.mp4" data-title="The desktop app" aria-label="Spot — the FocusCaseX desktop app hosting the Clinic Dashboard on Windows"></video>
+            <button class="show-play" type="button" hidden>
+              <svg class="i-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              <svg class="i-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+              <span>Play</span>
+            </button>
+          </div>
+          <div class="spot-body">
+            <div class="spot-head">
+              <span class="tile" aria-hidden="true"><span data-icon="MonitorSmartphone" data-icon-size="19"></span></span>
+              <h3>The desktop app</h3>
+            </div>
+            <p>Runs on Windows and hosts the workspace on any PC — the Clinic Dashboard in the frame.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. HOW THESE ARE MADE (black band) -->
+  <section class="band" id="how">
+    <div class="wrap section">
+      <div class="kicker">How these are made</div>
+      <h2>Built with Brag, our motion engine.</h2>
+      <p class="how-para">Every film on this page is a Brag composition. Brag builds motion the way the product builds pages: a composition is laid out in plain HTML and CSS — the app's real structure, real strings and the brand palette of white paper, black ink and electric blue — and GSAP timelines animate each flow while a scripted cursor arrives at every control before the click fires. The composition is then rendered, frame by frame, into the mp4 loop you watch here. No screen capture, no stock footage — every frame is drawn from the same layouts and copy the workspace itself ships.</p>
+      <div class="how-credits">12 films · one 1600×640 banner · eight 1600×900 demos · three 1280×800 spots · rendered with Brag</div>
+      <div class="how-actions">
+        <a class="btn blue-on-dark" href="install/">Install FocusCaseX <span data-icon="ArrowRight" data-icon-size="15"></span></a>
+        <a class="btn dark-ghost" href="docs/">Read the full guide</a>
+        <a class="btn dark-ghost" href="marketplace/">Browse the marketplace</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/icons.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- environment ---------- */
+  var mqlMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+  var mqlHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)");
+  var reduceMotion = !!(mqlMotion && mqlMotion.matches);
+  var hoverPlay = !!(mqlHover && mqlHover.matches);
+
+  if (reduceMotion) document.documentElement.classList.add("no-motion");
+
+  /* ---------- icons (site pattern) ---------- */
+  function paintIcons(root) {
+    (root || document).querySelectorAll("[data-icon]").forEach(function (n) {
+      var size = parseInt(n.getAttribute("data-icon-size") || "16", 10);
+      if (window.FCX && FCX.icon) n.outerHTML = FCX.icon(n.getAttribute("data-icon"), size);
+    });
+  }
+
+  /* ---------- the films ----------
+     One controller for the banner, the eight demo cards and the three
+     platform spots. Every video runs in a mode:
+       "hover"  — pointer device: src lands when the card nears the viewport;
+                  the film plays while the pointer or the focus is on it.
+       "auto"   — touch device: src lands and the muted film plays when it
+                  enters the viewport, pauses when it leaves.
+       "manual" — reduced motion (or a refused autoplay): the poster stays,
+                  a play button starts and stops the film on demand.
+     The banner alone is eager — its src ships in the markup. */
+  var VIDEOS = Array.prototype.slice.call(document.querySelectorAll("video.show-video"));
+  var wanted = new Set(); /* videos that should be running right now */
+
+  function cardOf(v) { return v.closest("[data-film]"); }
+  function btnOf(v) { var c = cardOf(v); return c ? c.querySelector(".show-play") : null; }
+
+  function loadVideo(v) {
+    if (v.dataset.src) {
+      v.src = v.dataset.src;
+      delete v.dataset.src;
+      try { v.load(); } catch (e) { /* load() is advisory */ }
+    }
+  }
+  function start(v) {
+    wanted.add(v);
+    loadVideo(v);
+    var p = v.play();
+    if (p && p.catch) p.catch(function (err) {
+      /* AbortError: play() raced the first load — retry once the film can
+         play. Anything else (autoplay refused, low-power mode) goes manual. */
+      if (wanted.has(v) && err && err.name === "AbortError") {
+        var retry = function () {
+          if (!wanted.has(v) || v.dataset.mode === "manual") return;
+          var r = v.play();
+          if (r && r.catch) r.catch(function () { toManual(v); });
+        };
+        if (v.readyState >= 3) retry();
+        else v.addEventListener("canplay", function onCan() {
+          v.removeEventListener("canplay", onCan);
+          retry();
+        });
+      } else {
+        toManual(v);
+      }
+    });
+  }
+  function stop(v) {
+    wanted.delete(v);
+    try { v.pause(); } catch (e) {}
+    try { if (v.currentTime > 0) v.currentTime = 0; } catch (e) {}
+  }
+  function pauseOnly(v) {
+    wanted.delete(v);
+    try { v.pause(); } catch (e) {}
+  }
+  function toManual(v) {
+    wanted.delete(v);
+    v.dataset.mode = "manual";
+    var b = btnOf(v);
+    if (b) b.hidden = false;
+  }
+
+  /* button labels follow the real video state */
+  VIDEOS.forEach(function (v) {
+    var c = cardOf(v);
+    var b = btnOf(v);
+    if (b) b.setAttribute("aria-label", "Play the film: " + (v.dataset.title || "the film"));
+    v.addEventListener("playing", function () {
+      if (c) c.classList.add("is-playing");
+      if (b) {
+        b.classList.add("playing");
+        b.querySelector("span").textContent = "Pause";
+        b.setAttribute("aria-label", "Pause the film: " + (v.dataset.title || "the film"));
+      }
+    });
+    v.addEventListener("pause", function () {
+      if (c) c.classList.remove("is-playing");
+      if (b) {
+        b.classList.remove("playing");
+        b.querySelector("span").textContent = "Play";
+        b.setAttribute("aria-label", "Play the film: " + (v.dataset.title || "the film"));
+      }
+    });
+    if (b) b.addEventListener("click", function () {
+      if (v.paused) start(v);
+      else pauseOnly(v);
+    });
+  });
+
+  /* modes: the eager banner plays everywhere; the cards follow device + motion */
+  VIDEOS.forEach(function (v) {
+    if (v.id === "banner-video") {
+      v.dataset.mode = reduceMotion ? "manual" : "auto";
+      if (reduceMotion) {
+        v.removeAttribute("autoplay");
+        try { v.pause(); } catch (e) {}
+        var b = btnOf(v);
+        if (b) b.hidden = false;
+      } else {
+        start(v);
+      }
+    } else {
+      v.dataset.mode = reduceMotion ? "manual" : (hoverPlay ? "hover" : "auto");
+    }
+  });
+
+  /* lazy loading: src and play happen only on intersection (posters always) */
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var v = en.target;
+        var m = v.dataset.mode;
+        if (en.isIntersecting) {
+          if (m === "auto") start(v);
+          else if (m === "hover") loadVideo(v); /* ready for the pointer */
+        } else if (m !== "manual") {
+          stop(v);
+        }
+      });
+    }, { rootMargin: "240px 0px" });
+    VIDEOS.forEach(function (v) { io.observe(v); });
+  } else {
+    VIDEOS.forEach(function (v) {
+      loadVideo(v);
+      if (v.dataset.mode === "auto") start(v);
+    });
+  }
+
+  /* pointer devices: the card is the control — hover or focus plays it */
+  if (hoverPlay && !reduceMotion) {
+    VIDEOS.forEach(function (v) {
+      if (v.dataset.mode !== "hover") return;
+      var c = cardOf(v);
+      if (!c) return;
+      c.addEventListener("mouseenter", function () { start(v); });
+      c.addEventListener("mouseleave", function () { stop(v); });
+      c.addEventListener("focusin", function () { start(v); });
+      c.addEventListener("focusout", function (e) {
+        if (!c.contains(e.relatedTarget)) stop(v);
+      });
+    });
+  }
+
+  /* reduced motion can arrive after load — honour it immediately */
+  function enterManual() {
+    document.documentElement.classList.add("no-motion");
+    wanted.clear();
+    VIDEOS.forEach(function (v) {
+      v.removeAttribute("autoplay");
+      try { v.pause(); } catch (e) {}
+      toManual(v);
+    });
+  }
+  if (mqlMotion) {
+    var onMotionChange = function (e) { if (e.matches) enterManual(); };
+    if (mqlMotion.addEventListener) mqlMotion.addEventListener("change", onMotionChange);
+    else if (mqlMotion.addListener) mqlMotion.addListener(onMotionChange);
+  }
+
+  /* freeze every film while the tab is hidden; resume the ones that ran */
+  var running = [];
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) {
+      running = VIDEOS.filter(function (v) { return !v.paused; });
+      VIDEOS.forEach(function (v) { try { v.pause(); } catch (e) {} });
+    } else {
+      running.forEach(function (v) { start(v); });
+      running = [];
+    }
+  });
+
+  /* ---------- chrome ---------- */
+  /* Same fallback pattern as the install page: if the catalog fetch fails,
+     the header and footer are injected here so the page stays whole. */
+  function fallbackChrome() {
+    var header = document.getElementById("site-header");
+    var footer = document.getElementById("site-footer");
+    if (header && !header.firstChild) {
+      header.innerHTML =
+'<div class="top"><div class="top-inner">' +
+  '<a class="brand" href="/">' + FCX.icon("Stethoscope", 20) + '<span>FocusCaseX</span></a>' +
+  '<nav class="nav">' +
+    '<a href="/">Overview</a><a href="marketplace/">Marketplace</a><a href="pricing/">Pricing</a><a href="docs/">Docs</a><a href="updates/">Updates</a>' +
+  '</nav>' +
+  '<div class="top-actions"><a class="btn small primary" href="install/">' + FCX.icon("Download", 14) + '<span class="top-label">Install guide</span></a></div>' +
+'</div></div>';
+    }
+    if (footer && !footer.firstChild) {
+      footer.innerHTML =
+'<div class="foot"><div class="wrap foot-inner">' +
+  '<div><div class="foot-brand">' + FCX.icon("Stethoscope", 17) + ' FocusCaseX</div>' +
+  '<div class="foot-status">Showcase — films built with the Brag motion engine · maintained by CaseX Labs</div></div>' +
+  '<div class="foot-links"><a href="/">Overview</a><a href="marketplace/">Marketplace</a><a href="pricing/">Pricing</a><a href="docs/">Docs</a><a href="updates/">Updates</a><a href="install/">Install guide</a></div>' +
+'</div></div>';
+    }
+  }
+
+  paintIcons(document);
+  FCX.ready({ active: "showcase" }).catch(function () { fallbackChrome(); });
+})();
+</script>
+<script>
+  /* fragment-link interceptor: the page's <base href> makes plain "#id"
+     links resolve against the deployment root, so an in-page jump would
+     leave this page. Intercept them and scroll in place. */
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    var a = t && t.closest ? t.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var href = a.getAttribute("href");
+    if (!href || href === "#") return;
+    var id;
+    try { id = decodeURIComponent(href.slice(1)); } catch (e) { return; }
+    var target = document.getElementById(id);
+    if (!target) return;
+    ev.preventDefault();
+    if (history.pushState) history.pushState(null, "", location.pathname + location.search + "#" + id);
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+</script>
+</body>
+</html>
