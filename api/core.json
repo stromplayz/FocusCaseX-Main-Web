@@ -1,7 +1,7 @@
 {
   "schema": "fcx.market.core.v1",
   "version": "2.2.4",
-  "updatedAt": "2026-11-23T09:00:00.000Z",
+  "updatedAt": "2026-12-17T10:00:00.000Z",
   "minAppVersion": "1.0.0",
   "flags": {
     "showAnnouncements": true,
@@ -9,9 +9,9 @@
     "marketplaceSync": true
   },
   "announcement": {
-    "id": "release-2-11-0",
-    "title": "FocusCaseX 2.13.0 — approvals from your phone, honest offline, one-time sign-in",
-    "body": "Approve licence requests from the app's Requests screen or with fcx approve, and two-way edit protection keeps both edits when two screens save at once. Sign in once per device and the clinic keeps working offline-first.",
+    "id": "release-2-13-0",
+    "title": "FocusCaseX 2.13.0 — branded toasts, a redesigned hosting notification, host controls that stick",
+    "body": "Every message now lands as a FocusCaseX-styled branded toast, the hosting notification shows the LAN address while serving, and a stopped host stays stopped across restarts — Start hosting / Stop hosting buttons sit right on the dashboard.",
     "level": "update",
     "action": {
       "label": "PULL LATEST CORE",

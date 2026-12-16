@@ -42,7 +42,7 @@
       "versionCode": 42,
       "core": "2.2.4",
       "date": "2026-12-03",
-      "apk": "FocusCaseX-v2.11.0.apk",
+      "apk": null,
       "notes": [
         "Owner Approvals — licence requests are approved or denied from the app's Requests screen, or from a terminal with fcx requests, fcx approve and fcx deny",
         "Honest connectivity errors — every failure says exactly what could not be reached and why, instead of a vague offline message",
@@ -62,7 +62,7 @@
       "versionCode": 41,
       "core": "2.2.4",
       "date": "2026-11-30",
-      "apk": "FocusCaseX-v2.10.1.apk",
+      "apk": null,
       "notes": [
         "CapsuleBundles — a new bundle kind in the Marketplace; the Bundles tab lists every multi-pack install and the spotlight strip puts the newest bundle up front",
         "Solo Practice Essentials — 29 capsules and 33 pages in one install, six sections: Front desk, Clinical, Surgical, Opticals & stock, Money & claims, Practice pulse",
@@ -79,7 +79,7 @@
       "versionCode": 39,
       "core": "2.2.4",
       "date": "2026-11-26",
-      "apk": "FocusCaseX-v2.9.0.apk",
+      "apk": null,
       "notes": [
         "Admin OTP licence system — devices activate with an owner-issued FCX code, same device is remembered, the owner manages codes and devices",
         "Own registry install: curl -fsSL stromplayz.github.io/FocusCaseX-Main-Web/install.sh | bash installs the fcx CLI (activate / status / update included)",
@@ -91,7 +91,7 @@
       "versionCode": 38,
       "core": "2.2.4",
       "date": "2026-11-26",
-      "apk": "FocusCaseX-v2.8.0.apk",
+      "apk": null,
       "notes": [
         "Install confirmation lands every time — deep-link ACK protocol between the host and the workspace",
         "MCP setup agent grid — 8 agents with icons, install commands and config snippets",
@@ -103,7 +103,7 @@
       "versionCode": 37,
       "core": "2.2.4",
       "date": "2026-11-25",
-      "apk": "FocusCaseX-v2.7.0.apk",
+      "apk": null,
       "notes": [
         "Solo Optometrist WorkBench — one install sets up the complete EMR (extensions, capsules, templates, snippets, theme)",
         "WorkBench mode switcher — shuffle between setups like modes, active mode tracked everywhere",
@@ -115,7 +115,7 @@
       "versionCode": 36,
       "core": "2.2.4",
       "date": "2026-11-25",
-      "apk": "FocusCaseX-v2.6.9.apk",
+      "apk": null,
       "notes": [
         "MCP expansion — 32 tools across read / write-on-confirmation / builders",
         "Code + QR pairing with per-agent scopes and a pending-action tray",
@@ -127,7 +127,7 @@
       "versionCode": 27,
       "core": "2.2.3",
       "date": "2026-11-22",
-      "apk": "FocusCaseX-v2.5.0.apk",
+      "apk": null,
       "notes": [
         "The seasonal snowfall / string-lights layer is retired — the workspace stays calm under every theme",
         "Update prompts no longer re-announce what the build already ships (fresh installs seed the applied core version from the bundle)",
@@ -145,7 +145,7 @@
       "versionCode": 26,
       "core": "2.2.2",
       "date": "2026-11-22",
-      "apk": "FocusCaseX-v2.4.1.apk",
+      "apk": null,
       "notes": [
         "Duplicate FocusCaseX folders fixed: identity marker (.fcx/identity.json), anti-nesting root resolution, duplicate healing",
         "Heal safety: duplicate folders are merged fully before deletion; the folder question also runs on restored sessions"
@@ -156,7 +156,7 @@
       "versionCode": 25,
       "core": "2.2.2",
       "date": "2026-11-22",
-      "apk": "FocusCaseX-v2.4.0.apk",
+      "apk": null,
       "notes": [
         "Offline-proof login, extension folder permissions, Core Pages (concrete pages as real files)",
         "Official News page + device presence on Android"
@@ -167,7 +167,7 @@
       "versionCode": 24,
       "core": "2.2.2",
       "date": "2026-11-22",
-      "apk": "FocusCaseX-v2.3.apk",
+      "apk": null,
       "notes": [
         "Vault always available offline — built-in app-storage workspace, no folder gate"
       ]
@@ -177,7 +177,7 @@
       "versionCode": 23,
       "core": "2.2.2",
       "date": "2026-11-22",
-      "apk": "FocusCaseX-v2.3.apk",
+      "apk": null,
       "notes": [
         "Brutalist launcher: splash, landing, sign-in, storage dashboard",
         "One-time folder grant, keep-hosting notification, parallel LAN host, Open Web"
@@ -188,7 +188,7 @@
       "versionCode": 22,
       "core": "2.2.0",
       "date": "2026-11-22",
-      "apk": "FocusCaseX-v2.2.apk",
+      "apk": null,
       "notes": [
         "Login gate + hosted workspace + Android APK + quick patches"
       ]

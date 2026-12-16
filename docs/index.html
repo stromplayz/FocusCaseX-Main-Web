@@ -217,12 +217,12 @@
             <a class="chip-l" href="#extensions-guide">Build an Extension</a>
             <a class="chip-l" href="updates/">News &amp; updates</a>
           </div>
-          <div class="docs-hero-meta">24 sections · 25 commands · app v2.13.0 · CLI v3.1</div>
+          <div class="docs-hero-meta">24 sections · 25 commands · app v2.13.0 · CLI v3.7.2</div>
         </div>
         <div class="docs-hero-term">
           <div class="term" data-title="fcx — the console">
             <div class="term-cmd">fcx</div>
-            <div class="term-out">FocusCaseX Console — v3.7.0
+            <div class="term-out">FocusCaseX Console — v3.7.2
 ▸ Open the marketplace
 ▸ Install from a pack file
 ▸ Licence and devices
@@ -460,7 +460,7 @@
 <section class="guide-sec" id="cli-install" aria-label="Install the FCX CLI">
   <div class="kicker">For computers</div>
   <h2 style="margin-bottom: 6px;">Install the FCX CLI</h2>
-  <p class="doc-lede">The FCX CLI is the clinic workspace from the terminal: the same <a href="#cli-market" style="color:var(--blue);font-weight:500;">marketplace</a>, the same <a href="#cli-workbench" style="color:var(--blue);font-weight:500;">WorkBenches</a> and the same licence flow as the app, on any computer that runs Node 18 or newer — macOS, Linux, or Windows through WSL or Git Bash. The current build is 3.7.0, and one command puts it on your machine.</p>
+  <p class="doc-lede">The FCX CLI is the clinic workspace from the terminal: the same <a href="#cli-market" style="color:var(--blue);font-weight:500;">marketplace</a>, the same <a href="#cli-workbench" style="color:var(--blue);font-weight:500;">WorkBenches</a> and the same licence flow as the app, on any computer that runs Node 18 or newer — macOS, Linux, or Windows through WSL or Git Bash. The current build is 3.7.2, and one command puts it on your machine.</p>
 
   <div class="guide-sub">
     <h3>One command, then a fresh terminal</h3>
@@ -469,7 +469,7 @@
     <p>When the installer finishes, open a fresh terminal window — a new one, not the same tab — so the newly installed <code>fcx</code> command is picked up, then check which build you are on:</p>
     <div class="term" data-title="fcx version">
       <div class="term-cmd">fcx version</div>
-      <div class="term-out">focuscasex 3.7.0</div>
+      <div class="term-out">focuscasex 3.7.2</div>
     </div>
     <p>That one line is the whole verification. If the fresh window says <code>fcx</code> cannot be found, the old terminal is still holding the pre-install PATH — close it, open another, and run the check again.</p>
   </div>
@@ -522,10 +522,10 @@ Run fcx with no command in a terminal for the interactive console.</div>
 
   <div class="term" data-title="fcx update">
     <div class="term-cmd">fcx update</div>
-    <div class="term-out">  installed  focuscasex 3.7.0
-  registry   focuscasex 3.7.0
+    <div class="term-out">  installed  focuscasex 3.7.2
+  registry   focuscasex 3.7.2
 
-OK    You're up to date — focuscasex 3.7.0 is the registry's current release.</div>
+OK    You're up to date — focuscasex 3.7.2 is the registry's current release.</div>
     <div class="term-note"># the header line and the registry address it checks are elided for the guide</div>
   </div>
 
@@ -993,11 +993,11 @@ FCX-2VJD2S  workbench:solo-optometry  Solo Optometrist WorkBench
 ╚██████╗██║  ██║███████║███████║██╔╝ ██╗
  ╚═════╝╚═╝  ╚═╝╚══════╝╚══════╝╚═╝  ╚═╝
 
-FocusCaseX Console · v3.7.0
+FocusCaseX Console · v3.7.2
 The clinic workspace, from your terminal.
 
 FocusCaseX local workspace
-  focuscasex 3.7.0 — served from this machine, no internet needed
+  focuscasex 3.7.2 — served from this machine, no internet needed
   Local     http://localhost:4397
   LAN       http://&lt;clinic-lan-address&gt;
 
@@ -1059,8 +1059,8 @@ Local workspace stopped.</div>
             <p><code>fcx vitals</code> runs eight checks and prints one line for each, marked OK, WARN or FAIL: the Node runtime, the data home accepting writes, the config file reading back cleanly, the device licence — verified with the registry when the machine is online — the catalog cache, marketplace reachability, the keepalive daemon, and the items installed here. The command exits with code 0 unless a check fails outright, and network problems come back as warnings, not crashes: while the network is down the CLI keeps working from the cached catalog. Add <code>--offline</code> to skip the marketplace check — handy on a machine that is never online. <code>fcx doctor</code> runs exactly the same check under a friendlier name.</p>
             <p>The demo below is a fresh machine before setup: the three OK lines confirm the basics, and the five WARN lines are simply things not done yet — sign in, sync the catalog, start the keepalive, install something. This run also used --offline, so one line notes it will lean on the cached catalog.</p>
             <div class="term" data-title="fcx vitals">
-<pre><code>▐ FocusCaseX Console · v3.7.0
-focuscasex v3.7.0
+<pre><code>▐ FocusCaseX Console · v3.7.2
+focuscasex v3.7.2
 
 OK    Node 24.22.3 (&gt;= 18 required)
 OK    FCX home writable — …
@@ -1107,10 +1107,10 @@ WARN  Nothing installed yet  (fcx marketplace)
 <pre><code>FocusCaseX CLI update
   https://stromplayz.github.io/FocusCaseX-Main-Web/catalog.json
 
-  installed  focuscasex 3.7.0
-  registry   focuscasex 3.7.0
+  installed  focuscasex 3.7.2
+  registry   focuscasex 3.7.2
 
-OK    You're up to date — focuscasex 3.7.0 is the registry's current release.</code></pre>
+OK    You're up to date — focuscasex 3.7.2 is the registry's current release.</code></pre>
             </div>
           </div>
 
