@@ -1,12 +1,42 @@
 {
   "schema": "fcx.market.releases.v1",
-  "updatedAt": "2026-12-03T10:00:00.000Z",
+  "updatedAt": "2026-12-17T10:00:00.000Z",
   "app": {
     "name": "FocusCaseXDroid",
     "repo": "stromplayz/FocusCaseX-Main-Web",
     "catalogUrl": "https://stromplayz.github.io/FocusCaseX-Main-Web/catalog.json"
   },
   "releases": [
+    {
+      "version": "2.13.0",
+      "versionCode": 44,
+      "core": "2.2.4",
+      "date": "2026-12-17",
+      "apk": "FocusCaseX-v2.13.0.apk",
+      "notes": [
+        "Branded in-app toasts — every message appears as a FocusCaseX-styled card with a type-coloured accent bar and icon, replacing 52 stock Android toasts; errors hold on screen longer",
+        "Hosting notification redesign — branded status-bar icon, the LAN address while serving and Starting… while binding, plus Open workspace and Stop hosting actions right from the notification",
+        "The host keeps running until you stop it — Start hosting / Stop hosting buttons on the dashboard host card and the Console screen, and a stopped host stays stopped across restarts",
+        "The self-healing watchdog auto-restarts the host only while you want it up, and its host-restarted message is now a proper string",
+        "App version 2.13.0 · core 2.2.4 · versionCode 44"
+      ]
+    },
+    {
+      "version": "2.12.0",
+      "versionCode": 43,
+      "core": "2.2.4",
+      "date": "2026-12-04",
+      "apk": "FocusCaseX-v2.12.0.apk",
+      "notes": [
+        "Honest connectivity — networks that are validated but restricted no longer read as offline; the app attempts the request and reports the real failure kind",
+        "Approvals hardened end to end — pending requests and recent decisions listed as separate sections, per-row approve and deny buttons, denials never lost, unreadable polls counted and reported",
+        "Bottom navigation, a side drawer and new Connections and About screens — the Connections screen approves agent pairing from the phone",
+        "Role-aware navigation — staff members see clinic screens without setup controls, and the admin console stays behind the passcode",
+        "Conflict protection for settings and bases writes, matching the notes contract",
+        "LAN browsers can sign in to the on-device admin page, and the foreground notification shows the real host port",
+        "App version 2.12.0 · core 2.2.4 · versionCode 43"
+      ]
+    },
     {
       "version": "2.11.0",
       "versionCode": 42,

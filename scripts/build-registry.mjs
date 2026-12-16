@@ -116,6 +116,10 @@ const registry = {
           releases,
         }
       : {}),
+    /* download banner for the current build — derived from the newest
+       releases.json entry (whose `apk` is a bare filename in download/)
+       so the feed can never disagree with the install page. */
+    ...(releases?.[0]?.apk ? { apk: `download/${releases[0].apk}` } : {}),
   },
   counts,
   items: present,
