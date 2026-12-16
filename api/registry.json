@@ -4,7 +4,7 @@
   "coreVersion": "2.2.4",
   "app": {
     "name": "FocusCaseX",
-    "repo": "stromplayz/FocusCaseX-Android-Demo",
+    "repo": "stromplayz/FocusCaseX-Vercel-Demo",
     "latestRelease": "2.11.0",
     "releases": [
       {

@@ -1,13 +1,47 @@
-# FocusCaseX Marketplace
+# FocusCaseX Main-Web — the official website
 
-The **public extension hub** for FocusCaseX — and the **API mediator** every FocusCaseX client reads.
+The **public website of FocusCaseX**, live at
+**<https://stromplayz.github.io/FocusCaseX-Main-Web/>** — marketplace, docs,
+install/downloads and the API endpoints every client reads, all from one repo.
 
-The clinical app itself lives in the private [`stromplayz/FocusCaseX-Main-Web`](https://github.com/stromplayz/FocusCaseX-Main-Web)
-repo. Everything users can extend the app with — **capsules, Extensions, themes, templates, snippets** — plus the
-**mandatory core layer** is published *here*, on a public repo served through GitHub Pages. The app never depends
-on its own repo for updates: it pulls from this site.
+What lives here:
 
-**Live site → <https://stromplayz.github.io/FocusCaseX-Main-Web/>**
+- **Marketplace** — the extension hub: capsules, Extensions, themes, templates,
+  snippets and WorkBenches the app installs on demand.
+- **Docs** — the deep dives: getting started, bundles, WorkBenches, MCP, CLI,
+  security, extensions (`docs/`).
+- **Install & downloads** — the install guide and the binaries it links
+  (`download/*.apk`, `download/*-Desktop-*.exe`).
+- **API endpoints** — `api/core.json` + `api/registry.json`, the API mediator
+  contract below. The app never depends on its own repos for updates: it pulls
+  from this site.
+
+## How it's built & published
+
+A **static multi-page site** — hand-authored HTML, vanilla JS, no framework, no
+bundler. GitHub Pages serves branch `main` directly; `.nojekyll` keeps Pages
+from processing anything. Publishing is `git commit && git push` — Pages
+redeploys automatically. Three Node scripts keep the generated parts honest:
+
+| Script | Job |
+| --- | --- |
+| `node scripts/build-registry.mjs` | validates every referenced asset on disk, rebuilds `api/registry.json` from `catalog.json` + `releases.json` |
+| `node scripts/build-site.mjs` | regenerates `assets/icons.js` from `site/icons.json`; validates catalog counts |
+| `node scripts/build-workbench-pages.mjs` | regenerates the WorkBench pages from `catalog.json` + `workbench.json` |
+
+CI (`.github/workflows/ci.yml`) rebuilds the registry on every push and fails
+the build if the committed `api/registry.json` is stale.
+
+## The repo map
+
+| Repo | What it holds |
+| --- | --- |
+| [`FocusCaseX-Main-Web`](https://github.com/stromplayz/FocusCaseX-Main-Web) — this repo, public | The official website: marketplace, docs, install/downloads, `api/*.json` endpoints |
+| [`FocusCaseX-Vercel-Demo`](https://github.com/stromplayz/FocusCaseX-Vercel-Demo) — private | The web demo source, deployed at [focuscasex.vercel.app](https://focuscasex.vercel.app) |
+| [`FocusCaseX-Android`](https://github.com/stromplayz/FocusCaseX-Android) — private | The Android app source (APK builds) |
+| [`FocusCaseX-Desktop`](https://github.com/stromplayz/FocusCaseX-Desktop) — private | The Windows desktop app source (EXE builds) |
+| [`FocusCaseX-CLI`](https://github.com/stromplayz/FocusCaseX-CLI) — public | The `fcx` npm CLI |
+| [`FocusCaseX-Account-Manager`](https://github.com/stromplayz/FocusCaseX-Account-Manager) — private | The accounts & licences system: registry snapshot, grants/drops, admin console |
 
 ---
 
@@ -83,21 +117,29 @@ chrome (settings, sidebar, left/right panels, tabs) can evolve entirely from thi
 
    Pages redeploys automatically; every client sees it on its next boot.
 
-## Syncing from the private app repo
+## Syncing from the app repos
 
-The private repo carries `scripts/publish-marketplace.mjs` (run via `npm run sync:marketplace`): it copies the
+The app source repos carry `scripts/publish-marketplace.mjs` (run via `npm run sync:marketplace`): it copies the
 app's bundled plugins, capsules and snippets into this repo, refreshes `catalog.json` metadata, rebuilds the
-registry and pushes — keeping both repos in lockstep.
+registry and pushes — keeping site and app in lockstep.
 
-## Repo layout
+## Site layout
 
 ```
-api/core.json            the mandatory core (version, flags, announcement, corePlugins, coreCss)
-api/registry.json        generated catalog — never hand-edit
-catalog.json             the hand-edited source of truth for item metadata
-plugins/  capsules/  themes/  templates/  snippets/    the assets
-scripts/build-registry.mjs    registry builder (validates every referenced file)
-index.html               this landing page (also renders the live catalog)
+api/                     JSON endpoints: core.json (boot payload) + registry.json (generated catalog — never hand-edit)
+catalog.json             hand-edited source of truth for marketplace metadata
+releases.json            app release database (folded into api/registry.json)
+plugins/ capsules/ themes/ templates/ snippets/    the assets, fetched on demand
+core/                    the mandatory core layer (core.json, core.css, core plugins)
+download/                in-repo binaries (Android APK / Windows desktop EXE)
+install/                 install & downloads page
+marketplace/             browse + item-detail pages
+docs/                    docs pages
+workbenches/             WorkBench showcase pages + workbench.json
+updates/                 release-notes blog (data in assets/updates-data.js)
+registry/                licence vault data (snapshot.json, grants/, drops/)
+scripts/                 build-registry.mjs · build-site.mjs · build-workbench-pages.mjs
+assets/                  app.js runtime, styles, icons, motion clips
 .nojekyll                serve everything as-is
 ```
 

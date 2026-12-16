@@ -109,7 +109,7 @@ const registry = {
   coreVersion: core?.version ?? "0.0.0",
   app: {
     name: "FocusCaseX",
-    repo: "stromplayz/FocusCaseX-Android-Demo",
+    repo: "stromplayz/FocusCaseX-Vercel-Demo",
     ...(releases
       ? {
           latestRelease: releases[0]?.version ?? null,
