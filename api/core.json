@@ -10,7 +10,7 @@
   },
   "announcement": {
     "id": "release-2-11-0",
-    "title": "FocusCaseX 2.11.0 — approvals from your phone, honest offline, one-time sign-in",
+    "title": "FocusCaseX 2.13.0 — approvals from your phone, honest offline, one-time sign-in",
     "body": "Approve licence requests from the app's Requests screen or with fcx approve, and two-way edit protection keeps both edits when two screens save at once. Sign in once per device and the clinic keeps working offline-first.",
     "level": "update",
     "action": {
