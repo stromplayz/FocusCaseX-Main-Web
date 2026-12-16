@@ -929,6 +929,7 @@
         navLink("marketplace/", "Marketplace", "marketplace") +
         navLink("pricing/", "Pricing", "pricing") +
         navLink("docs/", "Docs", "docs") +
+        navLink("showcase/", "Showcase", "showcase") +
         navLink("updates/", "Updates", "updates");
       header.innerHTML = `
 <div class="top"><div class="top-inner">
